@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "id": "46280152717-1",
-  "checkedAt": "2026-11-29T15:45:12.654Z",
+  "id": "46496790183-1",
+  "checkedAt": "2026-11-30T19:35:06.261Z",
   "sourceCommit": "a47d054ebb091d169a144b508dd4abe93cb48c7e",
   "state": "completed",
   "queries": [
@@ -18,40 +18,50 @@
   ],
   "candidates": [
     {
-      "id": 1465123810,
-      "repository": "Ivan666jjj/yuanmingyuan-restoration",
-      "stars": 84,
-      "license": "MIT",
+      "id": 385699598,
+      "repository": "ArtBlocks/artblocks-docs",
+      "stars": 163,
+      "license": "GPL-3.0",
       "signals": [
         "generative-art"
       ],
       "newlySeen": true
     },
     {
-      "id": 525592995,
-      "repository": "invoke-ai/InvokeAI",
-      "stars": 29191,
-      "license": "Apache-2.0",
+      "id": 1477235688,
+      "repository": "electrobento/indexwatch",
+      "stars": 17,
+      "license": "GPL-3.0",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": true
+    },
+    {
+      "id": 1164545999,
+      "repository": "kasparsj/triode",
+      "stars": 3,
+      "license": "AGPL-3.0",
       "signals": [
         "generative-art"
       ],
-      "newlySeen": false
+      "newlySeen": true
     },
     {
-      "id": 81895167,
-      "repository": "css-doodle/css-doodle",
-      "stars": 6086,
-      "license": "MIT",
+      "id": 1473071979,
+      "repository": "meshtastic/meshtastic-aether",
+      "stars": 3,
+      "license": "GPL-3.0",
       "signals": [
         "generative-art"
       ],
-      "newlySeen": false
+      "newlySeen": true
     },
     {
-      "id": 1439308037,
-      "repository": "alchaincyf/huashu-bird-sticker",
-      "stars": 828,
-      "license": null,
+      "id": 1452733335,
+      "repository": "fengyiqicoder/awesome-fable-5.2",
+      "stars": 1551,
+      "license": "CC0-1.0",
       "signals": [
         "ai-generated"
       ],
@@ -60,7 +70,7 @@
     {
       "id": 1325479147,
       "repository": "n1m21n/Infinite",
-      "stars": 346,
+      "stars": 349,
       "license": null,
       "signals": [
         "generative-art"
@@ -68,40 +78,20 @@
       "newlySeen": false
     },
     {
-      "id": 451809672,
-      "repository": "igr/gart",
-      "stars": 218,
-      "license": "BSD-2-Clause",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1116451552,
-      "repository": "oocx/tfplan2md",
-      "stars": 175,
-      "license": "MIT",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1388327805,
-      "repository": "jbang2004/long-wind",
-      "stars": 128,
-      "license": null,
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1295972337,
-      "repository": "sxp-studio/subjective-zero",
-      "stars": 76,
+      "id": 1402281540,
+      "repository": "dunkean/magna-urbis",
+      "stars": 61,
       "license": "AGPL-3.0",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1444485589,
+      "repository": "yapitw/nodevember",
+      "stars": 52,
+      "license": null,
       "signals": [
         "generative-art"
       ],
@@ -128,10 +118,20 @@
       "newlySeen": false
     },
     {
-      "id": 1455489419,
-      "repository": "ygx2378/awesome-fable-5-2-games",
+      "id": 1462294529,
+      "repository": "Blank2007/cuktech-ultra-tray",
+      "stars": 25,
+      "license": "MIT",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1412848801,
+      "repository": "Blank2007/DroidExtend",
       "stars": 24,
-      "license": null,
+      "license": "MIT",
       "signals": [
         "ai-generated"
       ],
@@ -149,20 +149,10 @@
       "newlySeen": false
     },
     {
-      "id": 1452415213,
-      "repository": "VibeClip/awesome-fable-5-2-videos",
-      "stars": 11,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1106063925,
-      "repository": "Het161/Het161",
-      "stars": 6,
-      "license": "MIT",
+      "id": 778780072,
+      "repository": "tiqdev/valocards",
+      "stars": 13,
+      "license": null,
       "signals": [
         "generative-art"
       ],
@@ -179,10 +169,20 @@
       "newlySeen": false
     },
     {
-      "id": 1202177971,
-      "repository": "jstevoh/chromaglass",
+      "id": 1138892030,
+      "repository": "agenvoy/skill-readme-generate",
       "stars": 5,
-      "license": null,
+      "license": "MIT",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1144076205,
+      "repository": "ariaxhan/substrate",
+      "stars": 4,
+      "license": "MIT",
       "signals": [
         "generative-art"
       ],
@@ -203,16 +203,6 @@
       "repository": "BobClawblaw/bitcoinmachinecode",
       "stars": 3,
       "license": "Apache-2.0",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1387038169,
-      "repository": "qwerty-ll/CustomizeYouProfile",
-      "stars": 3,
-      "license": "MIT",
       "signals": [
         "ai-generated"
       ],
@@ -242,6 +232,7 @@
     374744219,
     381990120,
     382908938,
+    385699598,
     411390376,
     412465570,
     428847843,
@@ -303,6 +294,7 @@
     1159071863,
     1160668557,
     1160781184,
+    1164545999,
     1166081641,
     1168387997,
     1173458372,
@@ -461,6 +453,8 @@
     1462294529,
     1465123810,
     1470579877,
-    1473117634
+    1473071979,
+    1473117634,
+    1477235688
   ]
 }
