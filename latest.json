@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "id": "47361816631-1",
-  "checkedAt": "2026-12-04T15:10:21.874Z",
+  "id": "47538436655-1",
+  "checkedAt": "2026-12-05T15:49:48.837Z",
   "sourceCommit": "a47d054ebb091d169a144b508dd4abe93cb48c7e",
   "state": "completed",
   "queries": [
@@ -18,79 +18,49 @@
   ],
   "candidates": [
     {
-      "id": 1482397108,
-      "repository": "a0s/ascii-reef",
-      "stars": 73,
+      "id": 1439430391,
+      "repository": "kevinraymond/florilegium",
+      "stars": 1714,
       "license": "MIT",
       "signals": [
         "generative-art"
       ],
-      "newlySeen": true
+      "newlySeen": false
     },
     {
-      "id": 841037254,
-      "repository": "zoedolan/Vybn",
-      "stars": 27,
+      "id": 1428345942,
+      "repository": "Ryder191/haloflux",
+      "stars": 911,
       "license": null,
       "signals": [
         "generative-art"
       ],
-      "newlySeen": true
+      "newlySeen": false
     },
     {
-      "id": 881218233,
-      "repository": "VoxDroid/VoxDroid",
-      "stars": 7,
-      "license": null,
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1208602761,
-      "repository": "omerarslan0/geodesic",
-      "stars": 3,
+      "id": 1116451552,
+      "repository": "oocx/tfplan2md",
+      "stars": 175,
       "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1245870478,
-      "repository": "pisanuw/claude-built-apps",
-      "stars": 3,
-      "license": "MIT",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1456877203,
-      "repository": "Jannik99/ClevoControl",
-      "stars": 3,
-      "license": "MIT",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1452733335,
-      "repository": "fengyiqicoder/awesome-fable-5.2",
-      "stars": 1926,
-      "license": "CC0-1.0",
       "signals": [
         "ai-generated"
       ],
       "newlySeen": false
     },
     {
+      "id": 1482397108,
+      "repository": "a0s/ascii-reef",
+      "stars": 95,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
       "id": 1470579877,
       "repository": "TheoBIET/OpenVI",
-      "stars": 69,
+      "stars": 73,
       "license": "GPL-3.0",
       "signals": [
         "ai-generated"
@@ -98,20 +68,10 @@
       "newlySeen": false
     },
     {
-      "id": 1272774651,
-      "repository": "yuki4266/yuki4266",
-      "stars": 46,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 313701704,
-      "repository": "8f4e/8f4e",
-      "stars": 45,
-      "license": "MIT",
+      "id": 1402281540,
+      "repository": "dunkean/magna-urbis",
+      "stars": 64,
+      "license": "AGPL-3.0",
       "signals": [
         "generative-art"
       ],
@@ -122,6 +82,36 @@
       "repository": "MarkusNeusinger/anyplot",
       "stars": 30,
       "license": "MIT",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1461934447,
+      "repository": "tarpetos/fractique",
+      "stars": 23,
+      "license": null,
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1415614792,
+      "repository": "alexanderalber/penumbra",
+      "stars": 20,
+      "license": "Apache-2.0",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 723372005,
+      "repository": "insomnimus/seo-garbage",
+      "stars": 19,
+      "license": null,
       "signals": [
         "ai-generated"
       ],
@@ -149,10 +139,10 @@
       "newlySeen": false
     },
     {
-      "id": 1459387044,
-      "repository": "abundantbeing/aether",
-      "stars": 9,
-      "license": "MIT",
+      "id": 1438497396,
+      "repository": "g1lg1l/velo",
+      "stars": 7,
+      "license": "Apache-2.0",
       "signals": [
         "generative-art"
       ],
@@ -169,10 +159,30 @@
       "newlySeen": false
     },
     {
-      "id": 1479380360,
-      "repository": "fengyiqicoder/awesome-opus-5.5",
-      "stars": 6,
-      "license": "CC0-1.0",
+      "id": 1186987372,
+      "repository": "kekel87/pokemon-tactics",
+      "stars": 5,
+      "license": null,
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1202177971,
+      "repository": "jstevoh/chromaglass",
+      "stars": 5,
+      "license": null,
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1314017928,
+      "repository": "provemark/content-credentials",
+      "stars": 5,
+      "license": "MIT",
       "signals": [
         "ai-generated"
       ],
@@ -183,16 +193,6 @@
       "repository": "kasparsj/triode",
       "stars": 4,
       "license": "AGPL-3.0",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1152251368,
-      "repository": "TrebuchetDynamics/flutter-fractal-forge",
-      "stars": 3,
-      "license": "Apache-2.0",
       "signals": [
         "generative-art"
       ],
