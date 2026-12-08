@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "id": "47906079150-1",
-  "checkedAt": "2026-12-07T19:59:44.165Z",
+  "id": "48135528403-1",
+  "checkedAt": "2026-12-08T18:53:23.022Z",
   "sourceCommit": "a47d054ebb091d169a144b508dd4abe93cb48c7e",
   "state": "completed",
   "queries": [
@@ -18,9 +18,9 @@
   ],
   "candidates": [
     {
-      "id": 531567556,
-      "repository": "barium3/momentumjs",
-      "stars": 169,
+      "id": 1486587289,
+      "repository": "ChefZihengChen/text-to-collage",
+      "stars": 5,
       "license": "MIT",
       "signals": [
         "generative-art"
@@ -28,19 +28,19 @@
       "newlySeen": true
     },
     {
-      "id": 1381356320,
-      "repository": "alexgreensh/anidoodle",
-      "stars": 2901,
-      "license": "Apache-2.0",
+      "id": 1487723265,
+      "repository": "LIghtJUNction/motion-skills",
+      "stars": 5,
+      "license": "MIT",
       "signals": [
         "generative-art"
       ],
-      "newlySeen": false
+      "newlySeen": true
     },
     {
       "id": 1452733335,
       "repository": "fengyiqicoder/awesome-fable-5.2",
-      "stars": 2136,
+      "stars": 2245,
       "license": "CC0-1.0",
       "signals": [
         "ai-generated"
@@ -48,29 +48,49 @@
       "newlySeen": false
     },
     {
-      "id": 1404086905,
-      "repository": "billpwchan/sakura-fantasy",
-      "stars": 165,
-      "license": null,
+      "id": 1304174300,
+      "repository": "corosolto/client",
+      "stars": 265,
+      "license": "AGPL-3.0",
       "signals": [
         "ai-generated"
       ],
       "newlySeen": false
     },
     {
-      "id": 1482397108,
-      "repository": "a0s/ascii-reef",
-      "stars": 130,
+      "id": 800083050,
+      "repository": "liamdugan/raid",
+      "stars": 229,
       "license": "MIT",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 451809672,
+      "repository": "igr/gart",
+      "stars": 223,
+      "license": "BSD-2-Clause",
       "signals": [
         "generative-art"
       ],
       "newlySeen": false
     },
     {
-      "id": 86194218,
-      "repository": "noisefactorllc/noisemaker",
-      "stars": 125,
+      "id": 374744219,
+      "repository": "repath-studio/repath-studio",
+      "stars": 177,
+      "license": "AGPL-3.0",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1465123810,
+      "repository": "Ivan666jjj/yuanmingyuan-restoration",
+      "stars": 129,
       "license": "MIT",
       "signals": [
         "generative-art"
@@ -80,8 +100,18 @@
     {
       "id": 1402281540,
       "repository": "dunkean/magna-urbis",
-      "stars": 74,
+      "stars": 77,
       "license": "AGPL-3.0",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 313701704,
+      "repository": "8f4e/8f4e",
+      "stars": 45,
+      "license": "MIT",
       "signals": [
         "generative-art"
       ],
@@ -108,41 +138,20 @@
       "newlySeen": false
     },
     {
-      "id": 1461934447,
-      "repository": "tarpetos/fractique",
-      "stars": 25,
-      "license": null,
+      "id": 1415614792,
+      "repository": "alexanderalber/penumbra",
+      "stars": 23,
+      "license": "Apache-2.0",
       "signals": [
         "generative-art"
       ],
       "newlySeen": false
     },
     {
-      "id": 1448039352,
-      "repository": "TanCan1998/uxian",
-      "stars": 17,
-      "license": "GPL-3.0",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1457695086,
-      "repository": "AI-Terrarium/terrarium",
-      "stars": 14,
-      "license": "CC0-1.0",
-      "signals": [
-        "ai-generated",
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1473071979,
-      "repository": "meshtastic/meshtastic-aether",
-      "stars": 8,
-      "license": "GPL-3.0",
+      "id": 1276131924,
+      "repository": "lolly-tools/lolly",
+      "stars": 15,
+      "license": "MPL-2.0",
       "signals": [
         "generative-art"
       ],
@@ -169,12 +178,12 @@
       "newlySeen": false
     },
     {
-      "id": 1144076205,
-      "repository": "ariaxhan/substrate",
+      "id": 1418763959,
+      "repository": "LN334/aurora",
       "stars": 4,
-      "license": "MIT",
+      "license": null,
       "signals": [
-        "generative-art"
+        "ai-generated"
       ],
       "newlySeen": false
     },
@@ -185,16 +194,6 @@
       "license": null,
       "signals": [
         "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1152251368,
-      "repository": "TrebuchetDynamics/fractal-forge",
-      "stars": 3,
-      "license": "Apache-2.0",
-      "signals": [
-        "generative-art"
       ],
       "newlySeen": false
     },
@@ -478,6 +477,8 @@
     1477235688,
     1479380360,
     1482397108,
-    1485377476
+    1485377476,
+    1486587289,
+    1487723265
   ]
 }
