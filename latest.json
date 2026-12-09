@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "id": "48135528403-1",
-  "checkedAt": "2026-12-08T18:53:23.022Z",
+  "id": "48409326908-1",
+  "checkedAt": "2026-12-09T21:27:35.774Z",
   "sourceCommit": "a47d054ebb091d169a144b508dd4abe93cb48c7e",
   "state": "completed",
   "queries": [
@@ -18,9 +18,9 @@
   ],
   "candidates": [
     {
-      "id": 1486587289,
-      "repository": "ChefZihengChen/text-to-collage",
-      "stars": 5,
+      "id": 1433732249,
+      "repository": "yalongwastaken/git-koi",
+      "stars": 710,
       "license": "MIT",
       "signals": [
         "generative-art"
@@ -28,9 +28,19 @@
       "newlySeen": true
     },
     {
-      "id": 1487723265,
-      "repository": "LIghtJUNction/motion-skills",
-      "stars": 5,
+      "id": 1450418596,
+      "repository": "openDECTcell/opendectcell",
+      "stars": 35,
+      "license": "GPL-2.0",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": true
+    },
+    {
+      "id": 1269064677,
+      "repository": "alekcac/the-planet-thinks",
+      "stars": 3,
       "license": "MIT",
       "signals": [
         "generative-art"
@@ -40,7 +50,7 @@
     {
       "id": 1452733335,
       "repository": "fengyiqicoder/awesome-fable-5.2",
-      "stars": 2245,
+      "stars": 2375,
       "license": "CC0-1.0",
       "signals": [
         "ai-generated"
@@ -48,49 +58,9 @@
       "newlySeen": false
     },
     {
-      "id": 1304174300,
-      "repository": "corosolto/client",
-      "stars": 265,
-      "license": "AGPL-3.0",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 800083050,
-      "repository": "liamdugan/raid",
-      "stars": 229,
-      "license": "MIT",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 451809672,
-      "repository": "igr/gart",
-      "stars": 223,
-      "license": "BSD-2-Clause",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 374744219,
-      "repository": "repath-studio/repath-studio",
-      "stars": 177,
-      "license": "AGPL-3.0",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1465123810,
-      "repository": "Ivan666jjj/yuanmingyuan-restoration",
-      "stars": 129,
+      "id": 1482397108,
+      "repository": "a0s/ascii-reef",
+      "stars": 156,
       "license": "MIT",
       "signals": [
         "generative-art"
@@ -98,32 +68,12 @@
       "newlySeen": false
     },
     {
-      "id": 1402281540,
-      "repository": "dunkean/magna-urbis",
-      "stars": 77,
-      "license": "AGPL-3.0",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 313701704,
-      "repository": "8f4e/8f4e",
-      "stars": 45,
+      "id": 86194218,
+      "repository": "noisefactorllc/noisemaker",
+      "stars": 125,
       "license": "MIT",
       "signals": [
         "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1462294529,
-      "repository": "Blank2007/cuktech-ultra-tray",
-      "stars": 42,
-      "license": "MIT",
-      "signals": [
-        "ai-generated"
       ],
       "newlySeen": false
     },
@@ -132,6 +82,16 @@
       "repository": "MarkusNeusinger/anyplot",
       "stars": 30,
       "license": "MIT",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1455489419,
+      "repository": "ygx2378/awesome-fable-5-2-games",
+      "stars": 29,
+      "license": null,
       "signals": [
         "ai-generated"
       ],
@@ -158,6 +118,37 @@
       "newlySeen": false
     },
     {
+      "id": 1457695086,
+      "repository": "AI-Terrarium/terrarium",
+      "stars": 14,
+      "license": "CC0-1.0",
+      "signals": [
+        "ai-generated",
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1186987372,
+      "repository": "kekel87/pokemon-tactics",
+      "stars": 8,
+      "license": null,
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1473071979,
+      "repository": "meshtastic/meshtastic-aether",
+      "stars": 8,
+      "license": "GPL-3.0",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
       "id": 1230303781,
       "repository": "holoduke/vibe",
       "stars": 7,
@@ -172,6 +163,16 @@
       "repository": "jstevoh/chromaglass",
       "stars": 5,
       "license": null,
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1144076205,
+      "repository": "ariaxhan/substrate",
+      "stars": 4,
+      "license": "MIT",
       "signals": [
         "generative-art"
       ],
@@ -198,18 +199,18 @@
       "newlySeen": false
     },
     {
-      "id": 1245870478,
-      "repository": "pisanuw/claude-built-apps",
+      "id": 1152251368,
+      "repository": "TrebuchetDynamics/fractal-forge",
       "stars": 3,
-      "license": "MIT",
+      "license": "Apache-2.0",
       "signals": [
-        "ai-generated"
+        "generative-art"
       ],
       "newlySeen": false
     },
     {
-      "id": 1387038169,
-      "repository": "qwerty-ll/CustomizeYouProfile",
+      "id": 1450005474,
+      "repository": "KylinZhangQAQ/SaltPlayer-Mod-Updater",
       "stars": 3,
       "license": "MIT",
       "signals": [
@@ -343,6 +344,7 @@
     1262901708,
     1265180649,
     1265662023,
+    1269064677,
     1269313166,
     1272774651,
     1275327182,
@@ -442,6 +444,7 @@
     1431285431,
     1432619742,
     1433438555,
+    1433732249,
     1438497396,
     1439308037,
     1439317522,
@@ -455,6 +458,7 @@
     1448039352,
     1449942746,
     1450005474,
+    1450418596,
     1451758319,
     1452415213,
     1452733335,
