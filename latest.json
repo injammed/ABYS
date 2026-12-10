@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "id": "48409326908-1",
-  "checkedAt": "2026-12-09T21:27:35.774Z",
+  "id": "48670569239-1",
+  "checkedAt": "2026-12-10T23:15:40.746Z",
   "sourceCommit": "a47d054ebb091d169a144b508dd4abe93cb48c7e",
   "state": "completed",
   "queries": [
@@ -18,39 +18,19 @@
   ],
   "candidates": [
     {
-      "id": 1433732249,
-      "repository": "yalongwastaken/git-koi",
-      "stars": 710,
+      "id": 1462809885,
+      "repository": "AR-26710-1/dsh-plugin-scu-urp",
+      "stars": 5,
       "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1450418596,
-      "repository": "openDECTcell/opendectcell",
-      "stars": 35,
-      "license": "GPL-2.0",
       "signals": [
         "ai-generated"
       ],
       "newlySeen": true
     },
     {
-      "id": 1269064677,
-      "repository": "alekcac/the-planet-thinks",
-      "stars": 3,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": true
-    },
-    {
       "id": 1452733335,
       "repository": "fengyiqicoder/awesome-fable-5.2",
-      "stars": 2375,
+      "stars": 2446,
       "license": "CC0-1.0",
       "signals": [
         "ai-generated"
@@ -58,9 +38,19 @@
       "newlySeen": false
     },
     {
+      "id": 1433732249,
+      "repository": "yalongwastaken/git-koi",
+      "stars": 710,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
       "id": 1482397108,
       "repository": "a0s/ascii-reef",
-      "stars": 156,
+      "stars": 162,
       "license": "MIT",
       "signals": [
         "generative-art"
@@ -68,29 +58,29 @@
       "newlySeen": false
     },
     {
-      "id": 86194218,
-      "repository": "noisefactorllc/noisemaker",
-      "stars": 125,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1099222481,
-      "repository": "MarkusNeusinger/anyplot",
-      "stars": 30,
-      "license": "MIT",
+      "id": 1473117634,
+      "repository": "huangserva/manhattan-free-roam",
+      "stars": 133,
+      "license": null,
       "signals": [
         "ai-generated"
       ],
       "newlySeen": false
     },
     {
+      "id": 313701704,
+      "repository": "8f4e/8f4e",
+      "stars": 45,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
       "id": 1455489419,
       "repository": "ygx2378/awesome-fable-5-2-games",
-      "stars": 29,
+      "stars": 30,
       "license": null,
       "signals": [
         "ai-generated"
@@ -129,6 +119,16 @@
       "newlySeen": false
     },
     {
+      "id": 1368981509,
+      "repository": "peterwalker78/slipstream-desktop",
+      "stars": 9,
+      "license": "GPL-3.0",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
       "id": 1186987372,
       "repository": "kekel87/pokemon-tactics",
       "stars": 8,
@@ -139,10 +139,10 @@
       "newlySeen": false
     },
     {
-      "id": 1473071979,
-      "repository": "meshtastic/meshtastic-aether",
+      "id": 1415752723,
+      "repository": "shaderera/shaderera",
       "stars": 8,
-      "license": "GPL-3.0",
+      "license": "MIT",
       "signals": [
         "generative-art"
       ],
@@ -169,26 +169,6 @@
       "newlySeen": false
     },
     {
-      "id": 1144076205,
-      "repository": "ariaxhan/substrate",
-      "stars": 4,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1418763959,
-      "repository": "LN334/aurora",
-      "stars": 4,
-      "license": null,
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
       "id": 1485377476,
       "repository": "LingFengZZZ/dsh-shared-workspaces",
       "stars": 4,
@@ -209,12 +189,32 @@
       "newlySeen": false
     },
     {
-      "id": 1450005474,
-      "repository": "KylinZhangQAQ/SaltPlayer-Mod-Updater",
+      "id": 1245870478,
+      "repository": "pisanuw/claude-built-apps",
       "stars": 3,
       "license": "MIT",
       "signals": [
         "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1387038169,
+      "repository": "qwerty-ll/CustomizeYouProfile",
+      "stars": 3,
+      "license": "MIT",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1422287425,
+      "repository": "gke0op/argus",
+      "stars": 3,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
       ],
       "newlySeen": false
     }
@@ -473,6 +473,7 @@
     1460840496,
     1461934447,
     1462294529,
+    1462809885,
     1465123810,
     1470579877,
     1471449743,
