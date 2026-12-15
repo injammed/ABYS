@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "id": "49169664244-1",
-  "checkedAt": "2026-12-13T22:01:13.694Z",
+  "id": "49446100647-1",
+  "checkedAt": "2026-12-15T02:21:57.240Z",
   "sourceCommit": "a47d054ebb091d169a144b508dd4abe93cb48c7e",
   "state": "completed",
   "queries": [
@@ -18,40 +18,40 @@
   ],
   "candidates": [
     {
-      "id": 144604885,
-      "repository": "dstein64/neuralart",
-      "stars": 25,
-      "license": "MIT",
+      "id": 1200925389,
+      "repository": "ileivoivm/inkField",
+      "stars": 173,
+      "license": null,
       "signals": [
         "generative-art"
       ],
       "newlySeen": true
     },
     {
-      "id": 1494441241,
-      "repository": "ovidiuvio/worldsmith",
-      "stars": 12,
-      "license": "MIT",
+      "id": 322447221,
+      "repository": "dragosrotaru/xpscapes",
+      "stars": 8,
+      "license": null,
       "signals": [
         "generative-art"
       ],
       "newlySeen": true
     },
     {
-      "id": 1494280928,
-      "repository": "fengyiqicoder/awesome-gpt-6.3-astra",
-      "stars": 5,
-      "license": "CC0-1.0",
+      "id": 1482360474,
+      "repository": "l1vmet3s/touchdesigner",
+      "stars": 7,
+      "license": null,
       "signals": [
-        "ai-generated"
+        "generative-art"
       ],
       "newlySeen": true
     },
     {
-      "id": 1404273857,
-      "repository": "beiwater/awesome-world-execute-me",
+      "id": 1463166490,
+      "repository": "Cryptopiy/Claude-Opus-5.5-Atomic-Bombs",
       "stars": 3,
-      "license": "CC0-1.0",
+      "license": "MIT",
       "signals": [
         "ai-generated"
       ],
@@ -60,7 +60,7 @@
     {
       "id": 525592995,
       "repository": "invoke-ai/InvokeAI",
-      "stars": 29346,
+      "stars": 29358,
       "license": "Apache-2.0",
       "signals": [
         "generative-art"
@@ -68,19 +68,9 @@
       "newlySeen": false
     },
     {
-      "id": 1402281540,
-      "repository": "dunkean/magna-urbis",
-      "stars": 85,
-      "license": "AGPL-3.0",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 313701704,
-      "repository": "8f4e/8f4e",
-      "stars": 46,
+      "id": 86194218,
+      "repository": "noisefactorllc/noisemaker",
+      "stars": 125,
       "license": "MIT",
       "signals": [
         "generative-art"
@@ -108,19 +98,9 @@
       "newlySeen": false
     },
     {
-      "id": 1448039352,
-      "repository": "TanCan1998/uxian",
-      "stars": 23,
-      "license": "GPL-3.0",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
       "id": 1458229715,
       "repository": "GuoCoder/awesome-html-games",
-      "stars": 20,
+      "stars": 21,
       "license": null,
       "signals": [
         "ai-generated"
@@ -142,7 +122,7 @@
       "id": 1487723265,
       "repository": "LIghtJUNction/motion-skills",
       "stars": 11,
-      "license": "MIT",
+      "license": null,
       "signals": [
         "generative-art"
       ],
@@ -159,12 +139,22 @@
       "newlySeen": false
     },
     {
-      "id": 1433438555,
-      "repository": "4786925/OldBiliRetro",
-      "stars": 6,
-      "license": "GPL-3.0",
+      "id": 1319678904,
+      "repository": "statico/nethack-tiles-client",
+      "stars": 8,
+      "license": "MIT",
       "signals": [
         "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1473071979,
+      "repository": "meshtastic/meshtastic-aether",
+      "stars": 8,
+      "license": "GPL-3.0",
+      "signals": [
+        "generative-art"
       ],
       "newlySeen": false
     },
@@ -179,12 +169,22 @@
       "newlySeen": false
     },
     {
-      "id": 1144076205,
-      "repository": "ariaxhan/substrate",
-      "stars": 4,
+      "id": 1314017928,
+      "repository": "provemark/content-credentials",
+      "stars": 5,
       "license": "MIT",
       "signals": [
-        "generative-art"
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1462809885,
+      "repository": "AR-26710-1/dsh-plugin-scu-urp",
+      "stars": 5,
+      "license": "MIT",
+      "signals": [
+        "ai-generated"
       ],
       "newlySeen": false
     },
@@ -199,18 +199,18 @@
       "newlySeen": false
     },
     {
-      "id": 1269064677,
-      "repository": "alekcac/the-planet-thinks",
+      "id": 1235095557,
+      "repository": "shengyu-meng/granted-hours",
       "stars": 3,
-      "license": "MIT",
+      "license": null,
       "signals": [
         "generative-art"
       ],
       "newlySeen": false
     },
     {
-      "id": 1387038169,
-      "repository": "qwerty-ll/CustomizeYouProfile",
+      "id": 1245870478,
+      "repository": "pisanuw/claude-built-apps",
       "stars": 3,
       "license": "MIT",
       "signals": [
@@ -235,6 +235,7 @@
     297687306,
     308233855,
     313701704,
+    322447221,
     342456712,
     352382800,
     355805398,
@@ -321,6 +322,7 @@
     1186987372,
     1190257819,
     1194821384,
+    1200925389,
     1202177971,
     1208109413,
     1208602761,
@@ -478,6 +480,7 @@
     1461934447,
     1462294529,
     1462809885,
+    1463166490,
     1463468748,
     1465123810,
     1470579877,
@@ -486,6 +489,7 @@
     1473117634,
     1477235688,
     1479380360,
+    1482360474,
     1482397108,
     1485377476,
     1486587289,
