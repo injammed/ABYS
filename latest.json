@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "id": "49859170313-1",
-  "checkedAt": "2026-12-16T17:27:06.794Z",
+  "id": "50065333691-1",
+  "checkedAt": "2026-12-17T13:35:39.515Z",
   "sourceCommit": "a47d054ebb091d169a144b508dd4abe93cb48c7e",
   "state": "completed",
   "queries": [
@@ -18,19 +18,9 @@
   ],
   "candidates": [
     {
-      "id": 1496391254,
-      "repository": "Chaotic-Pendulum/Gensokyo-3D",
-      "stars": 56,
-      "license": "MIT",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1497162284,
-      "repository": "Yhmx6/YHMX",
-      "stars": 44,
+      "id": 1182655876,
+      "repository": "Shpigford/studio",
+      "stars": 176,
       "license": "MIT",
       "signals": [
         "generative-art"
@@ -38,60 +28,50 @@
       "newlySeen": true
     },
     {
-      "id": 1492018017,
-      "repository": "gleaner-project/gleaner",
-      "stars": 10,
-      "license": "Apache-2.0",
+      "id": 1074225565,
+      "repository": "ryuryukke/MINT",
+      "stars": 7,
+      "license": "MIT",
       "signals": [
         "ai-generated"
       ],
       "newlySeen": true
     },
     {
-      "id": 1374403405,
-      "repository": "cYoren/asciipaper-engine",
-      "stars": 4,
-      "license": "MIT",
+      "id": 1496289143,
+      "repository": "oSnowballo/dsh-session-log-export",
+      "stars": 3,
+      "license": "CC0-1.0",
       "signals": [
-        "generative-art"
+        "ai-generated"
       ],
       "newlySeen": true
     },
     {
-      "id": 1450418596,
-      "repository": "openDECTcell/opendectcell",
-      "stars": 52,
-      "license": "GPL-2.0",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1190257819,
-      "repository": "Mattbusel/proof-engine",
-      "stars": 33,
-      "license": "MIT",
+      "id": 151634693,
+      "repository": "openrndr/orx",
+      "stars": 142,
+      "license": "BSD-2-Clause",
       "signals": [
         "generative-art"
       ],
       "newlySeen": false
     },
     {
-      "id": 1099222481,
-      "repository": "MarkusNeusinger/anyplot",
-      "stars": 30,
-      "license": "MIT",
+      "id": 1473117634,
+      "repository": "huangserva/manhattan-free-roam",
+      "stars": 141,
+      "license": null,
       "signals": [
         "ai-generated"
       ],
       "newlySeen": false
     },
     {
-      "id": 1245060445,
-      "repository": "eaviles/Ollin",
-      "stars": 22,
-      "license": "MIT",
+      "id": 1138060581,
+      "repository": "eljojo/estrella",
+      "stars": 109,
+      "license": null,
       "signals": [
         "generative-art"
       ],
@@ -100,7 +80,7 @@
     {
       "id": 1494280928,
       "repository": "fengyiqicoder/awesome-gpt-6.3-astra",
-      "stars": 18,
+      "stars": 19,
       "license": "CC0-1.0",
       "signals": [
         "ai-generated"
@@ -110,7 +90,7 @@
     {
       "id": 1457695086,
       "repository": "AI-Terrarium/terrarium",
-      "stars": 14,
+      "stars": 15,
       "license": "CC0-1.0",
       "signals": [
         "ai-generated",
@@ -149,10 +129,10 @@
       "newlySeen": false
     },
     {
-      "id": 322447221,
-      "repository": "dragosrotaru/xpscapes",
-      "stars": 8,
-      "license": null,
+      "id": 1438497396,
+      "repository": "g1lg1l/velo",
+      "stars": 9,
+      "license": "Apache-2.0",
       "signals": [
         "generative-art"
       ],
@@ -169,12 +149,32 @@
       "newlySeen": false
     },
     {
+      "id": 1217888271,
+      "repository": "sorny/erzberg",
+      "stars": 7,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
       "id": 1202177971,
       "repository": "jstevoh/chromaglass",
       "stars": 5,
       "license": null,
       "signals": [
         "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1485377476,
+      "repository": "LingFengZZZ/dsh-shared-workspaces",
+      "stars": 4,
+      "license": null,
+      "signals": [
+        "ai-generated"
       ],
       "newlySeen": false
     },
@@ -287,6 +287,7 @@
     1053323829,
     1058699349,
     1069848521,
+    1074225565,
     1088429461,
     1089922256,
     1097790631,
@@ -317,6 +318,7 @@
     1177060213,
     1177064081,
     1177292696,
+    1182655876,
     1182901152,
     1185183114,
     1186987372,
@@ -501,6 +503,7 @@
     1492018017,
     1494280928,
     1494441241,
+    1496289143,
     1496391254,
     1497162284
   ]
