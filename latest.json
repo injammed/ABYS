@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "id": "50065333691-1",
-  "checkedAt": "2026-12-17T13:35:39.515Z",
+  "id": "50301711960-1",
+  "checkedAt": "2026-12-18T13:08:13.036Z",
   "sourceCommit": "a47d054ebb091d169a144b508dd4abe93cb48c7e",
   "state": "completed",
   "queries": [
@@ -18,19 +18,9 @@
   ],
   "candidates": [
     {
-      "id": 1182655876,
-      "repository": "Shpigford/studio",
-      "stars": 176,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1074225565,
-      "repository": "ryuryukke/MINT",
-      "stars": 7,
+      "id": 1337621008,
+      "repository": "cpeoples/ai-watermark-detector",
+      "stars": 14,
       "license": "MIT",
       "signals": [
         "ai-generated"
@@ -38,52 +28,82 @@
       "newlySeen": true
     },
     {
-      "id": 1496289143,
-      "repository": "oSnowballo/dsh-session-log-export",
+      "id": 1395455994,
+      "repository": "gradetwo/yanshi",
       "stars": 3,
-      "license": "CC0-1.0",
+      "license": "MIT",
       "signals": [
-        "ai-generated"
+        "generative-art"
       ],
       "newlySeen": true
     },
     {
-      "id": 151634693,
-      "repository": "openrndr/orx",
-      "stars": 142,
-      "license": "BSD-2-Clause",
+      "id": 525592995,
+      "repository": "invoke-ai/InvokeAI",
+      "stars": 29381,
+      "license": "Apache-2.0",
       "signals": [
         "generative-art"
       ],
       "newlySeen": false
     },
     {
-      "id": 1473117634,
-      "repository": "huangserva/manhattan-free-roam",
-      "stars": 141,
-      "license": null,
+      "id": 1304174300,
+      "repository": "corosolto/client",
+      "stars": 265,
+      "license": "AGPL-3.0",
       "signals": [
         "ai-generated"
       ],
       "newlySeen": false
     },
     {
-      "id": 1138060581,
-      "repository": "eljojo/estrella",
-      "stars": 109,
-      "license": null,
+      "id": 1465123810,
+      "repository": "Ivan666jjj/yuanmingyuan-restoration",
+      "stars": 143,
+      "license": "MIT",
       "signals": [
         "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1099222481,
+      "repository": "MarkusNeusinger/anyplot",
+      "stars": 30,
+      "license": "MIT",
+      "signals": [
+        "ai-generated"
       ],
       "newlySeen": false
     },
     {
       "id": 1494280928,
       "repository": "fengyiqicoder/awesome-gpt-6.3-astra",
-      "stars": 19,
+      "stars": 22,
       "license": "CC0-1.0",
       "signals": [
         "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1314018204,
+      "repository": "dwkrider/Math-Art",
+      "stars": 19,
+      "license": null,
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1276131924,
+      "repository": "lolly-tools/lolly",
+      "stars": 15,
+      "license": "MPL-2.0",
+      "signals": [
+        "generative-art"
       ],
       "newlySeen": false
     },
@@ -99,19 +119,9 @@
       "newlySeen": false
     },
     {
-      "id": 1099326996,
-      "repository": "marcuswendt/cascade",
-      "stars": 13,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1487723265,
-      "repository": "LIghtJUNction/motion-skills",
-      "stars": 12,
+      "id": 322447221,
+      "repository": "dragosrotaru/xpscapes",
+      "stars": 9,
       "license": null,
       "signals": [
         "generative-art"
@@ -129,19 +139,9 @@
       "newlySeen": false
     },
     {
-      "id": 1438497396,
-      "repository": "g1lg1l/velo",
-      "stars": 9,
-      "license": "Apache-2.0",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
       "id": 1152251368,
       "repository": "TrebuchetDynamics/fractal-forge",
-      "stars": 7,
+      "stars": 8,
       "license": "Apache-2.0",
       "signals": [
         "generative-art"
@@ -149,9 +149,9 @@
       "newlySeen": false
     },
     {
-      "id": 1217888271,
-      "repository": "sorny/erzberg",
-      "stars": 7,
+      "id": 1106063925,
+      "repository": "Het161/Het161",
+      "stars": 6,
       "license": "MIT",
       "signals": [
         "generative-art"
@@ -171,7 +171,7 @@
     {
       "id": 1485377476,
       "repository": "LingFengZZZ/dsh-shared-workspaces",
-      "stars": 4,
+      "stars": 5,
       "license": null,
       "signals": [
         "ai-generated"
@@ -373,6 +373,7 @@
     1333698951,
     1335431007,
     1335742225,
+    1337621008,
     1338088761,
     1338283854,
     1339231040,
@@ -409,6 +410,7 @@
     1393034919,
     1394103683,
     1395436657,
+    1395455994,
     1398313770,
     1398674085,
     1401555710,
