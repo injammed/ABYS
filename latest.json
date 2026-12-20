@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "id": "50488204839-1",
-  "checkedAt": "2026-12-19T12:37:01.460Z",
+  "id": "50626648201-1",
+  "checkedAt": "2026-12-20T12:43:07.955Z",
   "sourceCommit": "a47d054ebb091d169a144b508dd4abe93cb48c7e",
   "state": "completed",
   "queries": [
@@ -18,59 +18,69 @@
   ],
   "candidates": [
     {
-      "id": 714672097,
-      "repository": "Avaray/stable-diffusion-simple-wildcards",
-      "stars": 28,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1498647252,
-      "repository": "jordanxjason08-ironman/GitSteam",
-      "stars": 7,
-      "license": null,
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1500397782,
-      "repository": "qcdong2016/Vibe",
-      "stars": 5,
-      "license": "MIT",
+      "id": 1470981192,
+      "repository": "mintdotgg/free-3d-models",
+      "stars": 6,
+      "license": "CC0-1.0",
       "signals": [
         "ai-generated"
       ],
       "newlySeen": true
     },
     {
-      "id": 1486655630,
-      "repository": "SolshineCode/EntheoLoom",
-      "stars": 4,
-      "license": "AGPL-3.0",
+      "id": 1481740539,
+      "repository": "SUDARSHANCHAUDHARI/PythonASCIIChristmasTreeTerminal",
+      "stars": 3,
+      "license": "MIT",
       "signals": [
         "generative-art"
       ],
       "newlySeen": true
     },
     {
-      "id": 374744219,
-      "repository": "repath-studio/repath-studio",
-      "stars": 177,
-      "license": "AGPL-3.0",
+      "id": 1482158272,
+      "repository": "SUDARSHANCHAUDHARI/ThreeJSParticleSwarm",
+      "stars": 3,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": true
+    },
+    {
+      "id": 81895167,
+      "repository": "css-doodle/css-doodle",
+      "stars": 6106,
+      "license": "MPL-2.0",
       "signals": [
         "generative-art"
       ],
       "newlySeen": false
     },
     {
-      "id": 86194218,
-      "repository": "noisefactorllc/noisemaker",
-      "stars": 126,
+      "id": 1338283854,
+      "repository": "chengmarc/minecraft-citygen",
+      "stars": 415,
+      "license": "Apache-2.0",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 451809672,
+      "repository": "igr/gart",
+      "stars": 235,
+      "license": "BSD-2-Clause",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1465123810,
+      "repository": "Ivan666jjj/yuanmingyuan-restoration",
+      "stars": 145,
       "license": "MIT",
       "signals": [
         "generative-art"
@@ -78,12 +88,12 @@
       "newlySeen": false
     },
     {
-      "id": 1272774651,
-      "repository": "yuki4266/yuki4266",
-      "stars": 47,
-      "license": "MIT",
+      "id": 1455489419,
+      "repository": "ygx2378/awesome-fable-5-2-games",
+      "stars": 32,
+      "license": null,
       "signals": [
-        "generative-art"
+        "ai-generated"
       ],
       "newlySeen": false
     },
@@ -98,10 +108,10 @@
       "newlySeen": false
     },
     {
-      "id": 1494280928,
-      "repository": "fengyiqicoder/awesome-gpt-6.3-astra",
-      "stars": 23,
-      "license": "CC0-1.0",
+      "id": 1458229715,
+      "repository": "GuoCoder/awesome-html-games",
+      "stars": 27,
+      "license": null,
       "signals": [
         "ai-generated"
       ],
@@ -110,7 +120,7 @@
     {
       "id": 1457695086,
       "repository": "AI-Terrarium/terrarium",
-      "stars": 16,
+      "stars": 17,
       "license": "CC0-1.0",
       "signals": [
         "ai-generated",
@@ -119,19 +129,9 @@
       "newlySeen": false
     },
     {
-      "id": 1230303781,
-      "repository": "holoduke/vibe",
-      "stars": 9,
-      "license": "MIT",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
       "id": 1152251368,
       "repository": "TrebuchetDynamics/fractal-forge",
-      "stars": 8,
+      "stars": 10,
       "license": "Apache-2.0",
       "signals": [
         "generative-art"
@@ -139,19 +139,19 @@
       "newlySeen": false
     },
     {
-      "id": 1202177971,
-      "repository": "jstevoh/chromaglass",
-      "stars": 5,
-      "license": null,
+      "id": 1230303781,
+      "repository": "holoduke/vibe",
+      "stars": 10,
+      "license": "MIT",
       "signals": [
-        "generative-art"
+        "ai-generated"
       ],
       "newlySeen": false
     },
     {
-      "id": 1450005474,
-      "repository": "KylinZhangQAQ/SaltPlayer-Mod-Updater",
-      "stars": 5,
+      "id": 1074225565,
+      "repository": "ryuryukke/MINT",
+      "stars": 7,
       "license": "MIT",
       "signals": [
         "ai-generated"
@@ -169,22 +169,22 @@
       "newlySeen": false
     },
     {
-      "id": 1395455994,
-      "repository": "gradetwo/yanshi",
+      "id": 1058699349,
+      "repository": "benckx/european-city-simulation",
       "stars": 4,
-      "license": "MIT",
+      "license": "LGPL-3.0",
       "signals": [
         "generative-art"
       ],
       "newlySeen": false
     },
     {
-      "id": 1245870478,
-      "repository": "pisanuw/claude-built-apps",
-      "stars": 3,
-      "license": "MIT",
+      "id": 1395455994,
+      "repository": "gradetwo/yanshi",
+      "stars": 4,
+      "license": null,
       "signals": [
-        "ai-generated"
+        "generative-art"
       ],
       "newlySeen": false
     },
@@ -493,11 +493,14 @@
     1463468748,
     1465123810,
     1470579877,
+    1470981192,
     1471449743,
     1473071979,
     1473117634,
     1477235688,
     1479380360,
+    1481740539,
+    1482158272,
     1482360474,
     1482397108,
     1485377476,
