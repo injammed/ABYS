@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "id": "51082003611-1",
-  "checkedAt": "2026-12-22T14:26:48.552Z",
+  "id": "51352080240-1",
+  "checkedAt": "2026-12-23T14:09:05.587Z",
   "sourceCommit": "a47d054ebb091d169a144b508dd4abe93cb48c7e",
   "state": "completed",
   "queries": [
@@ -18,39 +18,49 @@
   ],
   "candidates": [
     {
-      "id": 1444262544,
-      "repository": "syydaniel/awesome-code-animation",
-      "stars": 325,
+      "id": 1473006829,
+      "repository": "fengyiqicoder/awesome-opus-5.6",
+      "stars": 13,
       "license": "CC0-1.0",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": true
+    },
+    {
+      "id": 1439430391,
+      "repository": "kevinraymond/florilegium",
+      "stars": 1734,
+      "license": "MIT",
       "signals": [
         "generative-art"
       ],
-      "newlySeen": true
+      "newlySeen": false
     },
     {
-      "id": 1257011706,
-      "repository": "nilgpt2024/web-game",
-      "stars": 3,
-      "license": "Apache-2.0",
+      "id": 1325479147,
+      "repository": "n1m21n/Infinite",
+      "stars": 374,
+      "license": null,
       "signals": [
-        "ai-generated"
+        "generative-art"
       ],
-      "newlySeen": true
+      "newlySeen": false
     },
     {
-      "id": 1304174300,
-      "repository": "corosolto/client",
-      "stars": 265,
-      "license": "AGPL-3.0",
+      "id": 451809672,
+      "repository": "igr/gart",
+      "stars": 236,
+      "license": "BSD-2-Clause",
       "signals": [
-        "ai-generated"
+        "generative-art"
       ],
       "newlySeen": false
     },
     {
       "id": 1480834138,
       "repository": "xjsbx8/mochi-tree",
-      "stars": 110,
+      "stars": 112,
       "license": "MIT",
       "signals": [
         "generative-art"
@@ -58,12 +68,32 @@
       "newlySeen": false
     },
     {
-      "id": 1249530755,
-      "repository": "Pantani/tdmcp",
-      "stars": 70,
+      "id": 1453991718,
+      "repository": "Hayato1031/asobi",
+      "stars": 47,
       "license": "MIT",
       "signals": [
         "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 313701704,
+      "repository": "8f4e/8f4e",
+      "stars": 46,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1412848801,
+      "repository": "Blank2007/DroidExtend",
+      "stars": 34,
+      "license": null,
+      "signals": [
+        "ai-generated"
       ],
       "newlySeen": false
     },
@@ -72,6 +102,16 @@
       "repository": "MarkusNeusinger/anyplot",
       "stars": 30,
       "license": "MIT",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1458229715,
+      "repository": "GuoCoder/awesome-html-games",
+      "stars": 27,
+      "license": null,
       "signals": [
         "ai-generated"
       ],
@@ -89,11 +129,21 @@
     },
     {
       "id": 1230303781,
-      "repository": "holoduke/vibe",
-      "stars": 12,
+      "repository": "holoduke/Vibe",
+      "stars": 13,
       "license": "MIT",
       "signals": [
         "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1482360474,
+      "repository": "l1vmet3s/touchdesigner",
+      "stars": 11,
+      "license": null,
+      "signals": [
+        "generative-art"
       ],
       "newlySeen": false
     },
@@ -108,60 +158,20 @@
       "newlySeen": false
     },
     {
-      "id": 1327302854,
-      "repository": "reneweller-coding/KaleidoscopeEnhanced",
-      "stars": 10,
-      "license": null,
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1341904886,
-      "repository": "kiaquila/ember",
-      "stars": 10,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1211288343,
-      "repository": "ViewCompose/ViewCompose",
+      "id": 1438497396,
+      "repository": "g1lg1l/velo",
       "stars": 9,
-      "license": "MIT",
+      "license": "Apache-2.0",
       "signals": [
-        "ai-generated"
+        "generative-art"
       ],
       "newlySeen": false
     },
     {
-      "id": 1504137803,
-      "repository": "WanX609/PhotoMind",
+      "id": 1470981192,
+      "repository": "mintdotgg/free-3d-models",
       "stars": 8,
-      "license": "AGPL-3.0",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1202177971,
-      "repository": "jstevoh/chromaglass",
-      "stars": 5,
-      "license": null,
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1485377476,
-      "repository": "LingFengZZZ/dsh-shared-workspaces",
-      "stars": 5,
-      "license": "MIT",
+      "license": "CC0-1.0",
       "signals": [
         "ai-generated"
       ],
@@ -170,7 +180,7 @@
     {
       "id": 1500397782,
       "repository": "qcdong2016/NB3D",
-      "stars": 5,
+      "stars": 6,
       "license": "MIT",
       "signals": [
         "ai-generated"
@@ -178,19 +188,9 @@
       "newlySeen": false
     },
     {
-      "id": 1395455994,
-      "repository": "gradetwo/yanshi",
-      "stars": 4,
-      "license": null,
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1224712502,
-      "repository": "Paraso42/Qbao",
-      "stars": 3,
+      "id": 1485377476,
+      "repository": "LingFengZZZ/dsh-shared-workspaces",
+      "stars": 5,
       "license": "MIT",
       "signals": [
         "ai-generated"
@@ -497,6 +497,7 @@
     1470579877,
     1470981192,
     1471449743,
+    1473006829,
     1473071979,
     1473117634,
     1477235688,
