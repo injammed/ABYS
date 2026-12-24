@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "id": "51352080240-1",
-  "checkedAt": "2026-12-23T14:09:05.587Z",
+  "id": "51601810349-1",
+  "checkedAt": "2026-12-24T14:11:17.903Z",
   "sourceCommit": "a47d054ebb091d169a144b508dd4abe93cb48c7e",
   "state": "completed",
   "queries": [
@@ -18,29 +18,29 @@
   ],
   "candidates": [
     {
-      "id": 1473006829,
-      "repository": "fengyiqicoder/awesome-opus-5.6",
-      "stars": 13,
-      "license": "CC0-1.0",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1439430391,
-      "repository": "kevinraymond/florilegium",
-      "stars": 1734,
+      "id": 1508561618,
+      "repository": "dogukanerguner/vithree",
+      "stars": 10,
       "license": "MIT",
       "signals": [
         "generative-art"
       ],
-      "newlySeen": false
+      "newlySeen": true
+    },
+    {
+      "id": 1500182464,
+      "repository": "genspark-ai/awesome-gpt-6.3-astra-prompts",
+      "stars": 3,
+      "license": "CC-BY-4.0",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": true
     },
     {
       "id": 1325479147,
       "repository": "n1m21n/Infinite",
-      "stars": 374,
+      "stars": 379,
       "license": null,
       "signals": [
         "generative-art"
@@ -48,22 +48,42 @@
       "newlySeen": false
     },
     {
-      "id": 451809672,
-      "repository": "igr/gart",
-      "stars": 236,
-      "license": "BSD-2-Clause",
+      "id": 1404086905,
+      "repository": "billpwchan/sakura-fantasy",
+      "stars": 173,
+      "license": "MIT",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1473117634,
+      "repository": "huangserva/manhattan-free-roam",
+      "stars": 147,
+      "license": null,
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1138060581,
+      "repository": "eljojo/estrella",
+      "stars": 109,
+      "license": null,
       "signals": [
         "generative-art"
       ],
       "newlySeen": false
     },
     {
-      "id": 1480834138,
-      "repository": "xjsbx8/mochi-tree",
-      "stars": 112,
+      "id": 1403371776,
+      "repository": "billpwchan/neon-zenith",
+      "stars": 87,
       "license": "MIT",
       "signals": [
-        "generative-art"
+        "ai-generated"
       ],
       "newlySeen": false
     },
@@ -78,72 +98,12 @@
       "newlySeen": false
     },
     {
-      "id": 313701704,
-      "repository": "8f4e/8f4e",
-      "stars": 46,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1412848801,
-      "repository": "Blank2007/DroidExtend",
-      "stars": 34,
-      "license": null,
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
       "id": 1099222481,
       "repository": "MarkusNeusinger/anyplot",
       "stars": 30,
       "license": "MIT",
       "signals": [
         "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1458229715,
-      "repository": "GuoCoder/awesome-html-games",
-      "stars": 27,
-      "license": null,
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1276131924,
-      "repository": "lolly-tools/lolly",
-      "stars": 15,
-      "license": "MPL-2.0",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1230303781,
-      "repository": "holoduke/Vibe",
-      "stars": 13,
-      "license": "MIT",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1482360474,
-      "repository": "l1vmet3s/touchdesigner",
-      "stars": 11,
-      "license": null,
-      "signals": [
-        "generative-art"
       ],
       "newlySeen": false
     },
@@ -158,32 +118,42 @@
       "newlySeen": false
     },
     {
-      "id": 1438497396,
-      "repository": "g1lg1l/velo",
-      "stars": 9,
-      "license": "Apache-2.0",
+      "id": 1327302854,
+      "repository": "reneweller-coding/KaleidoscopeEnhanced",
+      "stars": 10,
+      "license": null,
       "signals": [
         "generative-art"
       ],
       "newlySeen": false
     },
     {
-      "id": 1470981192,
-      "repository": "mintdotgg/free-3d-models",
-      "stars": 8,
-      "license": "CC0-1.0",
+      "id": 1403864656,
+      "repository": "billpwchan/halcyon",
+      "stars": 9,
+      "license": "MIT",
       "signals": [
         "ai-generated"
       ],
       "newlySeen": false
     },
     {
-      "id": 1500397782,
-      "repository": "qcdong2016/NB3D",
-      "stars": 6,
-      "license": "MIT",
+      "id": 1473071979,
+      "repository": "meshtastic/meshtastic-aether",
+      "stars": 8,
+      "license": "GPL-3.0",
       "signals": [
-        "ai-generated"
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1395455994,
+      "repository": "gradetwo/yanshi",
+      "stars": 5,
+      "license": null,
+      "signals": [
+        "generative-art"
       ],
       "newlySeen": false
     },
@@ -198,12 +168,42 @@
       "newlySeen": false
     },
     {
+      "id": 1403887038,
+      "repository": "billpwchan/utsuroi",
+      "stars": 4,
+      "license": "MIT",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
       "id": 1245870478,
       "repository": "pisanuw/claude-built-apps",
       "stars": 3,
       "license": "MIT",
       "signals": [
         "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1257011706,
+      "repository": "nilgpt2024/web-game",
+      "stars": 3,
+      "license": "Apache-2.0",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1269064677,
+      "repository": "alekcac/the-planet-thinks",
+      "stars": 3,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
       ],
       "newlySeen": false
     },
@@ -518,7 +518,9 @@
     1496391254,
     1497162284,
     1498647252,
+    1500182464,
     1500397782,
-    1504137803
+    1504137803,
+    1508561618
   ]
 }
