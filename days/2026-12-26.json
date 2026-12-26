@@ -58,5 +58,35 @@
     "outcome": "reachable",
     "status": 200,
     "latencyMs": 154
+  },
+  {
+    "sequence": 1369,
+    "time": "2026-12-26T14:05:38.317Z",
+    "source": "aetimm-probe",
+    "kind": "infrastructure",
+    "target": "home",
+    "outcome": "reachable",
+    "status": 200,
+    "latencyMs": 388
+  },
+  {
+    "sequence": 1370,
+    "time": "2026-12-26T14:05:38.317Z",
+    "source": "aetimm-probe",
+    "kind": "infrastructure",
+    "target": "eye",
+    "outcome": "reachable",
+    "status": 200,
+    "latencyMs": 206
+  },
+  {
+    "sequence": 1371,
+    "time": "2026-12-26T14:05:38.317Z",
+    "source": "aetimm-probe",
+    "kind": "infrastructure",
+    "target": "shop",
+    "outcome": "reachable",
+    "status": 200,
+    "latencyMs": 155
   }
 ]
