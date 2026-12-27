@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "id": "51954850094-1",
-  "checkedAt": "2026-12-26T13:32:22.881Z",
+  "id": "52117652268-1",
+  "checkedAt": "2026-12-27T13:45:35.864Z",
   "sourceCommit": "a47d054ebb091d169a144b508dd4abe93cb48c7e",
   "state": "completed",
   "queries": [
@@ -18,39 +18,49 @@
   ],
   "candidates": [
     {
-      "id": 1499321682,
-      "repository": "usmanmahfooz/claude-3d-animator",
-      "stars": 25,
-      "license": null,
+      "id": 553319829,
+      "repository": "fralonra/wgshadertoy",
+      "stars": 124,
+      "license": "MIT",
       "signals": [
         "generative-art"
       ],
       "newlySeen": true
     },
     {
-      "id": 220951503,
-      "repository": "abey79/vpype",
-      "stars": 1000,
+      "id": 1386947688,
+      "repository": "Clinton-Fola/critters",
+      "stars": 4,
       "license": "MIT",
       "signals": [
         "generative-art"
       ],
-      "newlySeen": false
+      "newlySeen": true
     },
     {
-      "id": 1338283854,
-      "repository": "chengmarc/minecraft-citygen",
-      "stars": 417,
-      "license": "Apache-2.0",
+      "id": 1511931564,
+      "repository": "sharknado55/afterglow",
+      "stars": 4,
+      "license": "GPL-3.0",
       "signals": [
         "generative-art"
       ],
-      "newlySeen": false
+      "newlySeen": true
     },
     {
-      "id": 1325479147,
-      "repository": "n1m21n/Infinite",
-      "stars": 381,
+      "id": 1389909700,
+      "repository": "agtdarkshadow04/agt_knowledge_base",
+      "stars": 3,
+      "license": "MIT",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": true
+    },
+    {
+      "id": 1498647252,
+      "repository": "jordanxjason08-ironman/GitSteam",
+      "stars": 224,
       "license": null,
       "signals": [
         "generative-art"
@@ -58,29 +68,9 @@
       "newlySeen": false
     },
     {
-      "id": 1404086905,
-      "repository": "billpwchan/sakura-fantasy",
-      "stars": 175,
-      "license": "MIT",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1403371776,
-      "repository": "billpwchan/neon-zenith",
-      "stars": 89,
-      "license": "MIT",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1412848801,
-      "repository": "Blank2007/DroidExtend",
-      "stars": 35,
+      "id": 1473117634,
+      "repository": "huangserva/manhattan-free-roam",
+      "stars": 149,
       "license": null,
       "signals": [
         "ai-generated"
@@ -88,12 +78,22 @@
       "newlySeen": false
     },
     {
-      "id": 1099222481,
-      "repository": "MarkusNeusinger/anyplot",
-      "stars": 30,
-      "license": "MIT",
+      "id": 1105562494,
+      "repository": "levz0r/awesome-vibecoded-apps",
+      "stars": 69,
+      "license": "CC0-1.0",
       "signals": [
         "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1449942746,
+      "repository": "Dicklesworthstone/frankenlife",
+      "stars": 18,
+      "license": null,
+      "signals": [
+        "generative-art"
       ],
       "newlySeen": false
     },
@@ -119,6 +119,26 @@
       "newlySeen": false
     },
     {
+      "id": 1276131924,
+      "repository": "lolly-tools/lolly",
+      "stars": 15,
+      "license": "MPL-2.0",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1508561618,
+      "repository": "dogukanerguner/vithree",
+      "stars": 15,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
       "id": 1230303781,
       "repository": "holoduke/Vibe",
       "stars": 14,
@@ -139,16 +159,6 @@
       "newlySeen": false
     },
     {
-      "id": 1504137803,
-      "repository": "WanX609/PhotoMind",
-      "stars": 9,
-      "license": "AGPL-3.0",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
       "id": 1182901152,
       "repository": "juliosuas/ai-garden",
       "stars": 5,
@@ -159,8 +169,8 @@
       "newlySeen": false
     },
     {
-      "id": 1202177971,
-      "repository": "jstevoh/chromaglass",
+      "id": 1395455994,
+      "repository": "gradetwo/yanshi",
       "stars": 5,
       "license": null,
       "signals": [
@@ -169,12 +179,12 @@
       "newlySeen": false
     },
     {
-      "id": 1500182464,
-      "repository": "genspark-ai/awesome-gpt-6.3-astra-prompts",
-      "stars": 4,
-      "license": "CC-BY-4.0",
+      "id": 1224712502,
+      "repository": "Paraso42/Qbao",
+      "stars": 3,
+      "license": "MIT",
       "signals": [
-        "generative-art"
+        "ai-generated"
       ],
       "newlySeen": false
     },
@@ -185,16 +195,6 @@
       "license": "MIT",
       "signals": [
         "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1269064677,
-      "repository": "alekcac/the-planet-thinks",
-      "stars": 3,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
       ],
       "newlySeen": false
     },
@@ -258,6 +258,7 @@
     528152092,
     530687417,
     531567556,
+    553319829,
     554771302,
     581913613,
     584639396,
@@ -404,12 +405,14 @@
     1383631049,
     1384845766,
     1386555049,
+    1386947688,
     1387038169,
     1387056608,
     1387344556,
     1387681155,
     1388327805,
     1388367915,
+    1389909700,
     1390095889,
     1391100311,
     1393034919,
@@ -525,6 +528,7 @@
     1500182464,
     1500397782,
     1504137803,
-    1508561618
+    1508561618,
+    1511931564
   ]
 }
