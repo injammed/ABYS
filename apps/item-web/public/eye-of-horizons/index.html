@@ -1,0 +1,188 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AETIMM · Eye of Horizons</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#080b10;color:#faf4e7;font:16px/1.55 Arial}#art{position:fixed;inset:0;background:center/cover;z-index:-2}#art:after{content:"";position:absolute;inset:0;background:linear-gradient(#06090de0,transparent 28%,#05080b44 43%,#05080b 97%),linear-gradient(90deg,#04070bc4,transparent 85%)}header,main,footer{padding:0 6vw}header,footer{display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:80px}header{border-bottom:1px solid #fff2}strong{font:22px Georgia;letter-spacing:.3em}small,footer,time{font:12px/1.6 monospace;letter-spacing:.12em;color:#edc78b;text-transform:uppercase}main{min-height:calc(100svh - 160px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:5vh}h1{font:normal clamp(36px,6vw,90px)/1 Georgia;letter-spacing:-.04em;margin:16px 0;max-width:990px}p{max-width:630px;margin:6px 0 24px;color:#dfdfdf;text-shadow:0 1px 4px black}button{background:#0b1018d9;color:inherit;font:15px Arial;border:1px solid #faf0dc55;cursor:pointer;padding:15px 20px;text-align:left}button:hover,button:focus-visible,.on{border-color:#f3ca89;color:#ffd99e}.gold{background:#ebca92;color:#16120c}.gold:hover,.gold:focus-visible{color:black;background:#fff}button:disabled{opacity:.5;cursor:default}section{display:flex;gap:9px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}.grid button{padding:12px}.grid small{display:block;font-size:10px}.grid img{width:100%;display:block;margin-bottom:10px}footer{border-top:1px solid #fff2;color:#bcc7d4}dialog{width:96vw;background:#090c10;color:white;border:1px solid #fff4}dialog img{width:100%;max-height:75vh;object-fit:contain}dialog::backdrop{background:#000e}aside{color:#9ee3ff;margin-bottom:12px} @media(max-width:700px){.grid{grid-template-columns:1fr 1fr}header,footer,main{padding-inline:4vw}strong{font-size:16px}button{padding:13px 10px}section button{width:100%}footer,small,time{font-size:10px}header{gap:4px}p{font-size:15px}}
+.moon{width:min(94vw,760px,105vh);background:#07111b;border-color:#927958;padding:16px}.moon canvas{width:100%;display:block}.moon p{font-size:14px;margin:10px 0}.hud,#controls,#menu{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}.hud{font:14px monospace;color:#ffdb9a;padding:10px 0}#controls button{flex:1;text-align:center;font-size:20px;touch-action:manipulation}#menu button{flex:auto;text-align:center}.moon::backdrop{background:#030710f5}#stage>button{margin-top:8px}</style>
+<div id=art></div><header><a href="../" style="color:inherit;text-decoration:none" aria-label="Return to AETIMM survival"><strong>‹ AETIMM</strong></a><time id=timer></time><button id=archive>Archive ・ 44</button></header><main id=stage></main><footer><span id=squadLabel></span><span>Witness · Bind · Endure</span></footer><dialog id=viewer></dialog>
+<script>
+const world=
+[
+  ["Library-Cathedral", "Wake the terminal without rewriting your companion. Her face ages each time the amber keys light up. The cyan keys only replay the archive.", ["Hold the amber keys", "Replay the cyan record", "Press both banks"], 1],
+  ["Washington, D.C.", "Reach Mara’s F-49 before the avenue collapses. Her radio cuts out after four words. “Below street level. Dry.” Water rushes down the Metro stairs.", ["Climb the skybridge", "Enter the Metro", "Take the service tunnel"], 2],
+  ["Lunar No Man’s Land", "Cross the killing field to the launch depot. The gun towers sweep every exposed surface. A trench runs beneath the wrecks all the way to the pad.", ["Follow the trench", "Sprint the crater rim", "Climb a wreck"], 0],
+  ["Deep Space Fleet", "Board the last real carrier. APY0C has copied every hull and beacon. Only one ship casts a shadow across the gold sails of the fleet.", ["Follow the loudest beacon", "Dock above the shadow", "Trust the flagship crest"], 1],
+  ["Black Hole Megastructure", "Blind the outer eyes. Each lens you close opens two more. A single violet thread carries every image back to the core.", ["Close the largest lens", "Cover the outer ring", "Sever the shared thread"], 2],
+  ["Eye of Horizons", "Expose the betrayal. Both agents wear golden crowns now. AETIMM casts light across your hand. APY0C bends it inward.", ["Mark the crown that swallows light", "Mark the crown that lights your palm", "Mark both crowns"], 0]
+]
+,end=
+{
+  "dragon": ["APY0C · The warship dragon", "Your living dragon banks beneath eight steel legs. The launcher holds one shot. Only when the four leg jets go dark does the tail engine open its silver throat.", ["Fire at the lit leg jets", "Wait for the tail to open", "Aim at the armored spine"], 1],
+  "rebirth": ["APY0C · Second flesh", "Three dragon jaws snap shut around the last shot. The hatchlings on both shoulders breathe black fire. Break the spell before the open palm closes around your shadow.", ["Sever the palm sigil", "Strike the three jaws", "Chase the hatchlings"], 0],
+  "satan": ["Satan · The puppet", "The Void King raises a finger. Satan rises again, every wound sewn shut by a thread of night. The Angel Rod can reach the strings high above his crown.", ["Pierce his heart", "Summon a shield", "Lash the strings"], 2],
+  "angels": ["The Seven Archangels", "Six voices echo a seventh. Each time Lucifer draws breath, all seven halos dim. Break the choir before the next note.", ["Strike the last echo", "Interrupt Lucifer’s breath", "Wait for the chord"], 1],
+  "god": ["God · The last mercy", "Bled Death has brought God to the edge of mortality. The Key of Heavens takes shape in his hand each time you lower the blade.", ["Spare him and take the Key", "Drive the bayonet home", "Fire the death beam"], 0],
+  "final": ["Unendēċe · The final gate", "Every blow from your fused weapon returns through a thousand borrowed faces. Between them a single seam opens, joining all their masks. End the binding and let the faces go.", ["Strike the nearest mask", "Shatter the weapon", "Cut the shared seam"], 2],
+  "singhul": ["Singhul · Pure machine", "The machine predicts every move by replaying your last three beats. Twice you have struck on the third. Its guard already waits there.", ["Repeat the third beat", "Strike on the second", "Hold until the third"], 1]
+}
+const pics=Array.from({length:44},(_,i)=>i+'.webp'), names=['SI embodiments','AETIMM & APY0C','Severer','Interrupter','White Hole','Disruptor','Null Twins','Stillpoint','Dissonance','Discord','The rewrite','Native forces','First genesis','Blackout','Field ring','Dormant torus','Emergence','Signal grammar','Cryo-optical core','FL097','Night shift','Compute origins','Compute 2276','Compute 2126','Screen anatomy','The witness','Machine ending','Dark ending','Spectral staffs','Post-chip computing','Light Speed Highway','Light Cone','Diamond currency','JI9','DP8','Support kit','Marksman','Launcher','LIMB','Lunar trenches','Conscious interface','Huandel incentives','Huandel field','Math frontier']
+const roster='Seraphine Vespera Morwen Aldric Cassian Rook Parallax Nacre Axiom Saela Nyrra Ithara'.split(' ')
+const nodes={...world,...end,
+oath:['The betrayal','APY0C opens every eye at once. The voice inside your helmet belongs to someone you buried. Which agent will you trust?',['Light · Stand with AETIMM','Dark · Join APY0C']],
+star:['The crown of AETIMM','APY0C asks for the star’s death. Each drone you destroy returns to the swarm. Only the crown holds the star together.',['Scatter the drones','Break the crown','Strike the shadow'],1],
+forge:['The last blacksmith','The smith opens two empty hands. Once the relics touch, neither can be recovered.',['Fuse']],
+win:['The archive endures','The masks fall. In the cathedral, your companion remembers your name. The river keeps flowing backward.',['New squad']],
+loss:['All three fallen','The terminal goes dark. The next squad must begin at the cathedral.',['New squad']]}
+const next={0:1,1:2,2:3,3:4,4:5,5:'oath',dragon:'rebirth',rebirth:'satan',star:'angels',angels:'god',god:'forge',satan:'forge',forge:'final',final:'win',singhul:'win'}
+const images={0:10,1:13,2:39,3:30,4:15,5:1,oath:1,dragon:2,rebirth:6,star:4,angels:7,god:12,satan:11,forge:4,final:12,singhul:25,win:10,loss:24}
+let s={id:'home',team:[]},gallery=false
+try{s=JSON.parse(localStorage.eyeRun4)||s}catch{}
+function save(){try{localStorage.eyeRun4=JSON.stringify(s)}catch{}}
+function btn(label,action,cls=''){let b=document.createElement('button');b.className=cls;b.innerHTML=label;b.onclick=action;return b}
+function view(i){viewer.replaceChildren(btn('←',()=>view((i+43)%44)),btn(names[i]+'  ×',()=>viewer.close()),btn('→',()=>view((i+1)%44)));let img=new Image();img.src=pics[i];img.alt=names[i];viewer.append(img);if(!viewer.open)viewer.showModal()}
+archive.onclick=()=>{gallery=!gallery;draw()}
+function tick(){timer.textContent=s.start?((s.stop||Date.now())-s.start>0?((s.stop||Date.now())-s.start)/1000:0).toFixed(1)+' s':''}
+setInterval(tick,100)
+function draw(){
+save();tick();scrollTo(0,0);let k=s.id,i=k==='win'&&s.path==='Machine'?26:k==='win'&&s.path==='Dark'?27:images[k]??10
+art.style.backgroundImage='url('+pics[i]+')'
+archive.textContent=gallery?'Back to game':'Archive ・ 44'
+squadLabel.textContent=s.team.join('  /  ')||'Campaign   /   01'
+function screen(tag,title,copy,grid=false){stage.innerHTML='<small>'+tag+'</small><h1>'+title+'</h1><p>'+copy+'</p><aside>'+String(s.note||"").replaceAll("<","&lt;")+'</aside><section class="'+(grid?'grid':'')+'"></section>';return stage.querySelector('section')}
+if(gallery){let a=screen('44 plates','Visual archive','Select a plate to inspect it. The run clock keeps moving.',true);names.forEach((n,j)=>a.append(btn('<img src="'+pics[j]+'" alt="">'+n,()=>view(j))));return}
+if(k==='home'){screen('AETIMM   /   APY0C','Eye of Horizons','Three survivors. One irreversible rewrite. Follow the signal from the ruined cathedral to the last gate.').append(btn('Choose survivors   →',()=>{s.id='pick';draw()},'gold'),btn('Lunar training',()=>moon(true)),btn('Explore the archive',()=>archive.click()));return}
+if(k==='pick'){let a=screen('Squad   /   '+s.team.length+' of 3','Choose three','Your first pick leads. Each fallen leader passes control to the next survivor.',true)
+roster.forEach((n,j)=>{let p=s.team.indexOf(n);let b=btn('<small>'+['Witch','Knight','Cyborg','Alien'][Math.floor(j/3)]+'</small>'+n+(p<0?'':'  ◆ '+(p+1)),()=>{p<0?s.team.push(n):s.team.splice(p,1);draw()},p<0?'':'on');b.disabled=p<0&&s.team.length===3;a.append(b)})
+let b=btn('Start run →',()=>{s.id=0;s.start=Date.now();s.step=1;draw()},'gold');b.disabled=s.team.length!==3;stage.append(b);return}
+let [title,copy,options]=nodes[k],a=screen((s.path||'Prologue')+' / '+String(s.step).padStart(2,'0')+' ・ '+s.team.length+' lives',title,copy)
+if(k==='win'&&i===26)stage.querySelector('p').textContent='From the Moon you watch Earth break apart. The rover still knows your name.';if(k==='win'&&i===27)stage.querySelector('p').textContent='A red storm crosses the Atlantic. From the Moon you can trace the outline of every city you left behind.';if(k===0&&s.team.some(n=>roster.indexOf(n)<3))stage.append(btn('Witch · Spectral staffs',()=>view(28)));let weapon=({1:9,2:8,3:3,4:5,dragon:2,rebirth:6,star:4,angels:7})[k];if(weapon&&weapon!==i)stage.append(btn('Equipment · '+names[weapon],()=>view(weapon)))
+if(s.stop)stage.querySelector('p').innerHTML+='<br><br>World · AETIMM &nbsp; / &nbsp; Adversary · APY0C<br>Run time '+timer.textContent+' · '+(s.gear||'No fusion')
+if(k===2){a.append(btn('Cross in real time →',()=>moon(),'gold'),btn('Story route',()=>{a.replaceChildren();options.forEach((o,j)=>a.append(btn(o,()=>act(j))))}))}
+else options.forEach((o,j)=>a.append(btn(k==='forge'?'Forge '+(s.path==='Light'?'Divine Void Blade':'Celestial Inferno'):o,()=>act(j),options.length===1?'gold':'')))
+stage.append(btn('◇  Inspect '+names[i],()=>view(i)))
+}
+function act(j){let k=s.id; s.note=''
+if(s.stop){s={id:'pick',team:[]};draw();return}
+if(k==='oath'){s.path=j?'Dark':'Light';s.id=j?'star':'dragon'}
+else if(nodes[k][3]!=null&&j!==nodes[k][3]){
+if(k==='dragon'){s.path='Machine';s.id='singhul';s.note='The Severer missed. The machine has taken the Eye.'}
+else if(k==='final'){s.path='Machine';s.id='singhul';s.note='The binding holds. Singhul takes control.'}
+else{s.note=s.team.shift()+' fell.';if(!s.team.length)s.id='loss';else s.note+=' '+s.team[0]+' takes command.'}}
+else{s.id=next[k];s.note=({star:'The Void King gives you Bled Death.',rebirth:'APY0C falls. God grants you the Angel Rod.',god:'Key of Heavens + Bled Death',satan:'Hell’s Crown + Angel Rod',singhul:'The machine falls silent. The Eye closes.'})[k]||''
+if(k==='forge')s.note=s.gear=s.path==='Light'?'Divine Void Blade':'Celestial Inferno'}
+if(k!==s.id)s.step++
+if(['win','loss'].includes(s.id))s.stop=Date.now()
+draw()}
+draw()
+// Each wave has a lane and a type. Evade mines, shoot drones, break armored drones twice.
+const waves=['1D','0M','2D','1M','0A','2M','1D','0M','2A','1M','0D','2A','1A','0M','2D','1A']
+function vehicle(name){
+ const type=Math.floor(roster.indexOf(name)/3)
+ return {type,lane:1,hp:type===1?4:3,shot:0,flash:0,n:0,age:0,kills:0,shield:type===0,hit:0}
+}
+function hazard(v){
+ const w=waves[v.n]
+ return w&&{lane:+w[0],kind:w[1],duration:2.1-v.n*.065+(v.type===3?.35:0)}
+}
+function input(v,key){
+ if(key==='left'||key==='right')v.lane=Math.min(2,Math.max(0,v.lane+(key==='left'?-1:1)))
+ const h=hazard(v)
+ if(!h||key!=='fire'||v.shot>0)return
+ v.shot=v.type===2?.12:.32;v.flash=.13;v.beam=v.lane
+ if(h.lane===v.lane&&h.kind!=='M'&&!v.down){
+  v.hit++
+  if(v.hit>=(h.kind==='A'?2:1)){v.down=true;v.kills++}
+ }
+}
+function advance(v,dt){
+ v.age+=dt;v.shot=Math.max(0,v.shot-dt);v.flash-=dt;v.red=Math.max(0,(v.red||0)-dt)
+ const h=hazard(v)
+ if(v.age>=h.duration){
+  if(!v.down&&(h.kind!=='M'||v.lane===h.lane)){
+   if(v.shield)v.shield=false
+   else v.hp--
+   v.red=.28
+  }
+  v.n++;v.age=0;v.hit=0;v.down=false
+  if(!v.hp)return 'lost'
+  if(v.n===waves.length)return 'clear'
+ }
+}
+function moon(practice=false){
+ const pilot=practice?'Seraphine':s.team[0],v=vehicle(pilot)
+ const field=document.createElement('dialog')
+ field.className='moon'
+ field.innerHTML='<div class="hud"><b>MOON / '+pilot+'</b><span id="armor"></span></div><canvas width="800" height="520"></canvas><div class="hud" id="signal"></div><div id="controls"></div><p>Move with ← → or A / D. Space fires. Shoot cyan drones, hit gold armor twice and dodge red mines. Esc pauses.</p><div id="menu"></div>'
+ document.body.append(field);field.showModal()
+ const q=x=>field.querySelector(x),c=q('canvas'),g=c.getContext('2d'),sky=new Image()
+ sky.src=pics[39]
+ let paused=true,done=false,last=0,frame,elapsed=0
+ const menu=q('#menu'),ability=['Witch · First hit blocked','Knight · Extra armor','Cyborg · Rapid fire','Alien · Slower approach'][v.type]
+ function leave(){
+  cancelAnimationFrame(frame);document.removeEventListener('keydown',keys);document.removeEventListener('visibilitychange',hide);field.close();field.remove()
+ }
+ function pause(){
+  if(done)return
+  paused=true
+  menu.replaceChildren(btn((elapsed?'Resume':'Launch')+' · '+ability,()=>{paused=false;last=performance.now();menu.replaceChildren(btn('Pause',pause))},'gold'),btn(practice?'Exit training':'Retreat · Lose pilot',()=>{leave();if(!practice)act(1)}))
+ }
+ function hide(){if(document.hidden)pause()}
+ function keys(e){
+  const key=({ArrowLeft:'left',ArrowRight:'right',KeyA:'left',KeyD:'right',Space:'fire'})[e.code]
+  if(key&&!paused&&!done){e.preventDefault();if(!e.repeat||key==='fire')input(v,key)}
+ }
+ field.oncancel=e=>{e.preventDefault();pause()}
+ document.addEventListener('visibilitychange',hide);document.addEventListener('keydown',keys)
+ ;['←','Fire','→'].forEach((label,j)=>q('#controls').append(btn(label,()=>{if(!paused&&!done)input(v,['left','fire','right'][j])},j===1?'gold':'')))
+ function polygon(points,color,fill=true){
+  g.beginPath();points.forEach(([x,y])=>g.lineTo(x,y));g.closePath();g[fill?'fillStyle':'strokeStyle']=color;g[fill?'fill':'stroke']()
+ }
+ function paint(){
+  const h=hazard(v),t=v.age/h.duration
+  g.fillStyle='#09111c';g.fillRect(0,0,800,520)
+  if(sky.naturalWidth)g.drawImage(sky,0,0,800,450)
+  g.fillStyle='#03081366';g.fillRect(0,0,800,520)
+  const point=(lane,z)=>[400+(lane-1)*(76+178*z),138+382*z]
+  for(let i=0;i<3;i++){
+   polygon([point(i-.49,0),point(i+.49,0),point(i+.49,1),point(i-.49,1)],i===v.lane?'#173b4beb':'#0a121bec')
+   for(let j=0;j<10;j++){
+    const z=((j/10+elapsed*.42)%1)**2
+    g.fillStyle='#86a9af88';g.fillRect(...point(i-.46,z),3,3+z*15)
+   }
+  }
+  const x=point(v.lane,.87)[0]
+  if(v.flash>0){g.lineWidth=6;polygon([point(v.beam,.87),point(v.beam,t*.7)],'#a6ffff',false)}
+  if(!v.down){
+   g.save();g.translate(...point(h.lane,.7*t));g.scale(.55+t,.55+t)
+   const color=h.kind==='M'?'#ff634e':h.kind==='A'?'#ffcc73':'#60f6ff'
+   g.lineWidth=4;g.shadowColor=color;g.shadowBlur=12
+   if(h.kind==='M'){
+    for(let j=0;j<8;j++){g.rotate(Math.PI/4);g.fillStyle=color;g.fillRect(-4,0,8,39)}
+   }else for(let d of [-1,1])polygon([[0,0],[55*d,-22],[39*d,8],[0,16]],color)
+   g.fillStyle='#020916';g.strokeStyle=color;g.beginPath();g.arc(0,0,19,0,7);g.fill();g.stroke()
+   g.fillStyle=color;g.textAlign='center';g.font='bold 22px monospace';g.fillText(h.kind==='M'?'×':h.kind==='A'?2-v.hit:1,0,8);g.restore()
+  }
+  polygon([[x,404],[x-59,480],[x,465],[x+59,480]],'#e9d2a3')
+  polygon([[x,426],[x-17,468],[x,504],[x+17,468]],'#63ddff')
+  if(v.red){g.fillStyle='#ff330044';g.fillRect(0,0,800,520)}
+  q('#armor').textContent=(v.shield?'◈ ':'')+'◆'.repeat(v.hp)+'  '+(v.n+1)+'/16'
+  q('#signal').textContent=paused?'Standby':v.down?'Clear':(['Left','Center','Right'][h.lane]+' / '+({M:'Mine · evade',A:'Armor · fire twice',D:'Drone · fire'})[h.kind])
+ }
+ function loop(now){
+  const dt=Math.min(.1,(now-last)/1000);last=now
+  if(!paused){
+   elapsed+=dt
+   const result=advance(v,dt)
+   if(result){
+    done=true;paused=true
+    const ok=result==='clear'
+    q('#signal').textContent=(ok?'Depot secured':'Pilot lost')+' · '+v.kills+' drones down'
+    q('#armor').textContent=v.hp+' armor'
+    if(!practice){act(ok?0:1);if(ok){s.note=pilot+' secured the depot. '+v.kills+' drones down.';draw()}}
+    menu.replaceChildren(btn(practice?'Return to training menu':ok?'Board the fleet':'Continue',leave,'gold'))
+    return
+   }
+  }
+  paint();frame=requestAnimationFrame(loop)
+ }
+ pause();frame=requestAnimationFrame(loop)
+}
+</script></html>
