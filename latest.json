@@ -1,7 +1,7 @@
 {
   "version": 1,
-  "id": "52117652268-1",
-  "checkedAt": "2026-12-27T13:45:35.864Z",
+  "id": "52343050959-1",
+  "checkedAt": "2026-12-28T17:02:45.269Z",
   "sourceCommit": "a47d054ebb091d169a144b508dd4abe93cb48c7e",
   "state": "completed",
   "queries": [
@@ -18,9 +18,9 @@
   ],
   "candidates": [
     {
-      "id": 553319829,
-      "repository": "fralonra/wgshadertoy",
-      "stars": 124,
+      "id": 101983239,
+      "repository": "gyng/ditherer",
+      "stars": 102,
       "license": "MIT",
       "signals": [
         "generative-art"
@@ -28,9 +28,9 @@
       "newlySeen": true
     },
     {
-      "id": 1386947688,
-      "repository": "Clinton-Fola/critters",
-      "stars": 4,
+      "id": 1501352514,
+      "repository": "AdamJSturrock/AstrobotanyJS",
+      "stars": 62,
       "license": "MIT",
       "signals": [
         "generative-art"
@@ -38,34 +38,14 @@
       "newlySeen": true
     },
     {
-      "id": 1511931564,
-      "repository": "sharknado55/afterglow",
+      "id": 1512421366,
+      "repository": "FoliageXXX/nova-launcher",
       "stars": 4,
-      "license": "GPL-3.0",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1389909700,
-      "repository": "agtdarkshadow04/agt_knowledge_base",
-      "stars": 3,
       "license": "MIT",
       "signals": [
         "ai-generated"
       ],
       "newlySeen": true
-    },
-    {
-      "id": 1498647252,
-      "repository": "jordanxjason08-ironman/GitSteam",
-      "stars": 224,
-      "license": null,
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
     },
     {
       "id": 1473117634,
@@ -78,20 +58,50 @@
       "newlySeen": false
     },
     {
-      "id": 1105562494,
-      "repository": "levz0r/awesome-vibecoded-apps",
-      "stars": 69,
-      "license": "CC0-1.0",
+      "id": 86194218,
+      "repository": "noisefactorllc/noisemaker",
+      "stars": 125,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1402281540,
+      "repository": "dunkean/magna-urbis",
+      "stars": 109,
+      "license": "AGPL-3.0",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1358316829,
+      "repository": "wanshuiyin/ALIGN-Agentic-Loop-Image-GeneratioN",
+      "stars": 53,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1412848801,
+      "repository": "Blank2007/DroidExtend",
+      "stars": 36,
+      "license": null,
       "signals": [
         "ai-generated"
       ],
       "newlySeen": false
     },
     {
-      "id": 1449942746,
-      "repository": "Dicklesworthstone/frankenlife",
-      "stars": 18,
-      "license": null,
+      "id": 1419952918,
+      "repository": "appautomaton/delineate",
+      "stars": 22,
+      "license": "MIT",
       "signals": [
         "generative-art"
       ],
@@ -100,7 +110,7 @@
     {
       "id": 1457695086,
       "repository": "AI-Terrarium/terrarium",
-      "stars": 17,
+      "stars": 18,
       "license": "CC0-1.0",
       "signals": [
         "ai-generated",
@@ -119,26 +129,6 @@
       "newlySeen": false
     },
     {
-      "id": 1276131924,
-      "repository": "lolly-tools/lolly",
-      "stars": 15,
-      "license": "MPL-2.0",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1508561618,
-      "repository": "dogukanerguner/vithree",
-      "stars": 15,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
       "id": 1230303781,
       "repository": "holoduke/Vibe",
       "stars": 14,
@@ -149,12 +139,32 @@
       "newlySeen": false
     },
     {
-      "id": 1327302854,
-      "repository": "reneweller-coding/KaleidoscopeEnhanced",
-      "stars": 10,
-      "license": null,
+      "id": 1152251368,
+      "repository": "TrebuchetDynamics/fractal-forge",
+      "stars": 11,
+      "license": "Apache-2.0",
       "signals": [
         "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1186987372,
+      "repository": "kekel87/pokemon-tactics",
+      "stars": 8,
+      "license": null,
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1450005474,
+      "repository": "KylinZhangQAQ/SaltPlayer-Mod-Updater",
+      "stars": 8,
+      "license": "MIT",
+      "signals": [
+        "ai-generated"
       ],
       "newlySeen": false
     },
@@ -169,22 +179,22 @@
       "newlySeen": false
     },
     {
-      "id": 1395455994,
-      "repository": "gradetwo/yanshi",
-      "stars": 5,
-      "license": null,
+      "id": 1115293105,
+      "repository": "ktakahashi74/conchordal",
+      "stars": 4,
+      "license": "Apache-2.0",
       "signals": [
         "generative-art"
       ],
       "newlySeen": false
     },
     {
-      "id": 1224712502,
-      "repository": "Paraso42/Qbao",
-      "stars": 3,
-      "license": "MIT",
+      "id": 1500182464,
+      "repository": "genspark-ai/awesome-gpt-6.3-astra-prompts",
+      "stars": 4,
+      "license": "CC-BY-4.0",
       "signals": [
-        "ai-generated"
+        "generative-art"
       ],
       "newlySeen": false
     },
@@ -199,20 +209,10 @@
       "newlySeen": false
     },
     {
-      "id": 1387038169,
-      "repository": "qwerty-ll/CustomizeYouProfile",
+      "id": 1257011706,
+      "repository": "nilgpt2024/web-game",
       "stars": 3,
-      "license": "MIT",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1404273857,
-      "repository": "beiwater/awesome-world-execute-me",
-      "stars": 3,
-      "license": "CC0-1.0",
+      "license": "Apache-2.0",
       "signals": [
         "ai-generated"
       ],
@@ -226,6 +226,7 @@
     84751316,
     86075041,
     86194218,
+    101983239,
     116062718,
     144604885,
     151634693,
@@ -527,8 +528,10 @@
     1499321682,
     1500182464,
     1500397782,
+    1501352514,
     1504137803,
     1508561618,
-    1511931564
+    1511931564,
+    1512421366
   ]
 }
