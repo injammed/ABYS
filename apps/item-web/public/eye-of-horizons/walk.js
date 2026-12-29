@@ -1,5 +1,5 @@
 import * as T from './three.module.min.js'
-import {build} from './cathedral.js'
+import {build} from './cathedral.js?v=4'
 
 export function walk(level,onExit){
  const lunar=level?.center, dc=level&&!lunar
@@ -36,7 +36,37 @@ export function walk(level,onExit){
  }
  addEventListener('keydown',key,opts)
  addEventListener('keyup',key,opts)
- const clear=()=>{held.clear();touch.clear()}
+ let first=false,yaw=0,pitch=0,drag=null
+ const clear=()=>{held.clear();touch.clear();drag=null}
+ if(!level){
+  const view=document.createElement('button'), canvas=renderer.domElement
+  view.style.cssText='position:absolute;right:4%;bottom:calc(6% + 64px);padding:10px;background:#100e14cc;color:#ffe6bb'
+  view.textContent='First person'
+  layer.append(view)
+  view.onclick=()=>{
+   first=!first
+   yaw=pitch=0
+   drag=null
+   view.textContent=first?'Third person':'First person'
+   canvas.style.cursor=first?'grab':''
+  }
+  canvas.onpointerdown=e=>{
+   if(!first||drag||e.button!==0)return
+   canvas.setPointerCapture(e.pointerId)
+   drag={id:e.pointerId,x:e.clientX,y:e.clientY}
+  }
+  canvas.onpointermove=e=>{
+   if(drag?.id!==e.pointerId)return
+   const gain=Math.PI/Math.min(innerWidth,innerHeight)
+   yaw-=(e.clientX-drag.x)*gain
+   pitch=Math.max(-1.35,Math.min(1.35,pitch-(e.clientY-drag.y)*gain))
+   drag.x=e.clientX
+   drag.y=e.clientY
+  }
+  canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=e=>{
+   if(drag?.id===e.pointerId)drag=null
+  }
+ }
  addEventListener('blur',clear,opts)
  document.addEventListener('visibilitychange',clear,opts)
  let arrived=false,x=0,z=16,last=performance.now(),frame
@@ -68,7 +98,9 @@ export function walk(level,onExit){
   last=now
   if(document.hidden)return
   const down=d=>held.has(d)||[...touch.values()].includes(d)
-  const dx=down('d')-down('a'), dz=down('s')-down('w')
+  const side=down('d')-down('a'), longitudinal=down('s')-down('w')
+  const dx=side*Math.cos(yaw)+longitudinal*Math.sin(yaw)
+  const dz=longitudinal*Math.cos(yaw)-side*Math.sin(yaw)
   const steps=Math.max(1,Math.ceil(dt/.04))
   const step=8*dt/steps/(Math.hypot(dx,dz)||1)
   function open(a,b){
@@ -103,7 +135,18 @@ export function walk(level,onExit){
    output.style.color=flash||lock?'#ff996e':'#9effff'
    output.value=Math.ceil(distance)+' m · '+ '◆'.repeat(armor)+' · '+status+' · Follow cyan'
   }
-  update(x,z,now/1000,!!(dx||dz),lock>0,flash>0)
+  if(first){
+   const bearing=Math.atan2(-x,z+18)+yaw
+   const direction='↑↗→↘↓↙←↖'[Math.round(bearing*4/Math.PI)&7]
+   output.value='Terminal · '+Math.ceil(distance)+' m '+direction+' · Drag to look'
+  }
+  update(x,z,now/1000,!!(dx||dz),lock>0,flash>0,first)
+  if(first){
+   camera.position.set(x,1.65,z)
+   camera.rotation.set(pitch,yaw,0,'YXZ')
+   renderer.render(scene,camera)
+   return
+  }
   let back=4.6
   if(!level)for(const p of [-12,-4,4,12])if(Math.abs(Math.abs(x)-4)<1.1&&p>z)back=Math.min(back,Math.max(.6,p-z-1))
   camera.position.set(x,2.6+back*.2,z+back)
