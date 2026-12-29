@@ -137,7 +137,7 @@ async function enterWalk(dc=false,lunar=false){
   if(lunar&&before===2&&(result==='won'||result==='lost'))act(result==='won'?0:1)
  }
  try{
-  const [{walk},level]=await Promise.all([import('./walk.js?v=3'),lunar?import('./lunar.js'):dc?import('./dc.js'):null])
+  const [{walk},level]=await Promise.all([import('./walk.js?v=4'),lunar?import('./lunar.js'):dc?import('./dc.js'):null])
   if(before===s.id&&!gallery&&!document.querySelector("dialog[open]"))walk(level,board)
  }
  catch(e){console.error(e);alert('3D unavailable. The illustrated campaign is still playable.');board()}

@@ -101,7 +101,8 @@ export function build(scene) {
   part(pilot,box,gold,0,1.12,.32,.21,.04,.04,false)
   part(pilot,shaft,brass,.51,1.15,0,.035,2.22,.035).rotation.z=-.13
   part(pilot,new T.TorusGeometry(.14,.022,6,24),gold,.65,2.25,0,1,1,1,false)
-  return function update(x,z,t,moving) {
+  return function update(x,z,t,moving,lock,flash,first) {
+    pilot.visible=!first
     const stride=moving?Math.sin(t*11):0
     pilot.position.set(x,.035+Math.abs(stride)*.05,z)
     legs.forEach((leg,i)=>{leg.rotation.x=(i?1:-1)*stride*.58;leg.position.z=-.35*leg.rotation.x})
