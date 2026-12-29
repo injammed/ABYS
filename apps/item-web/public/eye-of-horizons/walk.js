@@ -1,0 +1,91 @@
+import * as T from './three.module.min.js'
+import {build} from './cathedral.js'
+
+export function walk(){
+ const scene=new T.Scene(), camera=new T.PerspectiveCamera(65,1,.08,160)
+ const update=build(scene)
+ const renderer=new T.WebGLRenderer({antialias:false})
+ const layer=document.createElement('dialog')
+ layer.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:none;padding:0;margin:0;overflow:hidden;z-index:9999;background:black;color:white;touch-action:none;text-align:center'
+ layer.innerHTML=`<div style="position:absolute;top:5%;width:100%;text-shadow:0 1px 5px black;pointer-events:none;letter-spacing:.15em">LIBRARY–CATHEDRAL<br><output></output></div>
+ <div style="position:absolute;bottom:6%;left:4%;display:grid;grid-template-columns:repeat(3,52px);gap:3px">
+ <span></span><button aria-label="Forward">▲</button><span></span><button aria-label="Left">◀</button><button aria-label="Back">▼</button><button aria-label="Right">▶</button></div>
+ <button style="position:absolute;right:4%;bottom:6%">Skip walk</button>`
+ layer.append(renderer.domElement)
+ document.body.append(layer)
+ layer.showModal()
+ layer.oncancel=finish
+ const abort=new AbortController(), opts={signal:abort.signal}
+ const held=new Set(), touch=new Map(), buttons=layer.querySelectorAll('button')
+ const output=layer.querySelector('output')
+ const directions=['w','a','s','d']
+ directions.forEach((d,i)=>{
+  const b=buttons[i]
+  b.style.cssText='touch-action:none;padding:0;text-align:center;height:52px;background:#100e14cc;color:#ffe6bb'
+  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touch.set(e.pointerId,d)}
+  b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>touch.delete(e.pointerId)
+ })
+ function key(e){
+  const d=({ArrowUp:'w',ArrowDown:'s',ArrowRight:'d',ArrowLeft:'a'})[e.key]||e.key.toLowerCase()
+  if(!directions.includes(d))return
+  e.preventDefault()
+  if(e.type==='keydown')held.add(d)
+  else held.delete(d)
+ }
+ addEventListener('keydown',key,opts)
+ addEventListener('keyup',key,opts)
+ const clear=()=>{held.clear();touch.clear()}
+ addEventListener('blur',clear,opts)
+ document.addEventListener('visibilitychange',clear,opts)
+ let arrived=false,x=0,z=16,last=performance.now(),frame
+ function finish(){
+  if(abort.signal.aborted)return
+  abort.abort()
+  cancelAnimationFrame(frame)
+  layer.close()
+  layer.remove()
+  const resources=new Set()
+  scene.traverse(o=>{resources.add(o.geometry);for(const m of [o.material].flat())resources.add(m)})
+  resources.forEach(r=>r?.dispose())
+  renderer.dispose()
+ }
+ buttons[4].onclick=finish
+ renderer.domElement.addEventListener('webglcontextlost',finish,opts)
+ function resize(){
+  camera.aspect=innerWidth/innerHeight
+  camera.updateProjectionMatrix()
+  renderer.setPixelRatio(Math.min(1.5,devicePixelRatio,1200/innerWidth))
+  renderer.setSize(innerWidth,innerHeight)
+ }
+ addEventListener('resize',resize,opts)
+ resize()
+ function tick(now){
+  frame=requestAnimationFrame(tick)
+  const dt=Math.min(.08,(now-last)/1000)
+  last=now
+  const down=d=>held.has(d)||[...touch.values()].includes(d)
+  const dx=down('d')-down('a'), dz=down('s')-down('w')
+  const step=8*dt/(Math.hypot(dx,dz)||1)
+  function open(a,b){
+   if(Math.abs(a)>7.5||Math.abs(b)>19)return false
+   return [-12,-4,4,12].every(p=>Math.hypot(Math.abs(a)-4,b-p)>1.15)
+  }
+  if(open(x+step*dx,z))x+=step*dx
+  if(open(x,z+step*dz))z+=step*dz
+  const distance=Math.hypot(x,z+18)
+  if(arrived||distance<2){
+   arrived=true
+   if(!touch.size)return finish()
+   output.value='Release to enter'
+   return
+  }
+  output.value='Terminal · '+Math.ceil(distance)+' m '+(Math.abs(x)>1.5?(x>0?'←':'→'):'↑')+' · WASD / arrows'
+  update(x,z,now/1000,!!(dx||dz))
+  let back=4.6
+  for(const p of [-12,-4,4,12])if(Math.abs(Math.abs(x)-4)<1.1&&p>z)back=Math.min(back,Math.max(.6,p-z-1))
+  camera.position.set(x,2.6+back*.2,z+back)
+  camera.lookAt(x,1,z-2)
+  renderer.render(scene,camera)
+ }
+ tick(last)
+}
