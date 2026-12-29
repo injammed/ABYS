@@ -1,13 +1,14 @@
 import * as T from './three.module.min.js'
 import {build} from './cathedral.js'
 
-export function walk(){
+export function walk(buildDC,onExit){
+ const dc=!!buildDC
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(65,1,.08,160)
- const update=build(scene)
+ const update=(buildDC||build)(scene)
  const renderer=new T.WebGLRenderer({antialias:false})
  const layer=document.createElement('dialog')
  layer.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:none;padding:0;margin:0;overflow:hidden;z-index:9999;background:black;color:white;touch-action:none;text-align:center'
- layer.innerHTML=`<div style="position:absolute;top:5%;width:100%;text-shadow:0 1px 5px black;pointer-events:none;letter-spacing:.15em">LIBRARY–CATHEDRAL<br><output></output></div>
+ layer.innerHTML=`<div style="position:absolute;top:5%;width:100%;text-shadow:0 1px 5px black;pointer-events:none;letter-spacing:.15em">${dc?'WASHINGTON · D.C.':'LIBRARY–CATHEDRAL'}<br><output></output></div>
  <div style="position:absolute;bottom:6%;left:4%;display:grid;grid-template-columns:repeat(3,52px);gap:3px">
  <span></span><button aria-label="Forward">▲</button><span></span><button aria-label="Left">◀</button><button aria-label="Back">▼</button><button aria-label="Right">▶</button></div>
  <button style="position:absolute;right:4%;bottom:6%">Skip walk</button>`
@@ -48,30 +49,36 @@ export function walk(){
   scene.traverse(o=>{resources.add(o.geometry);for(const m of [o.material].flat())resources.add(m)})
   resources.forEach(r=>r?.dispose())
   renderer.dispose()
+  onExit?.()
  }
  buttons[4].onclick=finish
  renderer.domElement.addEventListener('webglcontextlost',finish,opts)
  function resize(){
   camera.aspect=innerWidth/innerHeight
   camera.updateProjectionMatrix()
-  renderer.setPixelRatio(Math.min(1.5,devicePixelRatio,1200/innerWidth))
+  renderer.setPixelRatio(Math.min(1.5,devicePixelRatio,Math.sqrt(580000/(innerWidth*innerHeight))))
   renderer.setSize(innerWidth,innerHeight)
  }
  addEventListener('resize',resize,opts)
  resize()
  function tick(now){
   frame=requestAnimationFrame(tick)
-  const dt=Math.min(.08,(now-last)/1000)
+  const dt=Math.min(.35,Math.max(0,(now-last)/1000))
   last=now
   const down=d=>held.has(d)||[...touch.values()].includes(d)
   const dx=down('d')-down('a'), dz=down('s')-down('w')
-  const step=8*dt/(Math.hypot(dx,dz)||1)
+  const steps=Math.max(1,Math.ceil(dt/.04))
+  const step=8*dt/steps/(Math.hypot(dx,dz)||1)
   function open(a,b){
    if(Math.abs(a)>7.5||Math.abs(b)>19)return false
+   if(dc)return Math.abs(a)>3.4||[8,-6].every(p=>Math.abs(b-p)>1)
    return [-12,-4,4,12].every(p=>Math.hypot(Math.abs(a)-4,b-p)>1.15)
   }
-  if(open(x+step*dx,z))x+=step*dx
-  if(open(x,z+step*dz))z+=step*dz
+  for(let i=0;i<steps&&!arrived;i++){
+   if(open(x+step*dx,z))x+=step*dx
+   if(open(x,z+step*dz))z+=step*dz
+   arrived=Math.hypot(x,z+18)<2
+  }
   const distance=Math.hypot(x,z+18)
   if(arrived||distance<2){
    arrived=true
@@ -79,10 +86,13 @@ export function walk(){
    output.value='Release to enter'
    return
   }
-  output.value='Terminal · '+Math.ceil(distance)+' m '+(Math.abs(x)>1.5?(x>0?'←':'→'):'↑')+' · WASD / arrows'
+  const bypass=dc&&z>-7
+  const arrow=bypass?(Math.abs(x)<3.5?'←   →':'↑'):Math.abs(x)>1.5?(x>0?'←':'→'):'↑'
+  output.value=(dc?'Mara’s F-49':'Terminal')+' · '+Math.ceil(distance)+' m '+arrow+
+   (bypass?' · Flank the barriers':' · WASD / arrows')
   update(x,z,now/1000,!!(dx||dz))
   let back=4.6
-  for(const p of [-12,-4,4,12])if(Math.abs(Math.abs(x)-4)<1.1&&p>z)back=Math.min(back,Math.max(.6,p-z-1))
+  if(!dc)for(const p of [-12,-4,4,12])if(Math.abs(Math.abs(x)-4)<1.1&&p>z)back=Math.min(back,Math.max(.6,p-z-1))
   camera.position.set(x,2.6+back*.2,z+back)
   camera.lookAt(x,1,z-2)
   renderer.render(scene,camera)
