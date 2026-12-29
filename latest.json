@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "id": "52343050959-1",
-  "checkedAt": "2026-12-28T17:02:45.269Z",
-  "sourceCommit": "a47d054ebb091d169a144b508dd4abe93cb48c7e",
+  "id": "52550379736-1",
+  "checkedAt": "2026-12-29T15:17:01.479Z",
+  "sourceCommit": "f8374267eb0aba51f48ac939d3cc6df18130fa83",
   "state": "completed",
   "queries": [
     {
@@ -18,34 +18,64 @@
   ],
   "candidates": [
     {
-      "id": 101983239,
-      "repository": "gyng/ditherer",
-      "stars": 102,
-      "license": "MIT",
+      "id": 1160229128,
+      "repository": "arcanorca/Konway",
+      "stars": 19,
+      "license": "GPL-3.0",
       "signals": [
         "generative-art"
       ],
       "newlySeen": true
     },
     {
-      "id": 1501352514,
-      "repository": "AdamJSturrock/AstrobotanyJS",
-      "stars": 62,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1512421366,
-      "repository": "FoliageXXX/nova-launcher",
-      "stars": 4,
-      "license": "MIT",
+      "id": 1450419073,
+      "repository": "openDECTcell/opendectcell-controller",
+      "stars": 7,
+      "license": "AGPL-3.0",
       "signals": [
         "ai-generated"
       ],
       "newlySeen": true
+    },
+    {
+      "id": 738289783,
+      "repository": "jasperan/draw-realtime",
+      "stars": 5,
+      "license": "Apache-2.0",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": true
+    },
+    {
+      "id": 1514326467,
+      "repository": "SPIN0ZAi/glowing-lilies",
+      "stars": 3,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": true
+    },
+    {
+      "id": 1514862025,
+      "repository": "managedcode/Vizerunok",
+      "stars": 3,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": true
+    },
+    {
+      "id": 451809672,
+      "repository": "igr/gart",
+      "stars": 238,
+      "license": "BSD-2-Clause",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
     },
     {
       "id": 1473117634,
@@ -58,19 +88,9 @@
       "newlySeen": false
     },
     {
-      "id": 86194218,
-      "repository": "noisefactorllc/noisemaker",
-      "stars": 125,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
       "id": 1402281540,
       "repository": "dunkean/magna-urbis",
-      "stars": 109,
+      "stars": 112,
       "license": "AGPL-3.0",
       "signals": [
         "generative-art"
@@ -78,30 +98,20 @@
       "newlySeen": false
     },
     {
-      "id": 1358316829,
-      "repository": "wanshuiyin/ALIGN-Agentic-Loop-Image-GeneratioN",
-      "stars": 53,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1412848801,
-      "repository": "Blank2007/DroidExtend",
-      "stars": 36,
-      "license": null,
+      "id": 1450418596,
+      "repository": "openDECTcell/opendectcell",
+      "stars": 70,
+      "license": "GPL-2.0",
       "signals": [
         "ai-generated"
       ],
       "newlySeen": false
     },
     {
-      "id": 1419952918,
-      "repository": "appautomaton/delineate",
-      "stars": 22,
-      "license": "MIT",
+      "id": 1499321682,
+      "repository": "usmanmahfooz/claude-3d-animator",
+      "stars": 36,
+      "license": null,
       "signals": [
         "generative-art"
       ],
@@ -121,7 +131,7 @@
     {
       "id": 1473006829,
       "repository": "fengyiqicoder/awesome-opus-5.6",
-      "stars": 16,
+      "stars": 17,
       "license": "CC0-1.0",
       "signals": [
         "ai-generated"
@@ -131,7 +141,7 @@
     {
       "id": 1230303781,
       "repository": "holoduke/Vibe",
-      "stars": 14,
+      "stars": 15,
       "license": "MIT",
       "signals": [
         "ai-generated"
@@ -139,12 +149,12 @@
       "newlySeen": false
     },
     {
-      "id": 1152251368,
-      "repository": "TrebuchetDynamics/fractal-forge",
-      "stars": 11,
-      "license": "Apache-2.0",
+      "id": 1462809885,
+      "repository": "AR-26710-1/dsh-plugin-scu-urp",
+      "stars": 10,
+      "license": "MIT",
       "signals": [
-        "generative-art"
+        "ai-generated"
       ],
       "newlySeen": false
     },
@@ -153,16 +163,6 @@
       "repository": "kekel87/pokemon-tactics",
       "stars": 8,
       "license": null,
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1450005474,
-      "repository": "KylinZhangQAQ/SaltPlayer-Mod-Updater",
-      "stars": 8,
-      "license": "MIT",
       "signals": [
         "ai-generated"
       ],
@@ -179,20 +179,20 @@
       "newlySeen": false
     },
     {
-      "id": 1115293105,
-      "repository": "ktakahashi74/conchordal",
-      "stars": 4,
-      "license": "Apache-2.0",
+      "id": 1485377476,
+      "repository": "LingFengZZZ/dsh-shared-workspaces",
+      "stars": 5,
+      "license": "MIT",
       "signals": [
-        "generative-art"
+        "ai-generated"
       ],
       "newlySeen": false
     },
     {
-      "id": 1500182464,
-      "repository": "genspark-ai/awesome-gpt-6.3-astra-prompts",
+      "id": 1115293105,
+      "repository": "ktakahashi74/conchordal",
       "stars": 4,
-      "license": "CC-BY-4.0",
+      "license": "Apache-2.0",
       "signals": [
         "generative-art"
       ],
@@ -209,12 +209,12 @@
       "newlySeen": false
     },
     {
-      "id": 1257011706,
-      "repository": "nilgpt2024/web-game",
+      "id": 1269064677,
+      "repository": "alekcac/the-planet-thinks",
       "stars": 3,
-      "license": "Apache-2.0",
+      "license": "MIT",
       "signals": [
-        "ai-generated"
+        "generative-art"
       ],
       "newlySeen": false
     }
@@ -268,6 +268,7 @@
     714672097,
     723118257,
     723372005,
+    738289783,
     763195774,
     778780072,
     800083050,
@@ -314,6 +315,7 @@
     1152251368,
     1154425084,
     1159071863,
+    1160229128,
     1160668557,
     1160781184,
     1164545999,
@@ -483,6 +485,7 @@
     1449942746,
     1450005474,
     1450418596,
+    1450419073,
     1451758319,
     1452415213,
     1452733335,
@@ -532,6 +535,8 @@
     1504137803,
     1508561618,
     1511931564,
-    1512421366
+    1512421366,
+    1514326467,
+    1514862025
   ]
 }
