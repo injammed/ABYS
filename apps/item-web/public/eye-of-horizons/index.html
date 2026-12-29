@@ -59,7 +59,7 @@ archive.textContent=gallery?'Back to game':'Archive ・ 74'
 squadLabel.textContent=s.team.join('  /  ')||'Campaign   /   01'
 function screen(tag,title,copy,grid=false){stage.innerHTML='<small>'+tag+'</small><h1>'+title+'</h1><p>'+copy+'</p><aside>'+String(s.note||"").replaceAll("<","&lt;")+'</aside><section class="'+(grid?'grid':'')+'"></section>';return stage.querySelector('section')}
 if(gallery){let a=screen('74 plates','Visual archive','Select a plate to inspect it. The run clock keeps moving.',true);names.forEach((n,j)=>a.append(btn('<img src="'+pics[j]+'" alt="">'+n,()=>view(j))));return}
-if(k==='home'){screen('AETIMM   /   APY0C','Eye of Horizons','Three survivors. One irreversible rewrite. Follow the signal from the ruined cathedral to the last gate.').append(btn('Choose survivors   →',()=>{s.id='pick';draw()},'gold'),btn('Walk the cathedral',()=>enterWalk()),btn('D.C. extraction',()=>enterWalk(true)),btn('3D arena practice',practiceMenu),btn('Local records',records),btn('Lunar training',()=>moon(true)),btn('Explore the archive',()=>archive.click()));return}
+if(k==='home'){screen('AETIMM   /   APY0C','Eye of Horizons','Three survivors. One irreversible rewrite. Follow the signal from the ruined cathedral to the last gate.').append(btn('Choose survivors   →',()=>{s.id='pick';draw()},'gold'),btn('Walk the cathedral',()=>enterWalk()),btn('D.C. extraction',()=>enterWalk(true)),btn('3D arena practice',practiceMenu),btn('Local records',records),btn('Lunar trench 3D',()=>enterWalk(false,true)),btn('Lunar training',()=>{if(!loading)moon(true)}),btn('Explore the archive',()=>archive.click()));return}
 if(k==='pick'){let a=screen('Squad   /   '+s.team.length+' of 3','Choose three','Your first pick leads. Each fallen leader passes control to the next survivor.',true)
 roster.forEach((n,j)=>{let p=s.team.indexOf(n);let b=btn('<small>'+['Witch','Knight','Cyborg','Alien'][Math.floor(j/3)]+'</small>'+n+(p<0?'':'  ◆ '+(p+1)),()=>{p<0?s.team.push(n):s.team.splice(p,1);draw()},p<0?'':'on');b.disabled=p<0&&s.team.length===3;a.append(b)})
 let b=btn('Start run →',()=>{s.id=0;s.start=Date.now();s.step=1;draw();enterWalk()},'gold');b.disabled=s.team.length!==3;stage.append(b);return}
@@ -80,7 +80,7 @@ if(['satan','angels','singhul','final','arena'].includes(k)){
  if(k==='singhul')a.append(btn('Machine succession',()=>view(60)))
  if(k==='arena')a.append(btn('Scoring guide',()=>view(44)))
 }
-else if(k===2){a.append(btn('Cross in real time →',()=>moon(),'gold'),btn('Story route',()=>{a.replaceChildren();options.forEach((o,j)=>a.append(btn(o,()=>act(j))))}))}
+else if(k===2){a.append(btn('Lunar trench 3D',()=>enterWalk(false,true),'gold'),btn('Cross in real time →',()=>{if(!loading)moon()}),btn('Story route',()=>{if(loading)return;a.replaceChildren();options.forEach((o,j)=>a.append(btn(o,()=>act(j))))}))}
 else options.forEach((o,j)=>a.append(btn(k==='forge'?'Forge '+(s.path==='Light'?'Celestial Inferno':'Divine Void Blade'):o,()=>{if(!loading)k===1&&j===2?enterWalk(true):act(j)},options.length===1?'gold':'')))
 stage.append(btn('◇  Inspect '+names[i],()=>view(i)))
 }
@@ -127,14 +127,18 @@ function lock(d,m,why){
  draw()
 }
 let loading=false
-async function enterWalk(dc=false){
+async function enterWalk(dc=false,lunar=false){
  if(loading)return
  loading=true
  const before=s.id
- const board=()=>{if(dc&&before===1&&s.id===1&&!gallery)act(2)}
+ const board=result=>{
+  if(before!==s.id||gallery)return
+  if(dc&&before===1)act(2)
+  if(lunar&&before===2&&(result==='won'||result==='lost'))act(result==='won'?0:1)
+ }
  try{
-  const [{walk},level]=await Promise.all([import('./walk.js'),dc?import('./dc.js'):null])
-  if(before===s.id&&!gallery&&!viewer.open)walk(level?.build,board)
+  const [{walk},level]=await Promise.all([import('./walk.js?v=3'),lunar?import('./lunar.js'):dc?import('./dc.js'):null])
+  if(before===s.id&&!gallery&&!document.querySelector("dialog[open]"))walk(level,board)
  }
  catch(e){console.error(e);alert('3D unavailable. The illustrated campaign is still playable.');board()}
  finally{loading=false}
