@@ -1,12 +1,13 @@
-# Eye of Horizons · 02
-The service tunnel previously jumped straight to the lunar choice. It now opens a third-person extraction through two barricades to Mara’s F-49. Follow either cyan lane and turn back toward the boarding ring. This teaches strafing before lunar combat. The cathedral and DC share bounded movement substeps to limit slowdown and prevent tunneling at low frame rates.
+# Eye of Horizons · 03
+The Moon now has a third-person rover route beside the original vehicle and story routes. Cyan markers trace cover. Leaving it for 1.1 seconds costs one armor point. Steering back interrupts tracking. A direct sprint trades two of three points for speed. The initial 1.4-second threshold let a straight sprint evade every shot.
 
 Acceptance and evidence
-- Practice must leave saves unchanged. Campaign keeps node 1 until boarding or Skip walk, then advances once to node 2 with the same squad and clock. Reload mid-walk retries the choice. No schema or record changes.
-- Serve the static export and point EYE_URL at its eye-of-horizons/ URL. Run node scripts/test-cathedral.cjs and node scripts/test-dc.cjs with Playwright and optional CHROMIUM_PATH. Chromium desktop and emulated touch cover traversal, barrier collision, skip, all terminal choices, loss, and reload. Local visual inspection confirmed cyan lanes, jet and ring. Physical phones remain untested.
-- Revert the extraction PR to restore the illustrated DC transition. Existing saves remain readable.
+- Practice and withdrawal preserve saves. Losing armor costs one pilot, reaching the ring advances once to the fleet with the same clock. No save schema change.
+- Serve the static export with EYE_URL pointing to the game. Run scripts/test-lunar.cjs, test-cathedral.cjs and test-dc.cjs with Node, Playwright and optional CHROMIUM_PATH. Lunar coverage includes desktop and emulated touch, practice, withdrawal, loss, fleet arrival and reload.
+- Local Chromium visual comparison at 640×360 showed the old flat training track and new relief, cyan guides, rover and depot. Software rendering was slow. Check on physical phones.
+- Revert this PR to restore the two original lunar routes. Fleet saves remain readable.
 
 Next
-1. Extend the lunar crossing into a 3D trench and crater route with turret warnings, preserving vehicle and story fallback paths.
-2. Connect the fleet and megastructure. Preserve irreversible missed-shot routing.
+1. Pilot through the fleet to identify the real carrier by its shadow. Preserve alternate routes and clock.
+2. Cross the megastructure and test irreversible missed-shot routing.
 3. Differentiate divine and machine arenas, forge and finale. Validate all endings and separate records.

@@ -1,17 +1,18 @@
 import * as T from './three.module.min.js'
 import {build} from './cathedral.js'
 
-export function walk(buildDC,onExit){
- const dc=!!buildDC
+export function walk(level,onExit){
+ const lunar=level?.center, dc=level&&!lunar
+ let armor=3, lock=0, flash=0
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(65,1,.08,160)
- const update=(buildDC||build)(scene)
+ const update=(level?.build||build)(scene)
  const renderer=new T.WebGLRenderer({antialias:false})
  const layer=document.createElement('dialog')
  layer.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:none;padding:0;margin:0;overflow:hidden;z-index:9999;background:black;color:white;touch-action:none;text-align:center'
- layer.innerHTML=`<div style="position:absolute;top:5%;width:100%;text-shadow:0 1px 5px black;pointer-events:none;letter-spacing:.15em">${dc?'WASHINGTON · D.C.':'LIBRARY–CATHEDRAL'}<br><output></output></div>
+ layer.innerHTML=`<div style="position:absolute;top:5%;width:100%;text-shadow:0 1px 5px black;pointer-events:none;letter-spacing:.15em">${lunar?'LUNAR DEPOT':dc?'WASHINGTON · D.C.':'LIBRARY–CATHEDRAL'}<br><output></output></div>
  <div style="position:absolute;bottom:6%;left:4%;display:grid;grid-template-columns:repeat(3,52px);gap:3px">
  <span></span><button aria-label="Forward">▲</button><span></span><button aria-label="Left">◀</button><button aria-label="Back">▼</button><button aria-label="Right">▶</button></div>
- <button style="position:absolute;right:4%;bottom:6%">Skip walk</button>`
+ <button style="position:absolute;right:4%;bottom:6%">${lunar?'Withdraw':'Skip walk'}</button>`
  layer.append(renderer.domElement)
  document.body.append(layer)
  layer.showModal()
@@ -49,7 +50,7 @@ export function walk(buildDC,onExit){
   scene.traverse(o=>{resources.add(o.geometry);for(const m of [o.material].flat())resources.add(m)})
   resources.forEach(r=>r?.dispose())
   renderer.dispose()
-  onExit?.()
+  onExit?.(!armor?'lost':arrived?'won':'exit')
  }
  buttons[4].onclick=finish
  renderer.domElement.addEventListener('webglcontextlost',finish,opts)
@@ -65,34 +66,46 @@ export function walk(buildDC,onExit){
   frame=requestAnimationFrame(tick)
   const dt=Math.min(.35,Math.max(0,(now-last)/1000))
   last=now
+  if(document.hidden)return
   const down=d=>held.has(d)||[...touch.values()].includes(d)
   const dx=down('d')-down('a'), dz=down('s')-down('w')
   const steps=Math.max(1,Math.ceil(dt/.04))
   const step=8*dt/steps/(Math.hypot(dx,dz)||1)
   function open(a,b){
    if(Math.abs(a)>7.5||Math.abs(b)>19)return false
+   if(lunar)return true
    if(dc)return Math.abs(a)>3.4||[8,-6].every(p=>Math.abs(b-p)>1)
    return [-12,-4,4,12].every(p=>Math.hypot(Math.abs(a)-4,b-p)>1.15)
   }
-  for(let i=0;i<steps&&!arrived;i++){
+  for(let i=0;i<steps&&!arrived&&armor;i++){
    if(open(x+step*dx,z))x+=step*dx
    if(open(x,z+step*dz))z+=step*dz
+   if(lunar){
+    flash=Math.max(0,flash-dt/steps)
+    lock=Math.abs(x-lunar(z))>1.6?lock+dt/steps:0
+    if(lock>=1.1){armor--;lock=0;flash=.3}
+   }
    arrived=Math.hypot(x,z+18)<2
   }
   const distance=Math.hypot(x,z+18)
-  if(arrived||distance<2){
-   arrived=true
+  if(arrived||!armor){
    if(!touch.size)return finish()
-   output.value='Release to enter'
+   output.value=armor?'Release to enter':'Release to confirm loss'
    return
   }
   const bypass=dc&&z>-7
   const arrow=bypass?(Math.abs(x)<3.5?'←   →':'↑'):Math.abs(x)>1.5?(x>0?'←':'→'):'↑'
   output.value=(dc?'Mara’s F-49':'Terminal')+' · '+Math.ceil(distance)+' m '+arrow+
    (bypass?' · Flank the barriers':' · WASD / arrows')
-  update(x,z,now/1000,!!(dx||dz))
+  if(lunar){
+   const offset=lunar(z)-x
+   const status=flash?'HIT':lock?'LOCK '+(1.1-lock).toFixed(1)+'s '+(offset>0?'→':'←'):'COVER'
+   output.style.color=flash||lock?'#ff996e':'#9effff'
+   output.value=Math.ceil(distance)+' m · '+ '◆'.repeat(armor)+' · '+status+' · Follow cyan'
+  }
+  update(x,z,now/1000,!!(dx||dz),lock>0,flash>0)
   let back=4.6
-  if(!dc)for(const p of [-12,-4,4,12])if(Math.abs(Math.abs(x)-4)<1.1&&p>z)back=Math.min(back,Math.max(.6,p-z-1))
+  if(!level)for(const p of [-12,-4,4,12])if(Math.abs(Math.abs(x)-4)<1.1&&p>z)back=Math.min(back,Math.max(.6,p-z-1))
   camera.position.set(x,2.6+back*.2,z+back)
   camera.lookAt(x,1,z-2)
   renderer.render(scene,camera)
