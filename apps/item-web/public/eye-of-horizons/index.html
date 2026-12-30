@@ -143,13 +143,23 @@ async function enterWalk(dc=false,lunar=false,continuous=false){
   if(lunar&&before===2&&(result==='won'||result==='lost'))act(result==='won'?0:1)
  }
  try{
-  const [{walk},level]=await Promise.all([import('./walk.js?v=6'),lunar?import('./lunar.js'):dc||continuous?import('./dc.js?v=6'):null])
+  const [{walk},level,moonRoute]=await Promise.all([
+   import('./walk.js?v=7'),
+   lunar?import('./lunar.js'):dc||continuous?import('./dc.js?v=6'):null,
+   continuous?import('./lunar.js'):null
+  ])
   if(before!==s.id||gallery||document.querySelector("dialog[open]"))return
   if(!continuous)return walk(level,board)
   walk(null,result=>{
-   if(result==='won'&&s.id===1)act(2)
+   if(s.id===2&&(result==='won'||result==='lost'))act(result==='won'?0:1)
   },{
    city:level,
+   moon:moonRoute,
+   board(){
+    if(s.id!==1)return false
+    act(2)
+    return s.id===2
+   },
    start:s.start,
    choose(j){
     if(s.id===0)act(j)

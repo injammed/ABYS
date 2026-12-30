@@ -1,15 +1,14 @@
-# Eye of Horizons · 06 · Service tunnel
+# Eye of Horizons · 07 · F-49 transfer
 
-Cyan now loads the service vault instead of fading directly to the avenue. Walk 17 m along the illuminated pipe runs to emerge into DC. The terminal still swaps scenery, but there is no scene change at the street. The narrow entrance limits lateral movement and shortens the chase camera near the wall. Practice and illustrated routes keep their existing entrances.
+Boarding used to close the walk and show a Moon card. Continuous runs now save the Moon checkpoint at boarding and keep one canvas and clock through a three-second camera ascent, orbital cut and rover descent. Chase view resets steering so the last strafe cannot carry into the trench. Withdraw returns to the illustrated route. Practice remains independent.
 
 Acceptance and evidence
-- The same canvas, team and start time must survive the exit and crossing back. Amber still costs one pilot. DC withdrawal preserves the checkpoint and boarding advances once to Moon.
-- Serve the static game, set EYE_URL and CHROMIUM_PATH and run scripts/test-{flow,view,cathedral,dc,lunar}.cjs individually with Node and Playwright. FLOW_SCREEN supplies a screenshot prefix for test-flow.
-- Compared the previous street spawn with the new vault. The phone view frames the F-49 beyond the striped barricade. Legacy DC passed desktop and emulated touch. Physical GPU performance remains unverified.
-- APY0C verified first-person touch and chase traversal including desktop reversal. With concurrent tests, Chromium SwiftShader recorded 23 animation callbacks in 5.15 s on touch and 33 in 7.23 s on desktop. Profile on hardware before increasing geometry.
-- Revert this PR to restore the fade. No save migration.
+- test-flow.cjs covers touch release and desktop boarding. Require the original canvas, team and start time, one checkpoint increment, three armor markers, safe withdrawal and desktop sprint to fleet. Reload must restore the reached checkpoint.
+- APY0C compared the previous flow with the new one. Emulated phone captures show engine rings during ascent and cyan cover guides after landing. Chromium SwiftShader is a functional check only. Measure frame pacing on real hardware.
+- Serve the static directory. Set EYE_URL and CHROMIUM_PATH and run scripts/test-{flow,lunar,dc,view,cathedral}.cjs individually with Node and Playwright. FLOW_SCREEN optionally prefixes screenshots.
+- Revert this PR to restore the Moon card after extraction. No save schema migration.
 
 Next
-1. Carry the camera and clock through F-49 boarding to lunar cover, preserving armor loss and practice.
-2. Identify the fleet carrier by shadow, cross the megastructure and verify the irreversible shot.
-3. Complete divine and machine routes through fusion, finale, endings and separate records.
+1. Continue from the lunar depot into the fleet. Identify the carrier by its shadow, retaining the alternate route and clock.
+2. Cross the megastructure and verify the irreversible miss.
+3. Complete divine and machine encounters, forge, endings and separate records.

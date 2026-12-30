@@ -2,7 +2,7 @@ import * as T from './three.module.min.js'
 import {build} from './cathedral.js?v=4'
 
 export function walk(level,onExit,route){
- const lunar=level?.center
+ let lunar=level?.center, flight=null, view
  let dc=level&&!lunar
  let armor=3, lock=0, flash=0
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(65,1,.08,160)
@@ -42,7 +42,8 @@ export function walk(level,onExit,route){
  let first=false,yaw=0,pitch=0,drag=null
  const clear=()=>{held.clear();touch.clear();drag=null}
  if(!level){
-  const view=document.createElement('button'), canvas=renderer.domElement
+  view=document.createElement('button')
+  const canvas=renderer.domElement
   view.style.cssText='position:absolute;right:4%;bottom:calc(6% + 64px);padding:10px;background:#100e14cc;color:#ffe6bb'
   view.textContent='First person'
   layer.append(view)
@@ -128,11 +129,45 @@ export function walk(level,onExit,route){
  }
  addEventListener('resize',resize,opts)
  resize()
+ // Keep the run and renderer alive across a short orbital cut.
+ function transit(now){
+  const elapsed=(now-flight)/1000
+  const descent=elapsed>=1.5
+  if(descent&&!lunar){
+   disposeScene()
+   scene.clear()
+   dc=false
+   lunar=route.moon.center
+   update=route.moon.build(scene)
+   x=0
+   z=16
+  }
+  if(elapsed>=3){
+   flight=null
+   clear()
+   output.parentNode.firstChild.textContent='LUNAR DEPOT'
+   return false
+  }
+  const u=descent?1-(elapsed-1.5)/1.5:elapsed/1.5
+  const climb=u*u
+  if(descent){
+   camera.position.set(0,3.52+36*climb,20.6+8*climb)
+   camera.lookAt(0,1,14-16*climb)
+  }else{
+   camera.position.set(0,3+36*climb,-11-9*u)
+   camera.lookAt(0,2-12*climb,-22-12*u)
+  }
+  output.value=(descent?'Descent · Lunar depot':'Ascent · Washington')+' · '+((Date.now()-route.start)/1000).toFixed(1)+' s'
+  update(x,z,now/1000,false,false,false,true)
+  renderer.render(scene,camera)
+  return true
+ }
  function tick(now){
   frame=requestAnimationFrame(tick)
   const dt=Math.min(.35,Math.max(0,(now-last)/1000))
   last=now
   if(document.hidden)return
+  if(flight!==null&&transit(now))return
   const down=d=>held.has(d)||[...touch.values()].includes(d)
   const side=down('d')-down('a'), longitudinal=down('s')-down('w')
   const dx=side*Math.cos(yaw)+longitudinal*Math.sin(yaw)
@@ -158,7 +193,19 @@ export function walk(level,onExit,route){
   }
   const distance=Math.hypot(x,z+18)
   if(arrived||!armor){
-   if(route&&!dc&&!touch.size){
+   if(route&&dc&&!touch.size){
+    if(!route.board())return finish()
+    clear()
+    arrived=false
+    if(first)view.click()
+    view.remove()
+    buttons[4].textContent='Withdraw'
+    output.parentNode.firstChild.textContent='MARA · F-49'
+    flight=now
+    transit(now)
+    return
+   }
+   if(route&&!dc&&!lunar&&!touch.size){
     output.value='Terminal · Choose a memory'
     terminal.hidden=false
     return
@@ -199,7 +246,7 @@ export function walk(level,onExit,route){
   }
   let back=4.6
   if(route&&dc&&Math.abs(x)>2.15)back=Math.min(back,18.9-z)
-  if(!level&&!dc)for(const p of [-12,-4,4,12])if(Math.abs(Math.abs(x)-4)<1.1&&p>z)back=Math.min(back,Math.max(.6,p-z-1))
+  if(!level&&!dc&&!lunar)for(const p of [-12,-4,4,12])if(Math.abs(Math.abs(x)-4)<1.1&&p>z)back=Math.min(back,Math.max(.6,p-z-1))
   camera.position.set(x,2.6+back*.2,z+back)
   camera.lookAt(x,1,z-2)
   renderer.render(scene,camera)
