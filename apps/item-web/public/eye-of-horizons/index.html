@@ -12,6 +12,20 @@
 .realm .pad button,.realm .arms button{position:static}.arms button:first-child{color:#ffce83;border-color:#ffce83}
 .pause,.yield{bottom:140px}.pause{left:3%}.yield{right:3%}
 @media(max-height:500px){.realm .read{top:14%}.realm .tips{top:26%}.pause,.yield{bottom:120px}}
+#stage[data-page=home]{justify-content:center}
+#stage[data-page=home] section{display:grid;width:min(100%,420px);grid-template-columns:1fr 1fr}
+#stage[data-page=home] .gold{grid-column:1/-1;font-size:18px;font-weight:bold;padding:19px}
+#stage[data-page=home] h1{text-shadow:0 3px 26px #000}
+#stage[data-page=home] p{max-width:450px}
+#stage[data-page=pick] .grid{max-width:840px}
+#stage[data-page=pick] button.gold{font-weight:bold;text-align:center}
+.records{align-self:flex-start;border:none;padding:12px 0;background:none;color:#edc78b}summary{cursor:pointer;padding:13px 0;color:#ddd}
+#viewer:has(.cab){max-width:660px;background:linear-gradient(135deg,#241d12,#090913 45%,#211633);border-color:#bea77c;padding:22px}
+.cab{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.cab small,.cab p{grid-column:1/-1;margin:6px 0}
+.cab button{border-left:3px solid #c4a1ff}
+.cab button:nth-of-type(odd){border-left-color:#e8bd71}
+@media(max-width:700px){header,footer{min-height:56px}main{min-height:calc(100svh - 112px);padding-block:18px}#stage[data-page=pick] .grid button{padding:8px}#stage[data-page=pick] h1{font-size:30px;margin:5px 0}#stage[data-page=pick] p{margin-bottom:8px}#stage aside:empty{display:none}footer span:last-child{display:none}}
 </style>
 <div id=art></div><header><a href="../" style="color:inherit;text-decoration:none" aria-label="Return to AETIMM survival"><strong>‹ AETIMM</strong></a><time id=timer></time><button id=archive>Archive ・ 74</button></header><main id=stage></main><footer><span id=squadLabel></span><span>Witness · Bind · Endure</span></footer><dialog id=viewer></dialog>
 <script>
@@ -58,18 +72,31 @@ art.style.backgroundImage='url('+pics[i]+')'
 archive.textContent=gallery?'Back to game':'Archive ・ 74'
 squadLabel.textContent=s.team.join('  /  ')||'Campaign   /   01'
 function screen(tag,title,copy,grid=false){stage.innerHTML='<small>'+tag+'</small><h1>'+title+'</h1><p>'+copy+'</p><aside>'+String(s.note||"").replaceAll("<","&lt;")+'</aside><section class="'+(grid?'grid':'')+'"></section>';return stage.querySelector('section')}
+stage.dataset.page=gallery?'gallery':k
 if(gallery){let a=screen('74 plates','Visual archive','Select a plate to inspect it. The run clock keeps moving.',true);names.forEach((n,j)=>a.append(btn('<img src="'+pics[j]+'" alt="">'+n,()=>view(j))));return}
-if(k==='home'){screen('AETIMM   /   APY0C','Eye of Horizons','Three survivors. One irreversible rewrite. Follow the signal from the ruined cathedral to the last gate.').append(btn('Choose survivors   →',()=>{s.id='pick';draw()},'gold'),btn('Walk the cathedral',()=>enterWalk()),btn('D.C. extraction',()=>enterWalk(true)),btn('3D arena practice',practiceMenu),btn('Local records',records),btn('Lunar trench 3D',()=>enterWalk(false,true)),btn('Lunar training',()=>{if(!loading)moon(true)}),btn('Explore the archive',()=>archive.click()));return}
+if(k==='home'){
+ screen('AETIMM  /  APY0C     ·     FPS SPEEDRUN','Eye of Horizons','Race from the ruined cathedral to the last gate. Quick start with Seraphine, Aldric and Parallax, or pick your own team.').append(
+  btn('Start FPS speedrun →',()=>{s={id:0,team:[roster[0],roster[3],roster[6]],step:1,start:Date.now()};draw();enterWalk(false,false,true)},'gold'),
+  btn('Choose survivors',()=>{s.id='pick';draw()}),
+  btn('Cathedral arcade',cabinet))
+ stage.append(btn('Local records',records,'records'))
+ squadLabel.textContent='Speedrun  /  Arcade practice is unranked'
+ return
+}
 if(k==='pick'){let a=screen('Squad   /   '+s.team.length+' of 3','Choose three','Your first pick leads. Each fallen leader passes control to the next survivor.',true)
 roster.forEach((n,j)=>{let p=s.team.indexOf(n);let b=btn('<small>'+['Witch','Knight','Cyborg','Alien'][Math.floor(j/3)]+'</small>'+n+(p<0?'':'  ◆ '+(p+1)),()=>{p<0?s.team.push(n):s.team.splice(p,1);draw()},p<0?'':'on');b.disabled=p<0&&s.team.length===3;a.append(b)})
 function start(continuous){
  s.id=0;s.start=Date.now();s.step=1;draw();enterWalk(false,false,continuous)
 }
 const run=btn('Start continuous run →',()=>start(true),'gold')
-const legacy=btn('Start run →',()=>start(false))
+const legacy=btn('Start run in story mode →',()=>start(false))
 run.disabled=legacy.disabled=s.team.length!==3
-stage.append(run,legacy);return}
+const more=document.createElement('details')
+more.innerHTML='<summary>More options</summary>'
+more.append(legacy)
+stage.append(run,more,btn('Back to title',()=>{s={id:'home',team:[]};draw()}));return}
 let [title,copy,options]=nodes[k],a=screen((s.path||'Prologue')+' / '+String(s.step).padStart(2,'0')+' ・ '+s.team.length+' lives',title,copy)
+if(k===0)a.append(btn('Resume FPS run →',()=>enterWalk(false,false,true),'gold'))
 if(k==='win'&&i===26)stage.querySelector('p').textContent='From the Moon you watch Earth break apart. The rover still knows your name.';if(k==='win'&&i===27)stage.querySelector('p').textContent='A red storm crosses the Atlantic. From the Moon you can trace the outline of every city you left behind.';if(k===0&&s.team.some(n=>roster.indexOf(n)<3))stage.append(btn('Witch · Spectral staffs',()=>view(28)));let weapon=({1:9,2:8,3:3,4:5,dragon:2,rebirth:6,star:4,angels:7})[k];if(weapon&&weapon!==i)stage.append(btn('Equipment · '+names[weapon],()=>view(weapon)))
 if(s.stop)stage.querySelector('p').innerHTML+='<br><br>World · AETIMM &nbsp; / &nbsp; Adversary · APY0C<br>Run time '+timer.textContent+' · '+(s.gear||'No fusion')
 if(k==='win')a.append(btn('Local records',records))
@@ -133,7 +160,7 @@ function lock(d,m,why){
  draw()
 }
 let loading=false
-async function enterWalk(dc=false,lunar=false,continuous=false){
+async function enterWalk(dc=false,lunar=false,continuous=false,practice=false){
  if(loading)return
  loading=true
  const before=s.id
@@ -144,15 +171,16 @@ async function enterWalk(dc=false,lunar=false,continuous=false){
  }
  try{
   const [{walk},level,moonRoute]=await Promise.all([
-   import('./walk.js?v=7'),
+   import('./walk.js?v=8'),
    lunar?import('./lunar.js'):dc||continuous?import('./dc.js?v=6'):null,
    continuous?import('./lunar.js'):null
   ])
   if(before!==s.id||gallery||document.querySelector("dialog[open]"))return
-  if(!continuous)return walk(level,board)
+  if(!continuous)return walk(level,practice?cabinetMenu:board)
   walk(null,result=>{
    if(s.id===2&&(result==='won'||result==='lost'))act(result==='won'?0:1)
   },{
+   arcade:cabinetMenu,
    city:level,
    moon:moonRoute,
    board(){
@@ -178,7 +206,7 @@ async function fight(path,part,practice=false){
  const {battle}=await import('./arena.js')
  if(before!==s.id||gallery)return
  battle(path,part,(why,d,m)=>{
- if(practice){viewer.replaceChildren(btn('Return to menu ×',()=>viewer.close()),document.createTextNode(' Practice · '+(d+100*m)+' points · '+why));viewer.showModal();return}
+ if(practice){viewer.replaceChildren(btn('Return to arcade',()=>{viewer.close();cabinetMenu()}),document.createTextNode(' Practice · '+(d+100*m)+' points · '+why));viewer.showModal();return}
  if(part==='infinite'){lock(d,m,why);return}
  if(why==='lost'){s.note=s.team.shift()+' fell.';if(!s.team.length){s.id='loss';s.stop=Date.now()}draw();return}
  act(nodes[s.id][3]??0)
@@ -186,12 +214,38 @@ async function fight(path,part,practice=false){
  }catch(e){console.error(e);alert('3D could not start. Check WebGL and reload the page. Your campaign is saved.')}
  finally{loading=false}
 }
-function practiceMenu(){
- viewer.replaceChildren(btn('Back ×',()=>viewer.close()))
- for(let path of ['Light','Dark','Machine']){
- const p=document.createElement('p');p.textContent=path+' / Unranked';viewer.append(p)
- for(let [part,title] of [['route',path==='Light'?'Satan':path==='Dark'?'Seven Archangels':'Singhul'],['infinite','Borrowed Time']])viewer.append(btn(title,()=>{viewer.close();fight(path,part,true)}))
+async function cabinet(){
+ if(loading)return
+ loading=true
+ try{
+  const {walk}=await import('./walk.js?v=8')
+  if(!gallery&&s.id==='home')walk(null,null,null,cabinetMenu)
+ }catch{cabinetMenu()}
+ finally{loading=false}
+}
+function cabinetMenu(){
+ const grid=document.createElement('div')
+ grid.className='cab'
+ grid.innerHTML='<small>✦ AETIMM　 /　 APY0C ◉</small><p>Cathedral arcade · Unranked practice</p>'
+ function game(title,play){
+  grid.append(btn(title,()=>{viewer.close();play()}))
  }
+ game('Walk the cathedral',()=>enterWalk(false,false,false,true))
+ game('D.C. extraction',()=>enterWalk(true,false,false,true))
+ game('Lunar trench 3D',()=>enterWalk(false,true,false,true))
+ game('Lunar training',()=>moon(true))
+ for(const path of ['Light','Dark','Machine']){
+  const title={Light:'Satan',Dark:'Seven Archangels',Machine:'Singhul'}[path]
+  game(title,()=>fight(path,'route',true))
+  game(path+' · Borrowed Time',()=>fight(path,'infinite',true))
+ }
+ const timed=s.id===0
+ if(timed)grid.querySelector('p').textContent='Unranked practice · Run clock continues'
+ viewer.replaceChildren(grid,btn(timed?'Resume at cathedral entrance':'Back to title',()=>{
+  viewer.close()
+  if(timed)enterWalk(false,false,true)
+ },'gold'))
+ viewer.lastChild.style.marginTop='16px'
  viewer.showModal()
 }
 if(s.id==='final')s.gear=s.path==='Light'?'Celestial Inferno':'Divine Void Blade'
@@ -242,7 +296,7 @@ function moon(practice=false){
  let paused=true,done=false,last=0,frame,elapsed=0
  const menu=q('#menu'),ability=['Witch · First hit blocked','Knight · Extra armor','Cyborg · Rapid fire','Alien · Slower approach'][v.type]
  function leave(){
-  cancelAnimationFrame(frame);document.removeEventListener('keydown',keys);document.removeEventListener('visibilitychange',hide);field.close();field.remove()
+  cancelAnimationFrame(frame);document.removeEventListener('keydown',keys);document.removeEventListener('visibilitychange',hide);field.close();field.remove();if(practice)cabinetMenu()
  }
  function pause(){
   if(done)return

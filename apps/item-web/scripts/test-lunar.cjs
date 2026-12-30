@@ -28,6 +28,9 @@ async function play(browser, mobile) {
     }
   }
   async function cross(hit=false){
+    if(!hit && (await read()).id==='home'){await page.getByRole('button',{name:/Cathedral arcade/i}).click()
+  await page.getByRole('button',{name:/Play arcade/i}).click()
+  }
     await button(/Lunar trench 3D/i).click()
     await forward.waitFor()
     await page.evaluate(()=>{
@@ -48,8 +51,10 @@ async function play(browser, mobile) {
   }
   await cross()
   assert.deepEqual(await read(),before)
+  await button(/Back to title/i).click()
   await button(/Choose survivors/i).click()
   for(let i=0;i<3;i++) await page.locator('section button').nth(i).click()
+  await page.getByText('More options').click()
   await button(/Start run/i).click()
   await button(/Skip walk/i).click()
   await button(/Replay the cyan record/i).click()
