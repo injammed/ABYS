@@ -1,14 +1,14 @@
-# Eye of Horizons · 04 · Cathedral camera
+# Eye of Horizons · 05 · Continuous extraction
 
-First-person traversal needs independent sight and movement before linking districts. Switch with First person, drag to look, use camera-relative WASD, arrows or touch. Third person restores the original heading. Practice and story entry share the camera. Arcade routes and record formats remain unchanged.
+After selecting three survivors, Start continuous run opens at eye height. The terminal offers amber (lose one survivor) or cyan (service tunnel). A short fade swaps scenery in the same canvas, retaining heading, camera mode and clock. The route bypasses the DC story card, so only arriving at Mara advances the run. Story route returns to the current illustrated checkpoint. Start run and practice remain available.
 
 Acceptance and evidence
-- Serve the static game. Set EYE_URL to its directory and CHROMIUM_PATH to Chromium. Run node apps/item-web/scripts/test-view.cjs and the sibling test-cathedral.cjs, test-dc.cjs and test-lunar.cjs.
-- APY0C passed v4 test-view and the cathedral regression passed locally. A quarter turn moves the compass left, switching back resets it, forward reaches the terminal, touch waits for release and practice leaves eyeRun4 intact. Before and after inspection showed the pilot clear of the eye-level aisle.
-- Chromium 138 SwiftShader recorded 39 animation callbacks in 5.93 s desktop and 57 in 5.22 s emulated touch during traversal. Slow software rendering, missing menu image 10.webp in the local fixture. Verify on device and check the full export before release.
-- Revert this PR to restore the fixed chase camera. No save migration.
+- APY0C compared the chase and eye-level views and verified the clock and unobstructed DC sightline. Desktop crossed the barricades by flanking, boarded and reloaded at Moon. Emulated touch spent one life, opened DC and withdrew with the correct team and start time. The test asserts canvas identity.
+- Chromium 138 SwiftShader recorded 41 callbacks in 6.12 s desktop and 58 in 7.17 s touch on the first crossing tests. Verify physical devices. The local fixture omits illustrated card backgrounds.
+- A legacy practice test timed out after releasing Forward. Suppress synthetic taps on movement holds. Serve the static game, set EYE_URL and CHROMIUM_PATH and run scripts/test-{flow,view,cathedral,dc,lunar}.cjs individually with Node and Playwright.
+- Revert this PR to restore separate walks. No save schema changes.
 
 Next
-1. Connect the cathedral terminal to DC in one scene with continuous clock, heading, collision and touch input. Keep independent arcade entries.
-2. Carry the view through Mara’s F-49, lunar cover and fleet shadow identification.
-3. Cross the megastructure, verify the irreversible miss and finish the three routes through distinct endings and records.
+1. Replace the fade with a traversable service tunnel and carry the camera into F-49 and lunar cover.
+2. Identify the fleet carrier by shadow, cross the megastructure and verify the irreversible shot.
+3. Complete divine and machine routes through fusion, finale, endings and separate records.
