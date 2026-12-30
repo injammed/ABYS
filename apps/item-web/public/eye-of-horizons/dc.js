@@ -1,7 +1,7 @@
 import * as T from './three.module.min.js'
 
 // Repeated structures shares a draw call per geometry and finish.
-export function build(scene) {
+export function build(scene, tunnel=false) {
   scene.background = new T.Color(0xff9975)
   scene.fog = new T.FogExp2(0xb87579, .023)
   scene.add(new T.HemisphereLight(0xa2caff, 0x564563, 1.8))
@@ -46,6 +46,35 @@ export function build(scene) {
         place(box,steel,11*side,h,z,2,3,.8,side*.32)
         for(let y=2;y<h;y+=1.6)place(box,y<5?amber:steel,9.45*side,y,z,.14,.48,1.28)
         place(box,slate,9*side,.8,z,1.6,2,1.9,side*.34)
+      }
+    }
+  }
+  if(tunnel){
+    // Tiled utility vault. Its open end shares the avenue floor at z=19.
+    const pipe=new T.CylinderGeometry(1,1,1,10).rotateX(Math.PI/2)
+    const chevron=new T.BoxGeometry(.72,.025,.12).rotateY(-.48)
+    const run=23, mid=30.5
+    place(box,basalt,0,-.22,mid,6,.42,run)
+    place(box,basalt,0,4.84,mid,6,.32,run)
+    place(box,steel,0,2.36,42,6,4.8,.4)
+    place(box,slate,0,5.1,19.25,16,.8,.5)
+    for(const side of [-1,1]){
+      place(box,slate,side*5.4,2.35,19.25,5.2,4.7,.5)
+      place(box,slate,side*2.92,2.35,mid,.24,4.7,run)
+      place(box,basalt,side*2.5,.31,mid,.56,.62,run)
+      place(box,cyan,side*2.21,.43,mid,.04,.055,run,0,shine)
+      for(let i=0;i<3;i++)
+        place(pipe,[brass,steel,basalt][i],side*2.55,1+i*.36,mid,.135,.135,run)
+      for(let i=0;i<8;i++){
+        const z=19.4+3*i
+        place(box,steel,side*2.59,2.35,z,.39,4.7,.21)
+        place(box,steel,side*2.02,3.94,z,.26,1.92,.21,side*.77)
+        place(box,amber,side*2.37,2.42,z,.05,.56,.13,0,shine)
+        place(box,basalt,side*1.4,4.45,z,2.8,.41,.42)
+        place(box,cyan,side*.46,4.22,z,.9,.05,.16,0,shine)
+        place(box,steel,side*1.5,.002,z,.08,.02,2.88)
+        place(box,steel,side*.72,.002,z,1.4,.014,.055)
+        place(chevron,cyan,side*.32,.025,z+1.46,1,1,1,side<0?Math.PI:0,shine)
       }
     }
   }

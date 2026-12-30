@@ -93,11 +93,10 @@ export function walk(level,onExit,route){
    disposeScene()
    scene.clear()
    dc=true
-   update=route.city.build(scene)
-   z=16
+   update=route.city.build(scene,true)
+   z=35.5
    arrived=false
-   output.parentNode.firstChild.textContent='WASHINGTON · D.C.'
-   renderer.domElement.animate?.([{opacity:0},{opacity:1}],240)
+   output.parentNode.firstChild.textContent='D.C. · SERVICE TUNNEL'
   }
  }
  function disposeScene(){
@@ -141,6 +140,7 @@ export function walk(level,onExit,route){
   const steps=Math.max(1,Math.ceil(dt/.04))
   const step=8*dt/steps/(Math.hypot(dx,dz)||1)
   function open(a,b){
+   if(route&&dc&&b>18.6)return Math.abs(a)<=2.15&&b<=37
    if(Math.abs(a)>7.5||Math.abs(b)>19)return false
    if(lunar)return true
    if(dc)return Math.abs(a)>3.4||[8,-6].every(p=>Math.abs(b-p)>1)
@@ -167,7 +167,9 @@ export function walk(level,onExit,route){
    output.value=armor?'Release to enter':'Release to confirm loss'
    return
   }
-  const bypass=dc&&z>-7
+  const tunnel=route&&dc&&z>18.6
+  if(route&&dc)output.parentNode.firstChild.textContent=tunnel?'D.C. · SERVICE TUNNEL':'WASHINGTON · D.C.'
+  const bypass=dc&&!tunnel&&z>-7
   const arrow=bypass?(Math.abs(x)<3.5?'←   →':'↑'):Math.abs(x)>1.5?(x>0?'←':'→'):'↑'
   output.value=(dc?'Mara’s F-49':'Terminal')+' · '+Math.ceil(distance)+' m '+arrow+
    (bypass?' · Flank the barriers':' · WASD / arrows')
@@ -183,6 +185,10 @@ export function walk(level,onExit,route){
    output.value=(dc?'Mara’s F-49':'Terminal')+' · '+Math.ceil(distance)+' m '+direction+
     (bypass?' · Flank the barriers':' · Drag to look')
   }
+  if(tunnel){
+   const direction='↑↗→↘↓↙←↖'[Math.round(yaw*4/Math.PI)&7]
+   output.value='Service tunnel · '+Math.ceil(z-18.6)+' m '+direction+' · Follow cyan'
+  }
   if(route)output.value+=' · '+((Date.now()-route.start)/1000).toFixed(1)+' s'
   update(x,z,now/1000,!!(dx||dz),lock>0,flash>0,first)
   if(first){
@@ -192,6 +198,7 @@ export function walk(level,onExit,route){
    return
   }
   let back=4.6
+  if(route&&dc&&Math.abs(x)>2.15)back=Math.min(back,18.9-z)
   if(!level&&!dc)for(const p of [-12,-4,4,12])if(Math.abs(Math.abs(x)-4)<1.1&&p>z)back=Math.min(back,Math.max(.6,p-z-1))
   camera.position.set(x,2.6+back*.2,z+back)
   camera.lookAt(x,1,z-2)

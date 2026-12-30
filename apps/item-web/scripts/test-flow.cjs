@@ -52,7 +52,20 @@ async function run(browser,mobile) {
     assert.deepEqual((await read()).team,initial.team.slice(1))
   }
   await press(/Replay the cyan record/i)
-  await hud(/F-49/)
+  await hud(/Service tunnel.*17 m/i)
+  await snap('tunnel')
+  const tunnelStart=Date.now(), frames=await page.evaluate(()=>window.flowFrames)
+  if(!mobile)await press('Third person')
+  await hold('Forward','w',()=>hud(/F-49/))
+  console.log('Tunnel',Date.now()-tunnelStart,'ms',await page.evaluate(()=>window.flowFrames)-frames,'frames')
+  if(!mobile){
+    // Reverse across the seam without replaying cyan or advancing the checkpoint.
+    const checkpoint=await read()
+    await hold('Back','s',()=>hud(/Service tunnel/i))
+    await hold('Forward','w',()=>hud(/F-49/))
+    assert.deepEqual(await read(),checkpoint)
+    await press('First person')
+  }
   assert.ok(await canvas.evaluate(el=>el===document.querySelector('dialog canvas')))
   await button('Third person').waitFor()
   const dc=await read()
