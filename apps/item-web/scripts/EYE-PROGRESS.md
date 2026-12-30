@@ -1,14 +1,15 @@
-# Eye of Horizons · 05 · Continuous extraction
+# Eye of Horizons · 06 · Service tunnel
 
-After selecting three survivors, Start continuous run opens at eye height. The terminal offers amber (lose one survivor) or cyan (service tunnel). A short fade swaps scenery in the same canvas, retaining heading, camera mode and clock. The route bypasses the DC story card, so only arriving at Mara advances the run. Story route returns to the current illustrated checkpoint. Start run and practice remain available.
+Cyan now loads the service vault instead of fading directly to the avenue. Walk 17 m along the illuminated pipe runs to emerge into DC. The terminal still swaps scenery, but there is no scene change at the street. The narrow entrance limits lateral movement and shortens the chase camera near the wall. Practice and illustrated routes keep their existing entrances.
 
 Acceptance and evidence
-- APY0C compared the chase and eye-level views and verified the clock and unobstructed DC sightline. Desktop crossed the barricades by flanking, boarded and reloaded at Moon. Emulated touch spent one life, opened DC and withdrew with the correct team and start time. The test asserts canvas identity.
-- Chromium 138 SwiftShader recorded 41 callbacks in 6.12 s desktop and 58 in 7.17 s touch on the first crossing tests. Verify physical devices. The local fixture omits illustrated card backgrounds.
-- A legacy practice test timed out after releasing Forward. Suppress synthetic taps on movement holds. Serve the static game, set EYE_URL and CHROMIUM_PATH and run scripts/test-{flow,view,cathedral,dc,lunar}.cjs individually with Node and Playwright.
-- Revert this PR to restore separate walks. No save schema changes.
+- The same canvas, team and start time must survive the exit and crossing back. Amber still costs one pilot. DC withdrawal preserves the checkpoint and boarding advances once to Moon.
+- Serve the static game, set EYE_URL and CHROMIUM_PATH and run scripts/test-{flow,view,cathedral,dc,lunar}.cjs individually with Node and Playwright. FLOW_SCREEN supplies a screenshot prefix for test-flow.
+- Compared the previous street spawn with the new vault. The phone view frames the F-49 beyond the striped barricade. Legacy DC passed desktop and emulated touch. Physical GPU performance remains unverified.
+- APY0C verified first-person touch and chase traversal including desktop reversal. With concurrent tests, Chromium SwiftShader recorded 23 animation callbacks in 5.15 s on touch and 33 in 7.23 s on desktop. Profile on hardware before increasing geometry.
+- Revert this PR to restore the fade. No save migration.
 
 Next
-1. Replace the fade with a traversable service tunnel and carry the camera into F-49 and lunar cover.
+1. Carry the camera and clock through F-49 boarding to lunar cover, preserving armor loss and practice.
 2. Identify the fleet carrier by shadow, cross the megastructure and verify the irreversible shot.
 3. Complete divine and machine routes through fusion, finale, endings and separate records.

@@ -143,7 +143,7 @@ async function enterWalk(dc=false,lunar=false,continuous=false){
   if(lunar&&before===2&&(result==='won'||result==='lost'))act(result==='won'?0:1)
  }
  try{
-  const [{walk},level]=await Promise.all([import('./walk.js?v=5'),lunar?import('./lunar.js'):dc||continuous?import('./dc.js?v=5'):null])
+  const [{walk},level]=await Promise.all([import('./walk.js?v=6'),lunar?import('./lunar.js'):dc||continuous?import('./dc.js?v=6'):null])
   if(before!==s.id||gallery||document.querySelector("dialog[open]"))return
   if(!continuous)return walk(level,board)
   walk(null,result=>{
