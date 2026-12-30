@@ -62,7 +62,13 @@ if(gallery){let a=screen('74 plates','Visual archive','Select a plate to inspect
 if(k==='home'){screen('AETIMM   /   APY0C','Eye of Horizons','Three survivors. One irreversible rewrite. Follow the signal from the ruined cathedral to the last gate.').append(btn('Choose survivors   →',()=>{s.id='pick';draw()},'gold'),btn('Walk the cathedral',()=>enterWalk()),btn('D.C. extraction',()=>enterWalk(true)),btn('3D arena practice',practiceMenu),btn('Local records',records),btn('Lunar trench 3D',()=>enterWalk(false,true)),btn('Lunar training',()=>{if(!loading)moon(true)}),btn('Explore the archive',()=>archive.click()));return}
 if(k==='pick'){let a=screen('Squad   /   '+s.team.length+' of 3','Choose three','Your first pick leads. Each fallen leader passes control to the next survivor.',true)
 roster.forEach((n,j)=>{let p=s.team.indexOf(n);let b=btn('<small>'+['Witch','Knight','Cyborg','Alien'][Math.floor(j/3)]+'</small>'+n+(p<0?'':'  ◆ '+(p+1)),()=>{p<0?s.team.push(n):s.team.splice(p,1);draw()},p<0?'':'on');b.disabled=p<0&&s.team.length===3;a.append(b)})
-let b=btn('Start run →',()=>{s.id=0;s.start=Date.now();s.step=1;draw();enterWalk()},'gold');b.disabled=s.team.length!==3;stage.append(b);return}
+function start(continuous){
+ s.id=0;s.start=Date.now();s.step=1;draw();enterWalk(false,false,continuous)
+}
+const run=btn('Start continuous run →',()=>start(true),'gold')
+const legacy=btn('Start run →',()=>start(false))
+run.disabled=legacy.disabled=s.team.length!==3
+stage.append(run,legacy);return}
 let [title,copy,options]=nodes[k],a=screen((s.path||'Prologue')+' / '+String(s.step).padStart(2,'0')+' ・ '+s.team.length+' lives',title,copy)
 if(k==='win'&&i===26)stage.querySelector('p').textContent='From the Moon you watch Earth break apart. The rover still knows your name.';if(k==='win'&&i===27)stage.querySelector('p').textContent='A red storm crosses the Atlantic. From the Moon you can trace the outline of every city you left behind.';if(k===0&&s.team.some(n=>roster.indexOf(n)<3))stage.append(btn('Witch · Spectral staffs',()=>view(28)));let weapon=({1:9,2:8,3:3,4:5,dragon:2,rebirth:6,star:4,angels:7})[k];if(weapon&&weapon!==i)stage.append(btn('Equipment · '+names[weapon],()=>view(weapon)))
 if(s.stop)stage.querySelector('p').innerHTML+='<br><br>World · AETIMM &nbsp; / &nbsp; Adversary · APY0C<br>Run time '+timer.textContent+' · '+(s.gear||'No fusion')
@@ -127,7 +133,7 @@ function lock(d,m,why){
  draw()
 }
 let loading=false
-async function enterWalk(dc=false,lunar=false){
+async function enterWalk(dc=false,lunar=false,continuous=false){
  if(loading)return
  loading=true
  const before=s.id
@@ -137,8 +143,19 @@ async function enterWalk(dc=false,lunar=false){
   if(lunar&&before===2&&(result==='won'||result==='lost'))act(result==='won'?0:1)
  }
  try{
-  const [{walk},level]=await Promise.all([import('./walk.js?v=4'),lunar?import('./lunar.js'):dc?import('./dc.js'):null])
-  if(before===s.id&&!gallery&&!document.querySelector("dialog[open]"))walk(level,board)
+  const [{walk},level]=await Promise.all([import('./walk.js?v=5'),lunar?import('./lunar.js'):dc||continuous?import('./dc.js?v=5'):null])
+  if(before!==s.id||gallery||document.querySelector("dialog[open]"))return
+  if(!continuous)return walk(level,board)
+  walk(null,result=>{
+   if(result==='won'&&s.id===1)act(2)
+  },{
+   city:level,
+   start:s.start,
+   choose(j){
+    if(s.id===0)act(j)
+    return {id:s.id,note:s.note}
+   }
+  })
  }
  catch(e){console.error(e);alert('3D unavailable. The illustrated campaign is still playable.');board()}
  finally{loading=false}

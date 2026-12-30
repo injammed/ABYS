@@ -1,18 +1,19 @@
 import * as T from './three.module.min.js'
 import {build} from './cathedral.js?v=4'
 
-export function walk(level,onExit){
- const lunar=level?.center, dc=level&&!lunar
+export function walk(level,onExit,route){
+ const lunar=level?.center
+ let dc=level&&!lunar
  let armor=3, lock=0, flash=0
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(65,1,.08,160)
- const update=(level?.build||build)(scene)
+ let update=(level?.build||build)(scene)
  const renderer=new T.WebGLRenderer({antialias:false})
  const layer=document.createElement('dialog')
  layer.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:none;padding:0;margin:0;overflow:hidden;z-index:9999;background:black;color:white;touch-action:none;text-align:center'
  layer.innerHTML=`<div style="position:absolute;top:5%;width:100%;text-shadow:0 1px 5px black;pointer-events:none;letter-spacing:.15em">${lunar?'LUNAR DEPOT':dc?'WASHINGTON · D.C.':'LIBRARY–CATHEDRAL'}<br><output></output></div>
  <div style="position:absolute;bottom:6%;left:4%;display:grid;grid-template-columns:repeat(3,52px);gap:3px">
  <span></span><button aria-label="Forward">▲</button><span></span><button aria-label="Left">◀</button><button aria-label="Back">▼</button><button aria-label="Right">▶</button></div>
- <button style="position:absolute;right:4%;bottom:6%">${lunar?'Withdraw':'Skip walk'}</button>`
+ <button style="position:absolute;right:4%;bottom:6%">${route?'Story route':lunar?'Withdraw':'Skip walk'}</button>`
  layer.append(renderer.domElement)
  document.body.append(layer)
  layer.showModal()
@@ -23,6 +24,8 @@ export function walk(level,onExit){
  const directions=['w','a','s','d']
  directions.forEach((d,i)=>{
   const b=buttons[i]
+  // Suppress the synthetic tap on the menu underneath when this hold ends the walk.
+  b.addEventListener("touchstart",e=>e.preventDefault(),{passive:false})
   b.style.cssText='touch-action:none;padding:0;text-align:center;height:52px;background:#100e14cc;color:#ffe6bb'
   b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touch.set(e.pointerId,d)}
   b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>touch.delete(e.pointerId)
@@ -50,6 +53,7 @@ export function walk(level,onExit){
    view.textContent=first?'Third person':'First person'
    canvas.style.cursor=first?'grab':''
   }
+  if(route)view.click()
   canvas.onpointerdown=e=>{
    if(!first||drag||e.button!==0)return
    canvas.setPointerCapture(e.pointerId)
@@ -70,15 +74,48 @@ export function walk(level,onExit){
  addEventListener('blur',clear,opts)
  document.addEventListener('visibilitychange',clear,opts)
  let arrived=false,x=0,z=16,last=performance.now(),frame
+ const terminal=document.createElement('div')
+ if(route){
+  terminal.style.cssText='position:absolute;top:22%;left:8%;width:84%;background:#090b17eb;padding:12px;box-sizing:border-box'
+  terminal.hidden=true
+  terminal.innerHTML='<div>Amber ages your companion. Cyan replays her memory and opens the service tunnel.</div><button style="color:#69ffec">Replay the cyan record</button><button style="color:#ffb850">Hold the amber keys</button>'
+  layer.append(terminal)
+  const [cyan,amber]=terminal.querySelectorAll('button')
+  amber.onclick=()=>{
+   const state=route.choose(0)
+   if(state.id==='loss')return finish()
+   terminal.firstChild.textContent=state.note+' Cyan opens the service tunnel.'
+  }
+  cyan.onclick=()=>{
+   if(dc||route.choose(1).id!==1)return
+   clear()
+   terminal.remove()
+   disposeScene()
+   scene.clear()
+   dc=true
+   update=route.city.build(scene)
+   z=16
+   arrived=false
+   output.parentNode.firstChild.textContent='WASHINGTON · D.C.'
+   renderer.domElement.animate?.([{opacity:0},{opacity:1}],240)
+  }
+ }
+ function disposeScene(){
+  const resources=new Set()
+  scene.traverse(o=>{
+   if(o.isInstancedMesh)o.dispose()
+   resources.add(o.geometry)
+   for(const m of [o.material].flat())resources.add(m)
+  })
+  resources.forEach(r=>r?.dispose())
+ }
  function finish(){
   if(abort.signal.aborted)return
   abort.abort()
   cancelAnimationFrame(frame)
   layer.close()
   layer.remove()
-  const resources=new Set()
-  scene.traverse(o=>{resources.add(o.geometry);for(const m of [o.material].flat())resources.add(m)})
-  resources.forEach(r=>r?.dispose())
+  disposeScene()
   renderer.dispose()
   onExit?.(!armor?'lost':arrived?'won':'exit')
  }
@@ -121,6 +158,11 @@ export function walk(level,onExit){
   }
   const distance=Math.hypot(x,z+18)
   if(arrived||!armor){
+   if(route&&!dc&&!touch.size){
+    output.value='Terminal · Choose a memory'
+    terminal.hidden=false
+    return
+   }
    if(!touch.size)return finish()
    output.value=armor?'Release to enter':'Release to confirm loss'
    return
@@ -136,10 +178,12 @@ export function walk(level,onExit){
    output.value=Math.ceil(distance)+' m · '+ '◆'.repeat(armor)+' · '+status+' · Follow cyan'
   }
   if(first){
-   const bearing=Math.atan2(-x,z+18)+yaw
+   const bearing=(bypass?Math.abs(x)<3.5?Math.sign(x||1)*Math.PI/2:0:Math.atan2(-x,z+18))+yaw
    const direction='↑↗→↘↓↙←↖'[Math.round(bearing*4/Math.PI)&7]
-   output.value='Terminal · '+Math.ceil(distance)+' m '+direction+' · Drag to look'
+   output.value=(dc?'Mara’s F-49':'Terminal')+' · '+Math.ceil(distance)+' m '+direction+
+    (bypass?' · Flank the barriers':' · Drag to look')
   }
+  if(route)output.value+=' · '+((Date.now()-route.start)/1000).toFixed(1)+' s'
   update(x,z,now/1000,!!(dx||dz),lock>0,flash>0,first)
   if(first){
    camera.position.set(x,1.65,z)
@@ -148,7 +192,7 @@ export function walk(level,onExit){
    return
   }
   let back=4.6
-  if(!level)for(const p of [-12,-4,4,12])if(Math.abs(Math.abs(x)-4)<1.1&&p>z)back=Math.min(back,Math.max(.6,p-z-1))
+  if(!level&&!dc)for(const p of [-12,-4,4,12])if(Math.abs(Math.abs(x)-4)<1.1&&p>z)back=Math.min(back,Math.max(.6,p-z-1))
   camera.position.set(x,2.6+back*.2,z+back)
   camera.lookAt(x,1,z-2)
   renderer.render(scene,camera)
