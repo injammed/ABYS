@@ -1,7 +1,7 @@
 import * as T from './three.module.min.js'
-import {build} from './cathedral.js?v=4'
+import {build,cabinet} from './cathedral.js?v=8'
 
-export function walk(level,onExit,route){
+export function walk(level,onExit,route,arcade){
  let lunar=level?.center, flight=null, view
  let dc=level&&!lunar
  let armor=3, lock=0, flash=0
@@ -41,7 +41,7 @@ export function walk(level,onExit,route){
  addEventListener('keyup',key,opts)
  let first=false,yaw=0,pitch=0,drag=null
  const clear=()=>{held.clear();touch.clear();drag=null}
- if(!level){
+ if(!level&&!arcade){
   view=document.createElement('button')
   const canvas=renderer.domElement
   view.style.cssText='position:absolute;right:4%;bottom:calc(6% + 64px);padding:10px;background:#100e14cc;color:#ffe6bb'
@@ -75,6 +75,32 @@ export function walk(level,onExit,route){
  addEventListener('blur',clear,opts)
  document.addEventListener('visibilitychange',clear,opts)
  let arrived=false,x=0,z=16,last=performance.now(),frame
+ if(arcade){
+  buttons[0].parentNode.remove()
+  buttons[4].textContent='Back'
+  buttons[4].style.cssText='position:absolute;left:4%;top:4%;padding:10px 18px'
+  output.parentNode.hidden=true
+  const play=document.createElement('button')
+  play.textContent='Play arcade'
+  play.style.cssText='position:absolute;bottom:5%;left:50%;transform:translateX(-50%);background:#ffda91;color:#180e1f;padding:14px 32px;font-weight:bold;white-space:nowrap'
+  layer.append(play)
+  play.onclick=()=>{if(!abort.signal.aborted){finish();arcade()}}
+  addEventListener('keydown',e=>{if(e.key.toLowerCase()==='e'&&!e.repeat)play.click()},opts)
+  play.focus()
+ }
+ const use=document.createElement('button')
+ if(route){
+  use.hidden=true
+  use.textContent='E · Arcade · Clock runs'
+  use.style.cssText='position:absolute;top:25%;left:50%;transform:translateX(-50%);white-space:nowrap'
+  layer.append(use)
+  use.onclick=()=>{
+   if(use.hidden||abort.signal.aborted)return
+   finish()
+   route.arcade()
+  }
+  addEventListener('keydown',e=>{if(!use.hidden&&!e.repeat&&e.key.toLowerCase()==='e')use.click()},opts)
+ }
  const terminal=document.createElement('div')
  if(route){
   terminal.style.cssText='position:absolute;top:22%;left:8%;width:84%;background:#090b17eb;padding:12px;box-sizing:border-box'
@@ -105,6 +131,7 @@ export function walk(level,onExit,route){
   scene.traverse(o=>{
    if(o.isInstancedMesh)o.dispose()
    resources.add(o.geometry)
+   resources.add(o.material?.map)
    for(const m of [o.material].flat())resources.add(m)
   })
   resources.forEach(r=>r?.dispose())
@@ -167,6 +194,14 @@ export function walk(level,onExit,route){
   const dt=Math.min(.35,Math.max(0,(now-last)/1000))
   last=now
   if(document.hidden)return
+  if(arcade){
+   update(0,16,now/1000,false,false,false,true)
+   const distance=Math.max(2.85,1.56/camera.aspect)
+   camera.position.set(cabinet.x-.05*distance,1.55,cabinet.z+distance)
+   camera.lookAt(cabinet.x,.99,cabinet.z)
+   renderer.render(scene,camera)
+   return
+  }
   if(flight!==null&&transit(now))return
   const down=d=>held.has(d)||[...touch.values()].includes(d)
   const side=down('d')-down('a'), longitudinal=down('s')-down('w')
@@ -179,6 +214,7 @@ export function walk(level,onExit,route){
    if(Math.abs(a)>7.5||Math.abs(b)>19)return false
    if(lunar)return true
    if(dc)return Math.abs(a)>3.4||[8,-6].every(p=>Math.abs(b-p)>1)
+   if(Math.abs(a-cabinet.x)<1.03&&Math.abs(b-cabinet.z)<1.09)return false
    return [-12,-4,4,12].every(p=>Math.hypot(Math.abs(a)-4,b-p)>1.15)
   }
   for(let i=0;i<steps&&!arrived&&armor;i++){
@@ -191,6 +227,7 @@ export function walk(level,onExit,route){
    }
    arrived=Math.hypot(x,z+18)<2
   }
+  if(route)use.hidden=!!dc||!!lunar||Math.hypot(x-cabinet.x,z-cabinet.z)>2.05
   const distance=Math.hypot(x,z+18)
   if(arrived||!armor){
    if(route&&dc&&!touch.size){
@@ -247,6 +284,7 @@ export function walk(level,onExit,route){
   let back=4.6
   if(route&&dc&&Math.abs(x)>2.15)back=Math.min(back,18.9-z)
   if(!level&&!dc&&!lunar)for(const p of [-12,-4,4,12])if(Math.abs(Math.abs(x)-4)<1.1&&p>z)back=Math.min(back,Math.max(.6,p-z-1))
+  if(!level&&!dc&&!lunar&&Math.abs(x-cabinet.x)<1.03&&z<cabinet.z)back=Math.min(back,cabinet.z-z-.89)
   camera.position.set(x,2.6+back*.2,z+back)
   camera.lookAt(x,1,z-2)
   renderer.render(scene,camera)

@@ -11,6 +11,8 @@ async function play(browser,mobile){
   const before=await read()
   const button=name=>page.getByRole('button',{name})
   const press=name=>mobile?button(name).tap():button(name).click()
+  await page.getByRole('button',{name:/Cathedral arcade/i}).click()
+  await page.getByRole('button',{name:/Play arcade/i}).click()
   await press(/Walk the cathedral/i)
   await press('First person')
   const hud=page.locator('dialog output')
