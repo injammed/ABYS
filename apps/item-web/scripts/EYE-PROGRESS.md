@@ -5,6 +5,7 @@ The previous title mixed eight actions. Start FPS speedrun now launches directly
 Acceptance and evidence
 - APY0C compared the old title and cabinet on Chromium. Desktop keyboard and emulated touch opened the cabinet, verified ten choices, exited lunar training without rewriting the save and started in first person with a valid clock. Physical GPU performance is unverified.
 - Serve the static directory, set EYE_URL and CHROMIUM_PATH and run scripts/test-{arcade,flow,lunar,dc,view,cathedral}.cjs individually with Node and Playwright. Check that returning from the machine retains the team and original start time.
+- APY0C passed test-flow and test-arcade on both input paths. Fixed the desktop proximity test to step 250 ms diagonally before E so slow software rendering cannot carry the player past the prompt. Resuming preserved the run. Legacy cathedral touch recorded 64 animation callbacks over 6.38 s on SwiftShader.
 - Revert this PR for the previous launcher. No save migration.
 
 Next

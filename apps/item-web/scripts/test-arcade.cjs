@@ -14,6 +14,7 @@ async function run(browser, mobile) {
   async function snap(name){
     if(process.env.ARCADE_SCREEN)await page.screenshot({path:process.env.ARCADE_SCREEN+name+mobile+'.png'})
   }
+  if(!mobile)await page.clock.install()
   await page.goto(process.env.EYE_URL||'http://127.0.0.1:8077/')
   const before = await read()
   const games = [/Walk the cathedral/i,/D.C. extraction/i,/Lunar training/i,/Lunar trench 3D/i]
@@ -48,12 +49,16 @@ async function run(browser, mobile) {
   assert.equal(run.step,1)
   assert.ok(run.start>0)
   if(!mobile){
+    // A fixed diagonal step prevents software rendering delays from carrying us past the cabinet.
+    await page.clock.pauseAt(new Date(Date.now()+1000))
     await page.keyboard.down('w')
     await page.keyboard.down('d')
+    await page.clock.fastForward(250)
     await button(/Arcade · Clock runs/i).waitFor({timeout:10000})
+    await page.keyboard.press('e')
     await page.keyboard.up('w')
     await page.keyboard.up('d')
-    await page.keyboard.press('e')
+    await page.clock.resume()
     await press(/Resume at cathedral entrance/i)
     await button(/Third person/i).waitFor()
     await page.locator('dialog output').filter({hasText:/Terminal.*34 m/}).waitFor()
@@ -66,7 +71,7 @@ async function run(browser, mobile) {
 
 async function main(){
   const browser = await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--enable-unsafe-swiftshader']})
-  try { for (const mobile of [true,false]) await run(browser,mobile) }
+  try { for (const mobile of [false,true]) await run(browser,mobile) }
   finally { await browser.close() }
 }
 main().catch(e=>{console.error(e);process.exitCode=1})
