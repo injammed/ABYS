@@ -1,8 +1,8 @@
 {
   "version": 1,
-  "id": "52550379736-1",
-  "checkedAt": "2026-12-29T15:17:01.479Z",
-  "sourceCommit": "f8374267eb0aba51f48ac939d3cc6df18130fa83",
+  "id": "52771389476-1",
+  "checkedAt": "2026-12-30T14:36:04.262Z",
+  "sourceCommit": "c06094a462e1dec159045e4a67a33e4bbbd641d4",
   "state": "completed",
   "queries": [
     {
@@ -18,74 +18,14 @@
   ],
   "candidates": [
     {
-      "id": 1160229128,
-      "repository": "arcanorca/Konway",
-      "stars": 19,
-      "license": "GPL-3.0",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1450419073,
-      "repository": "openDECTcell/opendectcell-controller",
-      "stars": 7,
-      "license": "AGPL-3.0",
-      "signals": [
-        "ai-generated"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 738289783,
-      "repository": "jasperan/draw-realtime",
-      "stars": 5,
-      "license": "Apache-2.0",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1514326467,
-      "repository": "SPIN0ZAi/glowing-lilies",
+      "id": 1410214398,
+      "repository": "dogum/artifact-shelf",
       "stars": 3,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 1514862025,
-      "repository": "managedcode/Vizerunok",
-      "stars": 3,
-      "license": "MIT",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": true
-    },
-    {
-      "id": 451809672,
-      "repository": "igr/gart",
-      "stars": 238,
-      "license": "BSD-2-Clause",
-      "signals": [
-        "generative-art"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1473117634,
-      "repository": "huangserva/manhattan-free-roam",
-      "stars": 149,
       "license": null,
       "signals": [
-        "ai-generated"
+        "generative-art"
       ],
-      "newlySeen": false
+      "newlySeen": true
     },
     {
       "id": 1402281540,
@@ -98,20 +38,20 @@
       "newlySeen": false
     },
     {
-      "id": 1450418596,
-      "repository": "openDECTcell/opendectcell",
+      "id": 1105562494,
+      "repository": "levz0r/awesome-vibecoded-apps",
       "stars": 70,
-      "license": "GPL-2.0",
+      "license": "CC0-1.0",
       "signals": [
         "ai-generated"
       ],
       "newlySeen": false
     },
     {
-      "id": 1499321682,
-      "repository": "usmanmahfooz/claude-3d-animator",
-      "stars": 36,
-      "license": null,
+      "id": 1160229128,
+      "repository": "arcanorca/Konway",
+      "stars": 19,
+      "license": "GPL-3.0",
       "signals": [
         "generative-art"
       ],
@@ -129,12 +69,12 @@
       "newlySeen": false
     },
     {
-      "id": 1473006829,
-      "repository": "fengyiqicoder/awesome-opus-5.6",
+      "id": 1508561618,
+      "repository": "dogukanerguner/vithree",
       "stars": 17,
-      "license": "CC0-1.0",
+      "license": "MIT",
       "signals": [
-        "ai-generated"
+        "generative-art"
       ],
       "newlySeen": false
     },
@@ -149,10 +89,60 @@
       "newlySeen": false
     },
     {
+      "id": 1276131924,
+      "repository": "lolly-tools/lolly",
+      "stars": 15,
+      "license": "MPL-2.0",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1099326996,
+      "repository": "marcuswendt/cascade",
+      "stars": 14,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1152251368,
+      "repository": "TrebuchetDynamics/fractal-forge",
+      "stars": 11,
+      "license": "Apache-2.0",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1450005474,
+      "repository": "KylinZhangQAQ/SaltPlayer-Mod-Updater",
+      "stars": 11,
+      "license": "MIT",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
       "id": 1462809885,
       "repository": "AR-26710-1/dsh-plugin-scu-urp",
-      "stars": 10,
+      "stars": 11,
       "license": "MIT",
+      "signals": [
+        "ai-generated"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1492018017,
+      "repository": "gleaner-project/gleaner",
+      "stars": 10,
+      "license": "Apache-2.0",
       "signals": [
         "ai-generated"
       ],
@@ -169,6 +159,16 @@
       "newlySeen": false
     },
     {
+      "id": 1112657609,
+      "repository": "narslan/blendend",
+      "stars": 5,
+      "license": "MIT",
+      "signals": [
+        "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
       "id": 1182901152,
       "repository": "juliosuas/ai-garden",
       "stars": 5,
@@ -179,22 +179,12 @@
       "newlySeen": false
     },
     {
-      "id": 1485377476,
-      "repository": "LingFengZZZ/dsh-shared-workspaces",
-      "stars": 5,
+      "id": 1224712502,
+      "repository": "Paraso42/Qbao",
+      "stars": 3,
       "license": "MIT",
       "signals": [
         "ai-generated"
-      ],
-      "newlySeen": false
-    },
-    {
-      "id": 1115293105,
-      "repository": "ktakahashi74/conchordal",
-      "stars": 4,
-      "license": "Apache-2.0",
-      "signals": [
-        "generative-art"
       ],
       "newlySeen": false
     },
@@ -215,6 +205,16 @@
       "license": "MIT",
       "signals": [
         "generative-art"
+      ],
+      "newlySeen": false
+    },
+    {
+      "id": 1404273857,
+      "repository": "beiwater/awesome-world-execute-me",
+      "stars": 3,
+      "license": "CC0-1.0",
+      "signals": [
+        "ai-generated"
       ],
       "newlySeen": false
     }
@@ -438,6 +438,7 @@
     1407569742,
     1407583549,
     1408412506,
+    1410214398,
     1411230193,
     1411275921,
     1412450230,
