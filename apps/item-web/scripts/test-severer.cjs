@@ -9,7 +9,7 @@ async function run(browser,mobile){
  const read=()=>page.evaluate(()=>JSON.parse(localStorage.eyeRun4))
  const button=name=>page.getByRole('button',{name})
  const press=name=>mobile?button(name).tap():button(name).click()
- const cue=text=>page.locator('.pilot output').filter({hasText:text}).waitFor()
+ const cue=text=>page.waitForFunction(t=>document.querySelector('.pilot output')?.textContent.includes(t),text)
  const capture=async label=>{
   if(process.env.SEVERER_SCREEN)await page.screenshot({path:process.env.SEVERER_SCREEN+label+mobile+'.png'})
  }
@@ -39,9 +39,10 @@ async function run(browser,mobile){
   }))
   if(hit)await capture(light?'dragon':'star')
   // Observe a full transition so the test fires early in a fresh window.
+  const box=await button(/Fire Severer/i).boundingBox()
   await cue(hit?'SHIELDED':'OPEN')
   await cue(hit?'OPEN':'SHIELDED')
-  if(mobile)await press(/Fire Severer/i)
+  if(mobile)await page.touchscreen.tap(box.x+box.width/2,box.y+box.height/2)
   else await page.keyboard.press('Space')
   await button(/Fire Severer/i).waitFor({state:'hidden'})
   const next=await read()
