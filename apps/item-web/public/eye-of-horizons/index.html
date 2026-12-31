@@ -26,8 +26,44 @@
 .cab button{border-left:3px solid #c4a1ff}
 .cab button:nth-of-type(odd){border-left-color:#e8bd71}
 @media(max-width:700px){header,footer{min-height:56px}main{min-height:calc(100svh - 112px);padding-block:18px}#stage[data-page=pick] .grid button{padding:8px}#stage[data-page=pick] h1{font-size:30px;margin:5px 0}#stage[data-page=pick] p{margin-bottom:8px}#stage aside:empty{display:none}footer span:last-child{display:none}}
+#horizon{position:fixed;inset:0;z-index:-1;pointer-events:none}
+.connected header,.connected footer{background:#050a13ba}
+.neural,#viewer.neural{background:linear-gradient(117deg,#061822f2,#080e1dee 65%,#121027cf);color:#ebfbff;border:1px solid #66dfeb66;border-left:2px solid #83e3e9;box-shadow:0 0 38px #46c6ef16;text-align:left}
+.neural::before,.realm .tips:not(:empty)::before{
+ content:'ECHO   /   NEURAL LINK';display:flex;align-items:center;box-sizing:border-box;min-height:82px;padding-left:94px;
+ background:url('./companion.svg') no-repeat left center / 82px 82px,linear-gradient(90deg,#69e7ff12,transparent);
+ border-bottom:1px solid #81d7ef55;margin-bottom:16px;color:#8ae9ef;font:12px monospace;letter-spacing:.16em
+}
+#stage.neural{width:min(650px,92vw);min-height:0;padding:22px;margin:5vh 4vw;justify-content:start}
+#stage.neural h1{font-size:clamp(28px,4vw,48px)}
+#stage.neural:is([data-page=gallery],[data-page=pick]){width:92vw}
+.neural button:not(.gold){border-color:#6de1ff55;background:#0a2030c9}
+.neural button:hover,.neural button:focus-visible,.neural button.on{border-color:#ffcd83}
+.neural::backdrop{background:#030b1866}
+#viewer.neural:not(:has(img,.cab)){max-width:530px}
+#viewer.neural{max-height:90dvh}
+.flight:has(.neural:not([hidden]))>div:nth-child(2){visibility:hidden}
+@media(max-width:700px),(max-height:600px){
+ #stage.neural{padding:13px;margin:2vh 4vw}
+ .neural::before,.realm .tips:not(:empty)::before{min-height:56px;background-size:56px 56px,cover;padding-left:62px;font-size:10px;margin-bottom:8px}
+ .neural p{margin-bottom:12px}
+}
+#stage.neural::before{content:'ECHO   /   NEURAL LINK' '\A' attr(data-voice);white-space:pre-line;line-height:1.7;letter-spacing:.08em}
+.connected #stage:not([data-page=gallery]){width:min(510px,92vw)}
+.connected #stage:not([data-page=gallery]) h1{font-size:clamp(26px,3.4vw,44px)}
+.connected #stage button{padding:12px}
+.connected #stage p{margin-bottom:10px}
+@media(max-width:700px){.connected #stage:not([data-page=gallery]){margin-top:15dvh}}
+#viewer[hidden],#stage[hidden]{display:none}
+#viewer.neural{display:block;width:min(92vw,1100px);margin:3vh auto;padding:16px;max-height:none}
+#viewer.neural[hidden]{display:none}
+#viewer img{display:block;width:100%;max-height:65dvh;object-fit:contain;margin-top:14px}
+#viewer button{max-width:100%}
+#viewer:has(.cab){max-width:660px}
+body:has(#viewer:not([hidden])) footer{display:none}
+body:has(#stage[data-page=win]) #horizon{opacity:.22}
 </style>
-<div id=art></div><header><a href="../" style="color:inherit;text-decoration:none" aria-label="Return to AETIMM survival"><strong>‹ AETIMM</strong></a><time id=timer></time><button id=archive>Archive ・ 74</button></header><main id=stage></main><footer><span id=squadLabel></span><span>Witness · Bind · Endure</span></footer><dialog id=viewer></dialog>
+<div id=art></div><header><a href="../" style="color:inherit;text-decoration:none" aria-label="Return to AETIMM survival"><strong>‹ AETIMM</strong></a><time id=timer></time><button id=archive>Archive ・ 74</button></header><main id=stage></main><footer><span id=squadLabel></span><span>Witness · Bind · Endure</span></footer><section class=neural id=viewer aria-label="Echo neural interface" hidden></section>
 <script>
 const world=
 [
@@ -62,17 +98,55 @@ let s={id:'home',team:[]},gallery=false
 try{s=JSON.parse(localStorage.eyeRun4)||s}catch{}
 function save(){try{localStorage.eyeRun4=JSON.stringify(s)}catch{}}
 function btn(label,action,cls=''){let b=document.createElement('button');b.className=cls;b.innerHTML=label;b.onclick=action;return b}
-function view(i){viewer.replaceChildren(btn('←',()=>view((i+73)%74)),btn(names[i]+'  ×',()=>viewer.close()),btn('→',()=>view((i+1)%74)));let img=new Image();img.src=pics[i];img.alt=names[i];viewer.append(img);if(!viewer.open)viewer.showModal()}
+let origin,scrollOrigin
+function openLink(){
+ if(viewer.hidden){
+  origin=document.activeElement
+  scrollOrigin=scrollY
+  stage.hidden=true
+  viewer.hidden=false
+  archive.disabled=true
+ }
+ scrollTo(0,0)
+ viewer.querySelector('button')?.focus({preventScroll:true})
+}
+function closeLink(){
+ viewer.hidden=true
+ stage.hidden=false
+ archive.disabled=false
+ origin?.focus({preventScroll:true})
+ scrollTo(0,scrollOrigin)
+}
+addEventListener('keydown',e=>{
+ if(e.key==='Escape'&&!viewer.hidden){e.preventDefault();closeLink()}
+})
+function view(i){viewer.replaceChildren(btn('←',()=>view((i+73)%74)),btn(names[i]+'  ×',()=>closeLink()),btn('→',()=>view((i+1)%74)));let img=new Image();img.src=pics[i];img.alt=names[i];viewer.append(img);if(viewer.hidden)openLink()}
 archive.onclick=()=>{gallery=!gallery;draw()}
 function tick(){timer.textContent=s.start?((s.stop||Date.now())-s.start>0?((s.stop||Date.now())-s.start)/1000:0).toFixed(1)+' s':''}
 setInterval(tick,100)
+let session3D
+function notice(message){
+ viewer.replaceChildren(btn('Return to link',()=>closeLink()),document.createTextNode(message))
+ openLink()
+}
 function draw(){
+ if(session3D&&['home','pick'].includes(s.id)){session3D.close();session3D=null}
+ session3D?.set(s)
+ document.body.classList.toggle('connected',!!session3D)
+
 save();tick();scrollTo(0,0);let k=s.id,i=k==='win'&&s.path==='Machine'?26:k==='win'&&s.path==='Dark'?27:images[k]??10
 art.style.backgroundImage='url('+pics[i]+')'
 archive.textContent=gallery?'Back to game':'Archive ・ 74'
 squadLabel.textContent=s.team.join('  /  ')||'Campaign   /   01'
 function screen(tag,title,copy,grid=false){stage.innerHTML='<small>'+tag+'</small><h1>'+title+'</h1><p>'+copy+'</p><aside>'+String(s.note||"").replaceAll("<","&lt;")+'</aside><section class="'+(grid?'grid':'')+'"></section>';return stage.querySelector('section')}
+stage.classList.toggle('neural',gallery||k!=='home')
 stage.dataset.page=gallery?'gallery':k
+stage.dataset.voice=gallery?'I recovered 74 images.':({
+ pick:'Who leads us out?',4:'Trace the violet signal.',5:'Check the light on your hand.',
+ oath:'I hear both of them.',dragon:'One shot. Wait for the opening.',star:'We only get one shot.',
+ god:'He is mortal now.',forge:'I can bind the two relics.',arena:'Your shell can break. You survive.',
+ win:'Welcome back.',loss:'I saved your last transmission.'
+})[k]||'I’m with you.'
 if(gallery){let a=screen('74 plates','Visual archive','Select a plate to inspect it. The run clock keeps moving.',true);names.forEach((n,j)=>a.append(btn('<img src="'+pics[j]+'" alt="">'+n,()=>view(j))));return}
 if(k==='home'){
  screen('AETIMM  /  APY0C     ·     FPS SPEEDRUN','Eye of Horizons','Race from the ruined cathedral to the last gate. Quick start with Seraphine, Aldric and Parallax, or pick your own team.').append(
@@ -97,6 +171,7 @@ more.append(legacy)
 stage.append(run,more,btn('Back to title',()=>{s={id:'home',team:[]};draw()}));return}
 let [title,copy,options]=nodes[k],a=screen((s.path||'Prologue')+' / '+String(s.step).padStart(2,'0')+' ・ '+s.team.length+' lives',title,copy)
 if(k===0)a.append(btn('Resume FPS run →',()=>enterWalk(false,false,true),'gold'))
+if(k===3)a.append(btn('Fleet docking',()=>enterFleet(false),'gold'))
 if(k==='win'&&i===26)stage.querySelector('p').textContent='From the Moon you watch Earth break apart. The rover still knows your name.';if(k==='win'&&i===27)stage.querySelector('p').textContent='A red storm crosses the Atlantic. From the Moon you can trace the outline of every city you left behind.';if(k===0&&s.team.some(n=>roster.indexOf(n)<3))stage.append(btn('Witch · Spectral staffs',()=>view(28)));let weapon=({1:9,2:8,3:3,4:5,dragon:2,rebirth:6,star:4,angels:7})[k];if(weapon&&weapon!==i)stage.append(btn('Equipment · '+names[weapon],()=>view(weapon)))
 if(s.stop)stage.querySelector('p').innerHTML+='<br><br>World · AETIMM &nbsp; / &nbsp; Adversary · APY0C<br>Run time '+timer.textContent+' · '+(s.gear||'No fusion')
 if(k==='win')a.append(btn('Local records',records))
@@ -145,11 +220,11 @@ function score(d,m,elapsed){let points=d+m*100,credit=Math.min(30000,points*10,e
 function seconds(n){return (n/1000).toFixed(2)+' s'}
 function board(path){try{return JSON.parse(localStorage['bt-'+path]||'[]').filter(Number.isFinite)}catch{return []}}
 function records(){
- viewer.replaceChildren(btn('Close ×',()=>viewer.close()))
+ viewer.replaceChildren(btn('Close ×',()=>closeLink()))
  for(let path of ['Light','Dark','Machine']){
  let p=document.createElement('p');p.textContent=path+'  /  '+(board(path).map(seconds).join('  ·  ')||'No finishes yet');viewer.append(p)
  }
- viewer.showModal()
+ openLink()
 }
 function lock(d,m,why){
  if(s.stop)return
@@ -160,6 +235,18 @@ function lock(d,m,why){
  draw()
 }
 let loading=false
+async function enterFleet(practice){
+ if(loading)return
+ loading=true
+ try{
+  const {walk}=await import('./walk.js?v=10')
+  if(!gallery&&(practice||s.id===3))walk({fleet:true,connect:practice?null:session=>{session3D=session},start:practice?null:s.start},result=>{
+   if(practice)return cabinetMenu()
+   if(s.id===3&&result!=='exit')act(result==='won'?1:0)
+  })
+ }catch{notice('3D unavailable. Your save is unchanged.')}
+ finally{loading=false}
+}
 async function enterWalk(dc=false,lunar=false,continuous=false,practice=false){
  if(loading)return
  loading=true
@@ -171,18 +258,25 @@ async function enterWalk(dc=false,lunar=false,continuous=false,practice=false){
  }
  try{
   const [{walk},level,moonRoute]=await Promise.all([
-   import('./walk.js?v=8'),
-   lunar?import('./lunar.js'):dc||continuous?import('./dc.js?v=6'):null,
-   continuous?import('./lunar.js'):null
+   import('./walk.js?v=10'),
+   lunar?import('./lunar.js?v=10'):dc||continuous?import('./dc.js?v=6'):null,
+   continuous?import('./lunar.js?v=10'):null
   ])
   if(before!==s.id||gallery||document.querySelector("dialog[open]"))return
   if(!continuous)return walk(level,practice?cabinetMenu:board)
   walk(null,result=>{
-   if(s.id===2&&(result==='won'||result==='lost'))act(result==='won'?0:1)
+   if(s.id===3&&result!=='exit')act(result==='won'?1:0)
+   else if(s.id===2&&(result==='won'||result==='lost'))act(result==='won'?0:1)
   },{
+   connect(session){session3D=session},
    arcade:cabinetMenu,
    city:level,
    moon:moonRoute,
+   launch(){
+    if(s.id!==2)return false
+    act(0)
+    return s.id===3
+   },
    board(){
     if(s.id!==1)return false
     act(2)
@@ -195,7 +289,7 @@ async function enterWalk(dc=false,lunar=false,continuous=false,practice=false){
    }
   })
  }
- catch(e){console.error(e);alert('3D unavailable. The illustrated campaign is still playable.');board()}
+ catch(e){console.error(e);notice('3D unavailable. The illustrated campaign is still playable.');board()}
  finally{loading=false}
 }
 async function fight(path,part,practice=false){
@@ -203,22 +297,22 @@ async function fight(path,part,practice=false){
  loading=true
  const before=s.id
  try{
- const {battle}=await import('./arena.js')
+ const {battle}=await import('./arena.js?v=10')
  if(before!==s.id||gallery)return
  battle(path,part,(why,d,m)=>{
- if(practice){viewer.replaceChildren(btn('Return to arcade',()=>{viewer.close();cabinetMenu()}),document.createTextNode(' Practice · '+(d+100*m)+' points · '+why));viewer.showModal();return}
+ if(practice){viewer.replaceChildren(btn('Return to arcade',()=>{closeLink();cabinetMenu()}),document.createTextNode(' Practice · '+(d+100*m)+' points · '+why));openLink();return}
  if(part==='infinite'){lock(d,m,why);return}
  if(why==='lost'){s.note=s.team.shift()+' fell.';if(!s.team.length){s.id='loss';s.stop=Date.now()}draw();return}
  act(nodes[s.id][3]??0)
- },(d,m)=>{const v=score(d,m,practice?30000:Math.max(0,Date.now()-s.start));return v.points+' pts · −'+seconds(v.credit)+(practice?'':' · '+seconds(v.rank))})
- }catch(e){console.error(e);alert('3D could not start. Check WebGL and reload the page. Your campaign is saved.')}
+ },(d,m)=>{const v=score(d,m,practice?30000:Math.max(0,Date.now()-s.start));return v.points+' pts · −'+seconds(v.credit)+(practice?'':' · '+seconds(v.rank))},practice?null:session3D)
+ }catch(e){console.error(e);notice('3D could not start. Check WebGL and reload the page. Your campaign is saved.')}
  finally{loading=false}
 }
 async function cabinet(){
  if(loading)return
  loading=true
  try{
-  const {walk}=await import('./walk.js?v=8')
+  const {walk}=await import('./walk.js?v=10')
   if(!gallery&&s.id==='home')walk(null,null,null,cabinetMenu)
  }catch{cabinetMenu()}
  finally{loading=false}
@@ -228,11 +322,12 @@ function cabinetMenu(){
  grid.className='cab'
  grid.innerHTML='<small>✦ AETIMM　 /　 APY0C ◉</small><p>Cathedral arcade · Unranked practice</p>'
  function game(title,play){
-  grid.append(btn(title,()=>{viewer.close();play()}))
+  grid.append(btn(title,()=>{closeLink();play()}))
  }
  game('Walk the cathedral',()=>enterWalk(false,false,false,true))
  game('D.C. extraction',()=>enterWalk(true,false,false,true))
  game('Lunar trench 3D',()=>enterWalk(false,true,false,true))
+ game('Fleet docking',()=>enterFleet(true))
  game('Lunar training',()=>moon(true))
  for(const path of ['Light','Dark','Machine']){
   const title={Light:'Satan',Dark:'Seven Archangels',Machine:'Singhul'}[path]
@@ -242,11 +337,22 @@ function cabinetMenu(){
  const timed=s.id===0
  if(timed)grid.querySelector('p').textContent='Unranked practice · Run clock continues'
  viewer.replaceChildren(grid,btn(timed?'Resume at cathedral entrance':'Back to title',()=>{
-  viewer.close()
+  closeLink()
   if(timed)enterWalk(false,false,true)
  },'gold'))
  viewer.lastChild.style.marginTop='16px'
- viewer.showModal()
+ openLink()
+}
+// Restore the neural view on saved chapters after the fleet.
+if(s.start&&!s.stop&&(s.id===4||s.id===5||typeof s.id==='string')){
+ const chapter=s.id
+ import('./link.js?v=10').then(({restore})=>{
+  if(chapter===s.id&&!session3D&&!loading&&!document.querySelector('dialog[open]')){
+   session3D=restore()
+   session3D.set(s)
+   document.body.classList.add('connected')
+  }
+ }).catch(()=>{}) // Keep illustrated controls when WebGL is unavailable.
 }
 if(s.id==='final')s.gear=s.path==='Light'?'Celestial Inferno':'Divine Void Blade'
 
@@ -288,7 +394,7 @@ function advance(v,dt){
 function moon(practice=false){
  const pilot=practice?'Seraphine':s.team[0],v=vehicle(pilot)
  const field=document.createElement('dialog')
- field.className='moon'
+ field.className='moon neural'
  field.innerHTML='<div class="hud"><b>MOON / '+pilot+'</b><span id="armor"></span></div><canvas width="800" height="520"></canvas><div class="hud" id="signal"></div><div id="controls"></div><p>Move with ← → or A / D. Space fires. Shoot cyan drones, hit gold armor twice and dodge red mines. Esc pauses.</p><div id="menu"></div>'
  document.body.append(field);field.showModal()
  const q=x=>field.querySelector(x),c=q('canvas'),g=c.getContext('2d'),sky=new Image()

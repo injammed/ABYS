@@ -1,0 +1,40 @@
+const {chromium}=require('playwright'), assert=require('node:assert/strict')
+;(async()=>{
+const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--enable-unsafe-swiftshader']})
+try{for(let light of [true,false]){
+const p=await browser.newPage({viewport:{width:480,height:462}})
+const errors=[];p.on('pageerror',e=>errors.push(e.message))
+await p.goto(process.env.EYE_URL)
+await p.evaluate(()=>{localStorage.eyeRun4=JSON.stringify({id:'oath',step:7,start:Date.now(),team:['Seraphine','Aldric','Parallax']})})
+await p.reload()
+const c=await p.waitForSelector('#horizon')
+const press=name=>p.getByRole('button',{name}).click()
+const state=()=>p.evaluate(()=>JSON.parse(localStorage.eyeRun4))
+async function fight(){
+ await press(/Enter 3D arena/)
+ await p.locator('.realm .top').filter({hasText:/Light|Dark/}).waitFor()
+ await p.keyboard.down('Space')
+ await p.waitForSelector('#horizon',{timeout:180000})
+ await p.keyboard.up('Space')
+ assert.ok(await c.evaluate(e=>e===document.querySelector('#horizon')))
+ console.log('After combat',(await state()).id)
+}
+if(light){await press(/Stand with AETIMM/);await press(/Wait for the tail/);await press(/Sever the palm/)}
+else{await press(/Join APY0C/);await press(/Break the crown/)}
+await fight()
+if(!light)await press(/Spare him/)
+await press(/Reach the forge/)
+await press(light?/Forge Celestial/:/Forge Divine/)
+await fight()
+await press(light?/Wear the wings/:/Consume the heart/)
+await press(/Enter 3D arena/)
+await press(/Sacrifice shell/)
+const end=await state()
+assert.equal(end.id,'win')
+assert.deepEqual(errors,[])
+assert.equal(end.path,light?'Light':'Dark')
+assert.equal(end.gear,light?'Pride of Heaven':'Blade of the Rebellion')
+console.log(end.path,end.gear,end.result.rank)
+await p.close()
+}}finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
