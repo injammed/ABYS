@@ -94,12 +94,22 @@ async function run(browser,mobile) {
     assert.deepEqual(await read(),moon)
   }else{
     // Sprint directly across the trench with no detours.
-    await hold('Forward','w',()=>button(/Dock above the shadow/i).waitFor())
+    await hold('Forward','w',()=>hud(/Gold sails/i))
     const fleet=await read()
     assert.equal(fleet.id,3)
     assert.equal(fleet.step,moon.step+1)
     assert.equal(fleet.start,initial.start)
     assert.deepEqual(fleet.team,moon.team)
+    assert.ok(await canvas.evaluate(el=>el===document.querySelector('dialog canvas')))
+    await snap('fleet')
+    await hold('Left','a',()=>hud(/PORT/))
+    await hold('Forward','w',()=>button(/Sever the shared thread/i).waitFor())
+    const gate=await read()
+    assert.equal(gate.id,4)
+    assert.ok(await canvas.evaluate(el=>el===document.querySelector("#horizon")))
+    assert.equal(gate.step,fleet.step+1)
+    assert.equal(gate.start,initial.start)
+    assert.deepEqual(gate.team,fleet.team)
   }
   const saved=await read()
   await page.reload()

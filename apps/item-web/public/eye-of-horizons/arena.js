@@ -1,10 +1,10 @@
 import * as T from './three.module.min.js'
 const angels=['Michael','Gabriel','Raphael','Uriel','Sariel','Raguel','Remiel']
 const phases={Light:['Satan · The puppet','Lucifer · Archangel'],Dark:[...angels,'God · Break dominion','Lucifer · Arbiter'],Machine:['Relay towers','Fabricators','Distributed swarm','Adaptive machine','Exposed core']}
-export function battle(path,part,finish,clock){
+export function battle(path,part,finish,clock,world){
  const endless=part==='infinite',machine=path==='Machine',dark=path==='Dark'
  const line=endless?['Unendēċe']:part==='trial'?[phases[path].at(-1)]:machine?phases.Machine:phases[path].slice(0,-1)
- const renderer=new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
+ const renderer=world?.borrow()||new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
  const box=document.createElement('dialog')
  box.className='realm'
  box.innerHTML='<div class="top"></div><div class="read"></div><div class="pad"><button>▲</button><button>◀</button><button>▼</button><button>▶</button></div><div class="arms"><button>Strike</button><button>Switch</button></div><div class="tips"></div><button class="pause">Pause</button><button class="yield">Sacrifice shell</button>'
@@ -98,13 +98,13 @@ export function battle(path,part,finish,clock){
  if(closed)return;closed=true
  window.removeEventListener('keydown',down);window.removeEventListener('keyup',up);window.removeEventListener('blur',pause)
  box.close();box.remove();for(let a of [...geo.values(),...mats.values(),stars,dust.material])a.dispose()
- renderer.dispose();renderer.forceContextLoss();finish(reason,damage,kills)
+ if(world)world.resume();else{renderer.dispose();renderer.forceContextLoss()}finish(reason,damage,kills)
  }
  function swap(){mode=(mode+1)%modes.length;weapon.scale.y=mode===modes.length-1?2.45:1.2}
- function pause(){keys={};frozen=true;q('.pause').textContent='Resume';tips.textContent='WASD or arrows to move · Hold Space to strike · E switches mode · Evade red fire'}
+ function pause(){keys={};frozen=true;q('.pause').textContent='Resume';tips.textContent=navigator.maxTouchPoints?'Hold Strike · Switch changes mode · Evade red fire':'WASD or arrows to move · Hold Space to strike · E switches mode · Evade red fire'}
  function toggle(){if(!frozen)return pause();frozen=false;tips.textContent='';q('.pause').textContent='Pause'}
  q('.pause').onclick=toggle;box.oncancel=e=>{e.preventDefault();if(!closed)pause()}
- seal.onclick=()=>{if(t>0)exit('sacrifice')}
+ seal.onclick=()=>{if(endless&&t>0)exit('sacrifice')}
  const mapping={ArrowUp:'w',ArrowDown:'s',ArrowLeft:'a',ArrowRight:'d'}
  function down(e){let k=mapping[e.key]||e.key.toLowerCase();if(k===' ')e.preventDefault();keys[k]=true;if(!e.repeat&&k==='e')swap();if(!e.repeat&&k==='p')toggle()}
  function up(e){keys[mapping[e.key]||e.key.toLowerCase()]=false}
@@ -112,15 +112,16 @@ export function battle(path,part,finish,clock){
  box.querySelectorAll('.pad button,.arms button').forEach((b,i)=>{
  let k='wasd e'[i];b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);if(k==='e')swap();else keys[k]=true};b.onlostpointercapture=()=>keys[k]=false
  })
- pause();q('.pause').textContent='Begin'
+ if(world)toggle();else{pause();q('.pause').textContent='Begin'}
  function loop(now){
  if(closed)return
  const dt=Math.min(.06,(now-last)/1000);last=now
  let w=box.clientWidth,h=box.clientHeight
- if(w!==renderer.domElement.width||h!==renderer.domElement.height){renderer.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}
+ if(cam.aspect!==w/h||w!==renderer.domElement.width||h!==renderer.domElement.height){renderer.setSize(w,h,true);cam.aspect=w/h;cam.updateProjectionMatrix()}
  if(!frozen){
  t+=dt;cd-=dt;inv-=dt;flash-=dt
  let move=new V((+!!keys.d)-(+!!keys.a),0,(+!!keys.s)-(+!!keys.w)).normalize()
+ if(world)move.applyAxisAngle(new V(0,1,0),Math.atan2(player.position.x-boss.position.x,player.position.z-boss.position.z))
  player.position.addScaledVector(move,dt*10);player.position.x=T.MathUtils.clamp(player.position.x,-16,16);player.position.z=T.MathUtils.clamp(player.position.z,-7,17)
  boss.position.x=6*Math.sin(t*.62);boss.position.z=-10+2*Math.sin(t)
  player.lookAt(boss.position);body.rotation.y=Math.PI
@@ -147,7 +148,13 @@ export function battle(path,part,finish,clock){
  if(machine&&!endless){gears.scale.setScalar([.72,.96,1.24,1.05,.52][phase]);gears.rotation.y=t*(phase+1)*.24}
  if(endless){gears.scale.setScalar(1.25+Math.sin(t*.6)*.3);eye.scale.setScalar(1+Math.min(.7,t/45))}
  eye.rotation.z=t*.09;gears.rotation.z=t*.74;boss.position.y=.42*Math.sin(t*2)
+ if(world){
+  body.visible=false
+  cam.position.copy(player.position);cam.position.y=1.85
+  cam.lookAt(boss.position.x,2.55,boss.position.z)
+ }else{
  cam.position.set(player.position.x*.82,8,player.position.z+12);cam.lookAt(player.position.x*.4,2.4,player.position.z-6)
+ }
  hud.textContent=line[phase]+'  ·  '+(endless?'∞':Math.ceil(target))+'  /  '+path
  read.textContent='◆'.repeat(hp)+'   '+modes[mode]+'   '+(endless?clock(damage,kills):'')
  seal.disabled=t===0;renderer.render(scene,cam);requestAnimationFrame(loop)

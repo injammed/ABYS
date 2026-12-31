@@ -1,12 +1,15 @@
 import * as T from './three.module.min.js'
 import {build,cabinet} from './cathedral.js?v=8'
 
+import {link} from './link.js?v=10'
+import {fleet} from './fleet.js?v=9'
+
 export function walk(level,onExit,route,arcade){
  let lunar=level?.center, flight=null, view
- let dc=level&&!lunar
+ let dc=level&&!lunar&&!level.fleet, pilot=null, dock=null
  let armor=3, lock=0, flash=0
  const scene=new T.Scene(), camera=new T.PerspectiveCamera(65,1,.08,160)
- let update=(level?.build||build)(scene)
+ let update=level?.fleet?null:(level?.build||build)(scene)
  const renderer=new T.WebGLRenderer({antialias:false})
  const layer=document.createElement('dialog')
  layer.style.cssText='position:fixed;inset:0;width:100vw;height:100dvh;max-width:none;max-height:none;border:none;padding:0;margin:0;overflow:hidden;z-index:9999;background:black;color:white;touch-action:none;text-align:center'
@@ -17,6 +20,7 @@ export function walk(level,onExit,route,arcade){
  layer.append(renderer.domElement)
  document.body.append(layer)
  layer.showModal()
+ layer.className='flight'
  layer.oncancel=finish
  const abort=new AbortController(), opts={signal:abort.signal}
  const held=new Set(), touch=new Map(), buttons=layer.querySelectorAll('button')
@@ -103,9 +107,10 @@ export function walk(level,onExit,route,arcade){
  }
  const terminal=document.createElement('div')
  if(route){
-  terminal.style.cssText='position:absolute;top:22%;left:8%;width:84%;background:#090b17eb;padding:12px;box-sizing:border-box'
+  terminal.style.cssText='position:absolute;top:19%;left:6%;width:min(88%,490px);max-height:62dvh;overflow:auto;padding:16px;box-sizing:border-box'
   terminal.hidden=true
   terminal.innerHTML='<div>Amber ages your companion. Cyan replays her memory and opens the service tunnel.</div><button style="color:#69ffec">Replay the cyan record</button><button style="color:#ffb850">Hold the amber keys</button>'
+  terminal.className='neural'
   layer.append(terminal)
   const [cyan,amber]=terminal.querySelectorAll('button')
   amber.onclick=()=>{
@@ -143,8 +148,12 @@ export function walk(level,onExit,route,arcade){
   layer.close()
   layer.remove()
   disposeScene()
-  renderer.dispose()
-  onExit?.(!armor?'lost':arrived?'won':'exit')
+  const connect=route?.connect||level?.connect
+  const canvas=renderer.domElement
+  canvas.onpointerdown=canvas.onpointermove=canvas.onpointerup=canvas.onpointercancel=canvas.onlostpointercapture=null
+  if(connect&&pilot&&dock?.real&&dock.docked)connect(link(renderer))
+  else renderer.dispose()
+  onExit?.(pilot?(dock?.docked?(dock.real?'won':'lost'):'exit'):!armor?'lost':arrived?'won':'exit')
  }
  buttons[4].onclick=finish
  renderer.domElement.addEventListener('webglcontextlost',finish,opts)
@@ -189,6 +198,18 @@ export function walk(level,onExit,route,arcade){
   renderer.render(scene,camera)
   return true
  }
+ function launch(){
+  clear()
+  arrived=false
+  disposeScene()
+  scene.clear()
+  lunar=null
+  pilot=fleet(scene)
+  buttons[4].textContent='Withdraw'
+  output.style.color='#ffdf99'
+  output.parentNode.firstChild.textContent='FLEET · Dock above the shadow'
+ }
+ if(level?.fleet)launch()
  function tick(now){
   frame=requestAnimationFrame(tick)
   const dt=Math.min(.35,Math.max(0,(now-last)/1000))
@@ -205,6 +226,15 @@ export function walk(level,onExit,route,arcade){
   if(flight!==null&&transit(now))return
   const down=d=>held.has(d)||[...touch.values()].includes(d)
   const side=down('d')-down('a'), longitudinal=down('s')-down('w')
+  if(pilot){
+   if(!dock?.docked)dock=pilot(camera,dt,side,-longitudinal,now/1000)
+   if(dock.docked&&!touch.size)return finish()
+   output.value=dock.docked?'Release to dock':'Gold sails · '+dock.label+' · '+dock.distance+' m · WASD / arrows'
+   const start=route?.start||level?.start
+   if(start)output.value+=' · '+((Date.now()-start)/1000).toFixed(1)+' s'
+   renderer.render(scene,camera)
+   return
+  }
   const dx=side*Math.cos(yaw)+longitudinal*Math.sin(yaw)
   const dz=longitudinal*Math.cos(yaw)-side*Math.sin(yaw)
   const steps=Math.max(1,Math.ceil(dt/.04))
@@ -230,11 +260,16 @@ export function walk(level,onExit,route,arcade){
   if(route)use.hidden=!!dc||!!lunar||Math.hypot(x-cabinet.x,z-cabinet.z)>2.05
   const distance=Math.hypot(x,z+18)
   if(arrived||!armor){
+   if(route&&lunar&&armor&&!touch.size){
+    if(!route.launch())return finish()
+    launch()
+    return
+   }
    if(route&&dc&&!touch.size){
     if(!route.board())return finish()
     clear()
     arrived=false
-    if(first)view.click()
+    if(!first)view.click()
     view.remove()
     buttons[4].textContent='Withdraw'
     output.parentNode.firstChild.textContent='MARA · F-49'
@@ -263,7 +298,7 @@ export function walk(level,onExit,route,arcade){
    output.style.color=flash||lock?'#ff996e':'#9effff'
    output.value=Math.ceil(distance)+' m · '+ '◆'.repeat(armor)+' · '+status+' · Follow cyan'
   }
-  if(first){
+  if(first&&!lunar){
    const bearing=(bypass?Math.abs(x)<3.5?Math.sign(x||1)*Math.PI/2:0:Math.atan2(-x,z+18))+yaw
    const direction='↑↗→↘↓↙←↖'[Math.round(bearing*4/Math.PI)&7]
    output.value=(dc?'Mara’s F-49':'Terminal')+' · '+Math.ceil(distance)+' m '+direction+
@@ -276,8 +311,8 @@ export function walk(level,onExit,route,arcade){
   if(route)output.value+=' · '+((Date.now()-route.start)/1000).toFixed(1)+' s'
   update(x,z,now/1000,!!(dx||dz),lock>0,flash>0,first)
   if(first){
-   camera.position.set(x,1.65,z)
-   camera.rotation.set(pitch,yaw,0,'YXZ')
+   camera.position.set(x,lunar?2.1:1.65,z)
+   camera.rotation.set(pitch-(lunar?.18:0),yaw,0,'YXZ')
    renderer.render(scene,camera)
    return
   }

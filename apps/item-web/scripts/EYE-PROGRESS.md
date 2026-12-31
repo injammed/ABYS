@@ -1,14 +1,15 @@
-# Eye of Horizons · 08 · FPS start and cathedral arcade
+# Eye of Horizons · 10 · Echo and fleet docking
 
-The previous title mixed eight actions. Start FPS speedrun now launches directly as Seraphine, Aldric and Parallax. Custom squads retain the story fallback under More options. The unranked cabinet groups four training routes and six arena entries. Enter from the title or approach the machine on the right of the cathedral entrance. E or touch opens practice. The speedrun clock continues during visits and returning starts at the cathedral entrance.
+09 connected the Moon to three carriers. Choose by shadow instead of clicking the illustrated answer. Cabinet practice is unranked. The original story options remain available.
+10 replaces the separate viewer with an inline neural interface. Echo presents the crew, terminal, archive, practice, equipment, decisions and records. On a successful dock the flight renderer passes to the orbital view and first-person arenas borrow the same canvas. Story decisions still use controls over the orbit scene. Third-person walking and independent arcade battles remain available.
 
-Acceptance and evidence
-- APY0C compared the old title and cabinet on Chromium. Desktop keyboard and emulated touch opened the cabinet, verified ten choices, exited lunar training without rewriting the save and started in first person with a valid clock. Physical GPU performance is unverified.
-- Serve the static directory, set EYE_URL and CHROMIUM_PATH and run scripts/test-{arcade,flow,lunar,dc,view,cathedral}.cjs individually with Node and Playwright. Check that returning from the machine retains the team and original start time.
-- APY0C passed test-flow and test-arcade on both input paths. Fixed the desktop proximity test to step 250 ms diagonally before E so slow software rendering cannot carry the player past the prompt. Resuming preserved the run. Legacy cathedral touch recorded 64 animation callbacks over 6.38 s on SwiftShader.
-- Revert this PR for the previous launcher. No save migration.
+## Acceptance and test evidence
+- Desktop and emulated touch must preserve start and survivors from cathedral through the depot. A decoy costs one pilot. Withdrawal and cabinet play leave the fleet save intact.
+- From a fleet save, reach the thread, miss the Severer shot and finish Machine without creating a divine record. Confirm the arena returns the original canvas and the shell action cannot bypass Singhul.
+- Chromium SwiftShader fleet QA measured 90 animation callbacks in 5.07 s on emulated touch and 32 in 6.35 s on desktop under load. Physical mobile performance remains unverified. Earlier illustrated docking advanced to chapter 4. The new scene shows three bays with the port silhouette visible across gold sails.
+- Serve public/eye-of-horizons, export EYE_URL and CHROMIUM_PATH, and run scripts/test-{flow,fleet,link,arcade,view,cathedral,dc,lunar}.cjs individually with Node and Playwright. Link tests start at chapter 4 and use keyboard fire on both layouts.
+- Revert this PR to restore 08. Existing eyeRun4 checkpoints and per-path records need no migration.
 
-Next
-1. Carry first-person speedrunning from lunar depot into fleet shadow identification. Preserve alternate routes.
-2. Cross the megastructure and test the irreversible miss.
-3. Finish the three branches through fusion, endings and separate records.
+## Next
+1. Replace orbital choice panels with traversable thread, betrayal and Severer encounters. Test the irreversible miss after reload.
+2. Give Light, Dark and Machine distinct continuous environments through the Forger, Lucifer, Singhul and Borrowed Time. Verify three complete runs and records.
