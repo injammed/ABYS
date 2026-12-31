@@ -1,13 +1,13 @@
-# Eye of Horizons · 11 · The violet thread
+# Eye of Horizons · 12 · Twin crowns
 
-10 left the megastructure as a choice panel. Successful ranked docking now carries the same canvas into six rotating lenses. Follow the violet thread for 50 m and center on the pupil. Echo or Escape returns to the original choice without spending a pilot. Reload chapter 4 and choose Fly the thread to retry.
+11 stopped at the illustrated betrayal question. Completing the violet thread now takes the pilot directly into the scan on the same WebGL canvas. Opposing particle flows distinguish the two crowned heads. Echo and Escape retain the old choice panel and chapter 5 saves can select Scan crowns.
 
 ## Acceptance and evidence
-- Keep the clock, team and canvas. Commit chapter 5 once, on release for touch. At 0 m off center, point toward the correction and wait for alignment.
-- AETIMM verified five seconds of forward motion, lateral blocking and recovery in the simulation. Portrait Chromium comparison shows the former decision panel replaced by the lens tunnel with Echo and thumb controls.
-- Serve public/eye-of-horizons and set EYE_URL and CHROMIUM_PATH. Run scripts/test-{thread,fleet,flow,link}.cjs individually with Playwright. Physical mobile performance is unverified.
-- Revert this PR to return to the orbital choice panel. No save changes.
+- A/D or Left/Right targets a crown. Space or Mark commits once. No target and cancellation leave the save intact. A wrong mark costs one pilot. Correct identification preserves survivors and start time through the oath.
+- Portrait Chromium comparison shows both crowns and the cyan reticle in place of the old orbital panel. AETIMM smoke-tested targeting and disposal. APY0C tested touch selection through the Machine checkpoint. Physical phone performance remains unverified.
+- Serve public/eye-of-horizons, set EYE_URL and CHROMIUM_PATH and run scripts/test-{thread,crowns,link}.cjs individually with Playwright. Check that a missed shot reloads at Singhul without a second shot.
+- Revert this PR to restore the chapter 5 panel after flight. No migration.
 
 ## Next
-1. Navigate the two crowns and expose the betrayal in first person. Test the irreversible Severer miss across reload.
-2. Build distinct continuous routes to the final gate, then verify all three endings and records from spawn.
+1. Turn the oath and single Severer shot into playable encounters on both paths. Preserve the irreversible miss.
+2. Continue through distinct environments to the Forger and final gate. Verify three full runs and separate records.
