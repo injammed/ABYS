@@ -59,6 +59,8 @@ async function run(browser,mobile){
  assert.deepEqual(oath.team,loss.team)
  assert.equal(oath.start,old.start)
  await press(/Stand with AETIMM/i)
+ await button(/Fire Severer/i).waitFor()
+ await press(/^Echo$/i)
  await press(/lit leg jets/i)
  const missed=await read()
  assert.equal(missed.path,'Machine')
