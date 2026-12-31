@@ -38,6 +38,19 @@ async function run(browser,mobile){
  await shot('town')
  await use(button(/Descend/i))
  for(let depth=1;depth<=9;depth++){
+  if(depth===7){
+   // Six Fang grafts and stationary fire used to win every floor.
+   await shot('shield')
+   await hold(/Strike/i,'Space',button(/Forward/i))
+   assert.deepEqual((await read()).garden,Array(6).fill(0))
+   await hold(/Forward/i,'w',button(/Descend/i))
+   await use(button(/Descend/i))
+  }
+  if(depth>=7){
+   const hud=page.locator('.grove header')
+   await hud.filter({hasText:/Shield · Hold/}).waitFor()
+   await hold(/Right/i,'d',hud.filter({hasText:'Shield broken · '+depth+' ·'}))
+  }
   await hold(/Strike/i,'Space',page.locator(".grafts"))
   if(depth===9)await shot('tree')
   await use(page.locator('.grafts button').first())
