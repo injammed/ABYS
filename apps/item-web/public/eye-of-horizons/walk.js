@@ -34,7 +34,22 @@ export function walk(level,onExit,route,arcade){
   b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touch.set(e.pointerId,d)}
   b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>touch.delete(e.pointerId)
  })
+ let visiting=false,gate
+ if(route?.garden){
+  gate=document.createElement('button')
+  gate.textContent='Garden town'
+  gate.hidden=true
+  gate.style.cssText='position:absolute;right:4%;top:19%'
+  layer.append(gate)
+  gate.onclick=async()=>{
+   visiting=true
+   clear()
+   try{await route.garden(renderer)}
+   finally{clear();resize();last=performance.now();visiting=false}
+  }
+ }
  function key(e){
+  if(visiting)return
   const d=({ArrowUp:'w',ArrowDown:'s',ArrowRight:'d',ArrowLeft:'a'})[e.key]||e.key.toLowerCase()
   if(!directions.includes(d))return
   e.preventDefault()
@@ -214,7 +229,8 @@ export function walk(level,onExit,route,arcade){
   frame=requestAnimationFrame(tick)
   const dt=Math.min(.35,Math.max(0,(now-last)/1000))
   last=now
-  if(document.hidden)return
+  if(document.hidden||visiting)return
+  if(gate)gate.hidden=!(lunar&&flight===null&&!pilot&&z>10)
   if(arcade){
    update(0,16,now/1000,false,false,false,true)
    const distance=Math.max(2.85,1.56/camera.aspect)

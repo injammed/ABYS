@@ -10,7 +10,7 @@ async function run(browser,mobile) {
   page.on('dialog',async d=>{errors.push(d.message());await d.dismiss()})
   const session=await page.context().newCDPSession(page)
   const read=()=>page.evaluate(()=>JSON.parse(localStorage.eyeRun4))
-  const button=name=>(/amber|cyan/i.test(String(name))?page.locator('dialog'):page).getByRole('button',{name})
+  const button=name=>(/amber|cyan|Garden town/i.test(String(name))?page.locator('dialog'):page).getByRole('button',{name})
   const press=name=>mobile?button(name).tap():button(name).click()
   const snap=async name=>{
     if(process.env.FLOW_SCREEN)await page.screenshot({path:process.env.FLOW_SCREEN+name+mobile+'.png'})
@@ -88,6 +88,14 @@ async function run(browser,mobile) {
   assert.equal(moon.start,initial.start)
   assert.deepEqual(moon.team,dc.team)
   await snap('moon')
+  await press(/Garden town/i)
+  await page.locator('.grove').waitFor()
+  await page.waitForTimeout(700)
+  await snap('garden')
+  await press(/Return to Moon/i)
+  await hud(/34 m/)
+  assert.ok(await canvas.evaluate(el=>el===document.querySelector('dialog canvas')))
+  assert.deepEqual(await read(),moon)
   if(mobile){
     await press(/Withdraw/i)
     await button(/Cross in real time/i).waitFor()
