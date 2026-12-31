@@ -1,7 +1,9 @@
 import * as T from './three.module.min.js'
 const angels=['Michael','Gabriel','Raphael','Uriel','Sariel','Raguel','Remiel']
 const phases={Light:['Satan · The puppet','Lucifer · Archangel'],Dark:[...angels,'God · Break dominion','Lucifer · Arbiter'],Machine:['Relay towers','Fabricators','Distributed swarm','Adaptive machine','Exposed core']}
-export function battle(path,part,finish,clock,world){
+export function battle(path,part,finish,clock,world,grafts=[]){
+ const ranks=i=>grafts.filter(v=>v===i).length
+ const maxHP=6+ranks(2),haste=1+.07*ranks(1)
  const endless=part==='infinite',machine=path==='Machine',dark=path==='Dark'
  const line=endless?['Unendēċe']:part==='trial'?[phases[path].at(-1)]:machine?phases.Machine:phases[path].slice(0,-1)
  const renderer=world?.borrow()||new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
@@ -68,7 +70,8 @@ export function battle(path,part,finish,clock,world){
  figure.visible=!machine&&!endless;core.visible=gears.visible=!figure.visible
  let weapon=mesh(body,'gem',accent,1.05,1.75,-.65,.11,1.65,.11,true);weapon.rotation.x=-.8
  const ray=mesh(scene,'box',accent,0,0,0,1,1,1,true);ray.visible=false
- let keys={},phase=0,hp=6,target=machine?650:540,damage=0,kills=0,t=0,last=0,cd=0,spawn=1,mode=0,frozen=true,closed=false,inv=0,objects=[],flash=0
+ let volley=0
+ let keys={},phase=0,hp=maxHP,target=machine?650:540,damage=0,kills=0,t=0,last=0,cd=0,spawn=1,mode=0,frozen=true,closed=false,inv=0,objects=[],flash=0
  const modes=!endless&&part==='route'&&!machine?(dark?['Bled Death','Bayonet']:['Angel Rod','Lash']):machine?['Bastion · Rockets','Lancer · Laser','Reaver · Blades']:dark?['Rifle','Blade']:['Staff','Lance']
  function add(x,z,vx,vz,mob=false){
  let obj=mesh(scene,'gem',mob?ice:red,x,1,z,mob?.68:.42,mob?1:.42,mob?.68:.42,true)
@@ -82,16 +85,22 @@ export function battle(path,part,finish,clock,world){
  for(let o of objects.slice())if(o.mob&&o.obj.position.distanceTo(player.position)<range){
  aim=o.obj;remove(o);kills++;break
  }
- cd=close?.32:machine&&mode===0?.8:.42
+ cd=(close?.32:machine&&mode===0?.8:.42)/haste
  if(aim===boss&&dist>range){tips.textContent='Move closer or switch to ranged fire';return}
  let from=player.position.clone().add(new V(0,1.7,0)),to=aim.position.clone();if(aim===boss)to.y=3.6
  ray.position.copy(from).lerp(to,.5);ray.scale.set(.13,.13,from.distanceTo(to));ray.lookAt(to);flash=.115
  if(aim!==boss)return
  let hit=close?275:machine&&mode===0?190:100
+ hit=Math.round(hit*(1+.1*ranks(0)))
+ // Temple relics echo through the equipped story weapon.
+ volley++
+ if(grafts.length>=3&&volley%3===0)hit*=2
+ if(grafts.length>=6&&volley%6===0)hp=Math.min(maxHP,hp+1)
+ if(!endless&&grafts.length===9&&target-hit<=80)hit=Math.max(hit,target)
  damage+=hit;target-=hit
  if(!endless&&target<=0){
  phase++;if(phase===line.length){exit('clear');return}
- target=540+phase*55;hp=Math.min(6,hp+1);objects.slice().forEach(remove);spawn=t+1.4
+ target=540+phase*55;hp=Math.min(maxHP,hp+1);objects.slice().forEach(remove);spawn=t+1.4
  }
  }
  function exit(reason){
@@ -122,7 +131,7 @@ export function battle(path,part,finish,clock,world){
  t+=dt;cd-=dt;inv-=dt;flash-=dt
  let move=new V((+!!keys.d)-(+!!keys.a),0,(+!!keys.s)-(+!!keys.w)).normalize()
  if(world)move.applyAxisAngle(new V(0,1,0),Math.atan2(player.position.x-boss.position.x,player.position.z-boss.position.z))
- player.position.addScaledVector(move,dt*10);player.position.x=T.MathUtils.clamp(player.position.x,-16,16);player.position.z=T.MathUtils.clamp(player.position.z,-7,17)
+ player.position.addScaledVector(move,dt*10*haste);player.position.x=T.MathUtils.clamp(player.position.x,-16,16);player.position.z=T.MathUtils.clamp(player.position.z,-7,17)
  boss.position.x=6*Math.sin(t*.62);boss.position.z=-10+2*Math.sin(t)
  player.lookAt(boss.position);body.rotation.y=Math.PI
  if(keys[' '])shoot();if(closed)return

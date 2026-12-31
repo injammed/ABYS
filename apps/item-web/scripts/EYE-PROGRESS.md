@@ -1,13 +1,13 @@
-# Eye of Horizons · 13 · One shot
+# Eye of Horizons · 14 · Bellflower
 
-12 stopped at the illustrated oath. A correct scan now keeps both agents in view for the pledge, then puts the Severer in the pilot’s hands on the same canvas. Echo or Escape before firing retains the original story choices. Saved checkpoints can select Take oath or Aim Severer.
+The Moon landing previously offered only the trench in continuous FPS. Garden town borrows the renderer while the trench rests. The clock runs throughout. Skip the garden for a fast split or spend time earning run-only grafts and relic effects in later 3D arenas. Practice receives none.
 
 ## Acceptance and evidence
-- Select AETIMM or APY0C with A/D and Space or tap the ally. One trigger during cyan advances to Second Flesh or the Seven Archangels. Firing through shields commits Machine, including after reload. Preserve the team and original clock.
-- AETIMM checked the two-second shield and open phases on both models. Portrait Chromium comparison shows the launcher, four jet indicators and shutters in place of a text choice. Touch Light reached rebirth with ten animation callbacks in 373 ms on SwiftShader. Physical mobile performance remains unverified.
-- Serve public/eye-of-horizons, set EYE_URL and CHROMIUM_PATH and run scripts/test-{thread,crowns,severer,divine,link}.cjs individually with Playwright. The new test checks all four outcomes on keyboard and emulated touch.
-- Revert this PR for the illustrated oath. No save migration.
+- Walk the flower path, defeat nine increasingly large guardians, select one node per floor and take the horned eye portal directly to the village. Leave with squad, chapter, original start and grafts intact. Reload must preserve rewards without repeat farming.
+- APY0C cleared all nine from a pre-garden checkpoint in Chromium with keyboard (960×540, 70 s) and touch emulation (390×844, 76 s), including portal and reload. Screens showed the flower walk, expanding loop diagram and horned gate. SwiftShader times include automation and captures. Physical phone performance unknown.
+- Serve the game folder with EYE_URL and CHROMIUM_PATH set. Run scripts/test-{garden,flow,divine,link}.cjs separately with Playwright. GARDEN_SCREEN optionally prefixes comparison captures. Flow checks same canvas on return. Divine and link cover baseline routes without grafts.
+- Revert this PR to remove the detour. Earlier clients ignore eyeRun4.garden. No changes to records or required weapons.
 
 ## Next
-1. Carry the hits into the dragon’s second form and the Seven Archangels, and the miss into Singhul’s relays without a menu break.
-2. Connect the approach, Forger, Lucifer and Borrowed Time. Verify three uninterrupted runs and separate records.
+1. Balance the deeper fights. Holding Strike and choosing Fang throughout can currently win without moving. Test mixed builds and dodge patterns against direct route splits.
+2. Continue from the Severer to the dragon, Seven and Singhul without a break. Connect the Forger, Lucifer and Borrowed Time and verify all three uninterrupted endings.
