@@ -177,6 +177,8 @@ more.append(legacy)
 stage.append(run,more,btn('Back to title',()=>{s={id:'home',team:[]};draw()}));return}
 let [title,copy,options]=nodes[k],a=screen((s.path||'Prologue')+' / '+String(s.step).padStart(2,'0')+' ・ '+s.team.length+' lives',title,copy)
 if(k===0)a.append(btn('Resume FPS run →',()=>enterWalk(false,false,true),'gold'))
+if(k==='oath')a.append(btn('Take oath',flyThread,'gold fly'))
+if(k==='dragon'||k==='star')a.append(btn('Aim Severer',flyThread,'gold fly'))
 if(k===5)a.append(btn('Scan crowns',flyThread,'gold fly'))
 if(k===4)a.append(btn('Fly the thread',flyThread,'gold fly'))
 if(k===3)a.append(btn('Fleet docking',()=>enterFleet(false),'gold'))
@@ -248,9 +250,9 @@ function docked(result){
  if(s.id===4&&session3D)flyThread()
 }
 async function flyThread(){
- const chapter=s.id,scan=chapter===5
- if(loading||gallery||(!scan&&chapter!==4)||!session3D)return
- let target=0
+ const chapter=s.id,scan=chapter===5,oath=chapter==='oath',shot=chapter==='dragon'||chapter==='star'
+ if(loading||gallery||(!scan&&!oath&&!shot&&chapter!==4)||!session3D)return
+ let target=0,exposed=false
  loading=true
  const abort=new AbortController(),keys=new Set(),touch=new Map()
  const hud=document.createElement('div')
@@ -265,16 +267,16 @@ async function flyThread(){
   renderer&&session3D.resume()
   loading=false
   if(!win||s.id!==chapter)return
-  if(scan)act(target===1?0:1)
-  else{
-   act(2)
-   if(s.id===5)flyThread()
-  }
+  if(shot)act(exposed?1:0)
+  else if(oath)act(target===1?1:0)
+  else if(scan)act(target===1?0:1)
+  else act(2)
+  if(s.id!==chapter&&[5,'oath','dragon','star'].includes(s.id))flyThread()
  }
  try{
-  const build=scan?(await import('./crowns.js?v=12')).crowns:(await import('./thread.js?v=11')).thread
+  const build=shot?(await import('./severer.js?v=13')).severer:(scan||oath)?(await import('./crowns.js?v=12')).crowns:(await import('./thread.js?v=11')).thread
   if(s.id!==chapter||gallery||!viewer.hidden)return finish(false)
-  course=build()
+  course=build(chapter)
   renderer=session3D.borrow()
   renderer.domElement.id='horizon'
   document.body.classList.add('thread')
@@ -283,7 +285,14 @@ async function flyThread(){
   document.body.append(hud)
   const nav=hud.lastChild
   function mark(){if(target)finish(true)}
-  if(scan){
+  const armedAt=performance.now()+450
+  function fire(){if(performance.now()>=armedAt)finish(true)}
+  function pledge(side){target=side;mark()}
+  if(shot){
+   nav.append(btn('Fire Severer',fire,'gold'))
+  }else if(oath){
+   nav.append(btn('Stand with AETIMM',()=>pledge(-1)),btn('Join APY0C',()=>pledge(1)))
+  }else if(scan){
    nav.append(btn('Left',()=>target=-1),btn('Mark',mark),btn('Right',()=>target=1))
   }else for(const [name,key] of [['Left','a'],['Thrust','w'],['Right','d'],['Brake','s']]){
    const b=btn(name,()=>{})
@@ -296,7 +305,12 @@ async function flyThread(){
   function input(e){
    if(e.key==='Escape')return finish(false)
    const k=({ArrowLeft:'a',ArrowRight:'d',ArrowUp:'w',ArrowDown:'s'})[e.key]||e.key.toLowerCase()
-   if(scan&&['a','d',' '].includes(k)){
+   if(shot&&k===' '){
+    e.preventDefault()
+    if(e.type==='keydown'&&!e.repeat)fire()
+    return
+   }
+   if((scan||oath)&&['a','d',' '].includes(k)){
     e.preventDefault()
     if(e.type==='keydown'&&!e.repeat){
      if(k===' ')mark()
@@ -325,7 +339,20 @@ async function flyThread(){
    const dt=Math.min(.2,(now-last)/1000)
    last=now
    if(done&&!touch.size)return finish(true)
-   if(scan){
+   if(shot||oath){
+    const clock=((Date.now()-s.start)/1000).toFixed(1)+' s'
+    if(shot){
+     exposed=course.step(dt)
+     nav.firstChild.disabled=now<armedAt
+     const name=chapter==='dragon'?'Dragon tail':'Star crown'
+     hud.firstChild.textContent='ECHO · '+name+' · '+(exposed?'OPEN · Fire now':'SHIELDED · Wait for cyan')+' · Space fires once · Miss locks Machine · '+clock
+    }else{
+     course.step(dt,target)
+     const ally=target<0?'Light · AETIMM':target>0?'Dark · APY0C':'Choose your ally'
+     hud.firstChild.textContent='ECHO · '+ally+' · A / D then Space or tap your oath · '+clock
+    }
+    renderer.render(course.scene,course.camera)
+   }else if(scan){
     course.step(dt,target)
     const signal=target===0?'A / D to aim':target<0?'Left · Light radiates outward':'Right · Light bends inward'
     hud.firstChild.textContent='ECHO · Mark the crown that swallows light · '+signal+' · Space / Mark · '+((Date.now()-s.start)/1000).toFixed(1)+' s'
