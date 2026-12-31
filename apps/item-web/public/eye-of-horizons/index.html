@@ -62,6 +62,12 @@
 #viewer:has(.cab){max-width:660px}
 body:has(#viewer:not([hidden])) footer{display:none}
 body:has(#stage[data-page=win]) #horizon{opacity:.22}
+body:not(.connected) .fly,.thread>header,.thread>footer,.thread>#stage{display:none}
+.pilot{position:fixed;inset:0;text-align:center;padding-top:5dvh;touch-action:none}
+.pilot output{display:inline-block;max-width:94%;padding:12px 12px 12px 54px;background:#07091fd9 url(companion.svg) no-repeat left center/44px;color:#cbfaff;font:14px monospace}
+.pilot nav{position:absolute;bottom:7dvh;width:100%;display:flex;gap:4px;justify-content:center}
+.pilot button{padding:16px 2vw;touch-action:none;user-select:none}
+.pilot button:nth-child(2){border-color:#e8aaff;background:#421a70}
 </style>
 <div id=art></div><header><a href="../" style="color:inherit;text-decoration:none" aria-label="Return to AETIMM survival"><strong>‹ AETIMM</strong></a><time id=timer></time><button id=archive>Archive ・ 74</button></header><main id=stage></main><footer><span id=squadLabel></span><span>Witness · Bind · Endure</span></footer><section class=neural id=viewer aria-label="Echo neural interface" hidden></section>
 <script>
@@ -171,6 +177,7 @@ more.append(legacy)
 stage.append(run,more,btn('Back to title',()=>{s={id:'home',team:[]};draw()}));return}
 let [title,copy,options]=nodes[k],a=screen((s.path||'Prologue')+' / '+String(s.step).padStart(2,'0')+' ・ '+s.team.length+' lives',title,copy)
 if(k===0)a.append(btn('Resume FPS run →',()=>enterWalk(false,false,true),'gold'))
+if(k===4)a.append(btn('Fly the thread',flyThread,'gold fly'))
 if(k===3)a.append(btn('Fleet docking',()=>enterFleet(false),'gold'))
 if(k==='win'&&i===26)stage.querySelector('p').textContent='From the Moon you watch Earth break apart. The rover still knows your name.';if(k==='win'&&i===27)stage.querySelector('p').textContent='A red storm crosses the Atlantic. From the Moon you can trace the outline of every city you left behind.';if(k===0&&s.team.some(n=>roster.indexOf(n)<3))stage.append(btn('Witch · Spectral staffs',()=>view(28)));let weapon=({1:9,2:8,3:3,4:5,dragon:2,rebirth:6,star:4,angels:7})[k];if(weapon&&weapon!==i)stage.append(btn('Equipment · '+names[weapon],()=>view(weapon)))
 if(s.stop)stage.querySelector('p').innerHTML+='<br><br>World · AETIMM &nbsp; / &nbsp; Adversary · APY0C<br>Run time '+timer.textContent+' · '+(s.gear||'No fusion')
@@ -235,6 +242,81 @@ function lock(d,m,why){
  draw()
 }
 let loading=false
+function docked(result){
+ act(result==='won'?1:0)
+ if(s.id===4&&session3D)flyThread()
+}
+async function flyThread(){
+ if(loading||gallery||s.id!==4||!session3D)return
+ loading=true
+ const abort=new AbortController(),keys=new Set(),touch=new Map()
+ const hud=document.createElement('div')
+ let course,renderer,frame,last=performance.now()
+ function finish(win){
+  if(abort.signal.aborted)return
+  abort.abort()
+  cancelAnimationFrame(frame)
+  hud.remove()
+  document.body.classList.remove('thread')
+  course?.dispose()
+  renderer&&session3D.resume()
+  loading=false
+  if(win&&s.id===4)act(2)
+ }
+ try{
+  const {thread}=await import('./thread.js?v=11')
+  if(s.id!==4||gallery||!viewer.hidden)return finish(false)
+  course=thread()
+  renderer=session3D.borrow()
+  renderer.domElement.id='horizon'
+  document.body.classList.add('thread')
+  hud.className='pilot'
+  hud.innerHTML='<output></output><nav></nav>'
+  document.body.append(hud)
+  const nav=hud.lastChild
+  for(const [name,key] of [['Left','a'],['Thrust','w'],['Right','d'],['Brake','s']]){
+   const b=btn(name,()=>{})
+   b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touch.set(e.pointerId,key)}
+   b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>touch.delete(e.pointerId)
+   nav.append(b)
+  }
+  nav.append(btn('Echo',()=>finish(false)))
+  const on=(type,fn)=>addEventListener(type,fn,{signal:abort.signal})
+  function input(e){
+   if(e.key==='Escape')return finish(false)
+   const k=({ArrowLeft:'a',ArrowRight:'d',ArrowUp:'w',ArrowDown:'s'})[e.key]||e.key.toLowerCase()
+   if(['w','a','s','d'].includes(k)){
+    e.preventDefault()
+    if(e.type==='keyup')keys.delete(k)
+    else if(!e.repeat)keys.add(k)
+   }
+  }
+  on('keydown',input);on('keyup',input)
+  on('blur',()=>{touch.clear();keys.clear()})
+  function resize(){
+   renderer.setPixelRatio(Math.min(1.5,devicePixelRatio,Math.sqrt(580000/(innerWidth*innerHeight))))
+   renderer.setSize(innerWidth,innerHeight)
+   course.camera.aspect=innerWidth/innerHeight
+   course.camera.updateProjectionMatrix()
+  }
+  resize();on('resize',resize)
+  let done=false
+  function tick(now){
+   const down=k=>keys.has(k)||[...touch.values()].includes(k)
+   const dt=Math.min(.2,(now-last)/1000)
+   last=now
+   if(done&&!touch.size)return finish(true)
+   if(!done){
+    const flight=course.step(dt,down('d')-down('a'),down('w')-down('s'))
+    done=flight.done
+    hud.firstChild.textContent=done?'Release to sever':!flight.distance?'ECHO · Align '+flight.steer+' to sever':'ECHO · Follow the violet thread · '+Math.ceil(flight.distance)+' m · WASD / arrows · '+((Date.now()-s.start)/1000).toFixed(1)+' s'
+    renderer.render(course.scene,course.camera)
+   }
+   frame=requestAnimationFrame(tick)
+  }
+  tick(performance.now())
+ }catch(e){finish(false);console.error(e)}
+}
 async function enterFleet(practice){
  if(loading)return
  loading=true
@@ -242,7 +324,7 @@ async function enterFleet(practice){
   const {walk}=await import('./walk.js?v=10')
   if(!gallery&&(practice||s.id===3))walk({fleet:true,connect:practice?null:session=>{session3D=session},start:practice?null:s.start},result=>{
    if(practice)return cabinetMenu()
-   if(s.id===3&&result!=='exit')act(result==='won'?1:0)
+   if(s.id===3&&result!=='exit')docked(result)
   })
  }catch{notice('3D unavailable. Your save is unchanged.')}
  finally{loading=false}
@@ -265,7 +347,7 @@ async function enterWalk(dc=false,lunar=false,continuous=false,practice=false){
   if(before!==s.id||gallery||document.querySelector("dialog[open]"))return
   if(!continuous)return walk(level,practice?cabinetMenu:board)
   walk(null,result=>{
-   if(s.id===3&&result!=='exit')act(result==='won'?1:0)
+   if(s.id===3&&result!=='exit')docked(result)
    else if(s.id===2&&(result==='won'||result==='lost'))act(result==='won'?0:1)
   },{
    connect(session){session3D=session},
