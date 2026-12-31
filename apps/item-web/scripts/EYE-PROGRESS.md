@@ -1,13 +1,12 @@
-# Eye of Horizons · 14 · Bellflower
+# Eye of Horizons · 15 · Break the seal
 
-The Moon landing previously offered only the trench in continuous FPS. Garden town borrows the renderer while the trench rests. The clock runs throughout. Skip the garden for a fast split or spend time earning run-only grafts and relic effects in later 3D arenas. Practice receives none.
+Bellflower VII–IX now demand a dodge even with six Fang upgrades. The red shell contracts toward impact and turns turquoise outside the marked lane. Evading a strike breaks the shell and deals 20% damage, rewarding quick movement. Earlier floors and the direct FPS route remain unchanged.
 
 ## Acceptance and evidence
-- Walk the flower path, defeat nine increasingly large guardians, select one node per floor and take the horned eye portal directly to the village. Leave with squad, chapter, original start and grafts intact. Reload must preserve rewards without repeat farming.
-- APY0C cleared all nine from a pre-garden checkpoint in Chromium with keyboard (960×540, 70 s) and touch emulation (390×844, 76 s), including portal and reload. Screens showed the flower walk, expanding loop diagram and horned gate. SwiftShader times include automation and captures. Physical phone performance unknown.
-- Serve the game folder with EYE_URL and CHROMIUM_PATH set. Run scripts/test-{garden,flow,divine,link}.cjs separately with Playwright. GARDEN_SCREEN optionally prefixes comparison captures. Flow checks same canvas on return. Divine and link cover baseline routes without grafts.
-- Revert this PR to remove the detour. Earlier clients ignore eyeRun4.garden. No changes to records or required weapons.
+- Compared VII on Chromium at 960×540 with identical six-Fang saves. Holding Space in 14 reached graft selection. In 15 the new shield and impact HUD appeared and the same input returned to town.
+- Serve the game and run scripts/test-garden.cjs with EYE_URL and CHROMIUM_PATH. Keyboard and touch must retain six grafts after defeat, break each shield by moving, use the ninth portal and preserve team, clock and rewards across reload. GARDEN_SCREEN enables captures.
+- Revert this PR for the previous encounters. No save migration or record changes.
 
 ## Next
-1. Balance the deeper fights. Holding Strike and choosing Fang throughout can currently win without moving. Test mixed builds and dodge patterns against direct route splits.
-2. Continue from the Severer to the dragon, Seven and Singhul without a break. Connect the Forger, Lucifer and Borrowed Time and verify all three uninterrupted endings.
+- Continue FPS from the Severer to the dragon, Seven and Singhul without menu breaks. Preserve the irreversible miss and test both hits and misses after reload.
+- Connect the Forger, Lucifer and Borrowed Time. Verify three uninterrupted endings and profile physical phones.

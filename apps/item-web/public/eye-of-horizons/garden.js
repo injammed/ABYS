@@ -78,13 +78,21 @@ export function garden(run,save,shared){
   }
   return b
  }
- let beam,volley,descend
+ let beam,volley,descend,shield
  function enter(n){
   keys.clear();tree.replaceChildren();pad.replaceChildren();release()
   d=n;scene=new T.Scene()
   animate=d===10?buildPortal(scene):buildGarden(scene,d)
   x=0;z=d?8:10;life=4+rank(2);hp=max=55+20*d;charge=delay=lane=0
   volley=0
+  shield=null
+  if(d>=7&&d<=9){
+   shield=new T.Mesh(new T.IcosahedronGeometry(2.32,1),new T.MeshBasicMaterial({
+    wireframe:true,transparent:true,opacity:.62,color:0xff493e,depthWrite:false
+   }))
+   shield.position.set(0,2,0)
+   scene.add(shield)
+  }
   if(d>0&&d<10){
    beam=new T.Mesh(new T.CylinderGeometry(.035,.012,1,6),new T.MeshBasicMaterial({color:[0xffed94,0x61ffff,0xff4760][Math.floor(path.length/3)]}))
    scene.add(beam)
@@ -128,7 +136,7 @@ export function garden(run,save,shared){
     hud.textContent='Bellflower · '+clock+' · '+(path.length===9?'Temple cleared': 'W to temple · '+Math.ceil(z+7)+' m · Optional')
    }else{
     delay-=dt;charge+=dt/(2.1-.1*d)
-    if(has('Space')&&delay<=0){
+    if(!shield?.visible&&has('Space')&&delay<=0){
      delay=.29/speed
      volley++
      hp-=12*(1+.1*rank(0))*(path.length>=3&&volley%3===0?2:1)
@@ -145,9 +153,20 @@ export function garden(run,save,shared){
      if(Math.abs(x-lane)<1.3&&--life===0){
       enter(0);hud.textContent='Repelled · Grafts retained';return
      }
+     if(shield?.visible&&Math.abs(x-lane)>=1.3){
+      shield.visible=false
+      hp-=Math.floor(max*.2)
+     }
      lane=x;charge=0
     }
-    hud.textContent=d+' · '+names[d]+' · '+Math.ceil(hp)+' HP · '+clock+' · '+weapons[Math.floor(path.length/3)]+' · '+'◆'.repeat(life)+' · '+(Math.abs(x-lane)<1.3?'Dodge A/D ':'Clear ')+Math.floor(charge*100)+'% · Hold Space'
+    if(shield?.visible){
+     const safe=Math.abs(x-lane)>=1.3
+     shield.material.color.setHex(safe?0x5dffec:0xff493e)
+     shield.rotation.y+=dt*(1+charge*3)
+     shield.scale.setScalar(1.14-charge*.14)
+     const move=lane>1.6?'Left (A)':lane< -1.6?'Right (D)':'Left or Right (A/D)'
+     hud.textContent=d+' · '+names[d]+' · '+clock+' · '+'◆'.repeat(life)+' · Shield · '+(safe?'Clear · Stay here':'Hold '+move)+' · Impact '+Math.floor(charge*100)+'%'
+    }else hud.textContent=(shield?'Shield broken · ':'')+d+' · '+names[d]+' · '+Math.ceil(hp)+' HP · '+clock+' · '+weapons[Math.floor(path.length/3)]+' · '+'◆'.repeat(life)+' · '+(Math.abs(x-lane)<1.3?'Dodge A/D ':'Clear ')+Math.floor(charge*100)+'% · Hold Space'
    }
   }
   camera.position.set(x,1.7,z);camera.lookAt(d?0:x,d?2:1.7,d?0:-12)

@@ -249,7 +249,7 @@ async function enterGarden(renderer){
  if(loading||s.id!==2||gallery)return
  loading=true
  try{
-  const {garden}=await import('./garden.js?v=14')
+  const {garden}=await import('./garden.js?v=15')
   if(s.id===2&&!gallery)await garden(s,save,renderer)
  }catch(e){console.error(e);notice('Garden offline. The lunar route remains open.')}
  finally{loading=false}
