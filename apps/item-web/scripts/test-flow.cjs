@@ -103,7 +103,7 @@ async function run(browser,mobile) {
     assert.ok(await canvas.evaluate(el=>el===document.querySelector('dialog canvas')))
     await snap('fleet')
     await hold('Left','a',()=>hud(/PORT/))
-    await hold('Forward','w',()=>button(/Sever the shared thread/i).waitFor())
+    await hold('Forward','w',()=>button(/Thrust/i).waitFor())
     const gate=await read()
     assert.equal(gate.id,4)
     assert.ok(await canvas.evaluate(el=>el===document.querySelector("#horizon")))

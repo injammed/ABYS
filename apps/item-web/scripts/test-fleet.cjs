@@ -68,7 +68,7 @@ async function exercise(browser,mobile){
   })
   const start=Date.now()
   await dock()
-  await button(/Sever the shared thread/i).waitFor()
+  await button(/Thrust/i).waitFor()
   const frames=await page.evaluate(()=>window.framesSeen)
   console.log(mobile?'Touch':'Desktop',Date.now()-start,'ms',frames,'frames')
   assert.ok(frames>1)

@@ -1,16 +1,13 @@
-# Eye of Horizons · 10 · Echo and fleet docking
+# Eye of Horizons · 11 · The violet thread
 
-09 connected the Moon to three carriers. Choose by shadow instead of clicking the illustrated answer. Cabinet practice is unranked. The original story options remain available.
-10 replaces the separate viewer with an inline neural interface. Echo presents the crew, terminal, archive, practice, equipment, decisions and records. On a successful dock the flight renderer passes to the orbital view and first-person arenas borrow the same canvas. Story decisions still use controls over the orbit scene. Third-person walking and independent arcade battles remain available.
+10 left the megastructure as a choice panel. Successful ranked docking now carries the same canvas into six rotating lenses. Follow the violet thread for 50 m and center on the pupil. Echo or Escape returns to the original choice without spending a pilot. Reload chapter 4 and choose Fly the thread to retry.
 
-## Acceptance and test evidence
-- Desktop and emulated touch must preserve start and survivors from cathedral through the depot. A decoy costs one pilot. Withdrawal and cabinet play leave the fleet save intact.
-- From a fleet save, reach the thread, miss the Severer shot and finish Machine without creating a divine record. Confirm the arena returns the original canvas and the shell action cannot bypass Singhul.
-- Chromium reached Light and Dark from the oath using continuous ranged fire, mercy on Dark, both Forger fusions, Lucifer and shell sacrifice. Machine passed from the megastructure on both layouts, including the hidden sacrifice guard and separate record. These are checkpoint tests, not uninterrupted full runs.
-- Chromium SwiftShader fleet QA measured 90 animation callbacks in 5.07 s on emulated touch and 32 in 6.35 s on desktop under load. Physical mobile performance remains unverified. Earlier illustrated docking advanced to chapter 4. The new scene shows three bays with the port silhouette visible across gold sails.
-- Serve public/eye-of-horizons, export EYE_URL and CHROMIUM_PATH, and run scripts/test-{flow,fleet,link,divine,arcade,view,cathedral,dc,lunar}.cjs individually with Node and Playwright. Link tests start at chapter 4 and use keyboard fire on both layouts.
-- Revert this PR to restore 08. Existing eyeRun4 checkpoints and per-path records need no migration.
+## Acceptance and evidence
+- Keep the clock, team and canvas. Commit chapter 5 once, on release for touch. At 0 m off center, point toward the correction and wait for alignment.
+- AETIMM verified five seconds of forward motion, lateral blocking and recovery in the simulation. Portrait Chromium comparison shows the former decision panel replaced by the lens tunnel with Echo and thumb controls.
+- Serve public/eye-of-horizons and set EYE_URL and CHROMIUM_PATH. Run scripts/test-{thread,fleet,flow,link}.cjs individually with Playwright. Physical mobile performance is unverified.
+- Revert this PR to return to the orbital choice panel. No save changes.
 
 ## Next
-1. Replace orbital choice panels with traversable thread, betrayal and Severer encounters. Test the irreversible miss after reload.
-2. Give Light, Dark and Machine distinct continuous environments through the Forger, Lucifer, Singhul and Borrowed Time. Verify three complete runs and records.
+1. Navigate the two crowns and expose the betrayal in first person. Test the irreversible Severer miss across reload.
+2. Build distinct continuous routes to the final gate, then verify all three endings and records from spawn.
