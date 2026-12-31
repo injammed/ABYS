@@ -43,7 +43,7 @@ async function run(browser,mobile){
   assert.deepEqual(await read(),old)
   await cdp.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
  }else await page.keyboard.down('w')
- await button(/swallows light/i).waitFor({timeout:60000})
+ await button(/^Mark$/i).waitFor({timeout:60000})
  if(!mobile)await page.keyboard.up('w')
  const frames=await page.evaluate(()=>window.threadFrames)
  assert.ok(frames>1)
