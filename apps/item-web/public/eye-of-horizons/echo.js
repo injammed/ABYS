@@ -8,6 +8,25 @@
  key.id='echoKey'
  key.setAttribute('aria-keyshortcuts','Q')
  let resume,host
+ // Mirror the existing run clock, including stops, without introducing another timer.
+ const clock=document.createElement('time')
+ const watch=new MutationObserver(()=>{clock.textContent=timer.textContent})
+ function guidance(readout){
+  if(host?.matches('.flight')){
+   if(readout.includes('Choose a memory'))return 'Read both memories before you commit.'
+   if(readout.startsWith('Terminal'))return 'Take the center aisle to the terminal. The arcade cabinet is optional.'
+   if(readout.startsWith('Service tunnel'))return 'Follow cyan into D.C. There are two barricades beyond the tunnel.'
+   if(readout.includes('Flank'))return 'Stay along either curb until you clear both barricades.'
+   if(readout.includes('F-49'))return 'Cut back to the center and approach Mara’s aircraft.'
+   if(readout.includes('Follow cyan'))return 'Stay in the cyan trench. Return to cover before the lock counts down to save your armor.'
+   if(readout.startsWith('Gold sails'))return 'Strafe to line up with a bay, then fly forward. Compare the sails before docking.'
+  }
+  if(host?.matches('.pilot')){
+   if(s.id===4)return 'Thrust along the violet thread. Adjust left or right to center the ship at the end.'
+   if(s.id===5)return 'Select left or right before marking the crown.'
+   if(s.id==='dragon'||s.id==='star')return 'Wait for OPEN. The Severer has only one shot.'
+  }
+ }
  function mount(){
   const target=[...document.querySelectorAll('dialog[open]:not(#echoPanel)')].at(-1)||document.querySelector('.pilot')
   if(host===target)return
@@ -19,6 +38,7 @@
  new MutationObserver(mount).observe(document.body,{childList:true})
  mount()
  function leave(){
+  watch.disconnect()
   panel.close()
   panel.remove()
   if(resume?.isConnected&&resume.textContent==='Resume'&&!document.hidden)resume.click()
@@ -59,11 +79,13 @@
   })
   const status=show('Mission',()=>{
    const hud=host?.querySelector('output,.top,header')
-   line(hud?.textContent||stage.querySelector('h1')?.textContent||'Cathedral')
+   const readout=hud?.textContent||stage.querySelector('h1')?.textContent||'Cathedral'
+   line(readout.replace(/^ECHO · /,'').replace(/ · [0-9.]+ s$/,''))
+   const hint=guidance(readout)
+   if(hint)line(hint)
    line(s.team.join('  /  ')||'Choose your squad or start with the default team.')
    if(s.path||s.gear)line([s.path,s.gear].filter(Boolean).join(' · '))
    if(s.garden?.length)line(['Power','Speed','Vitality'].map((n,i)=>n+' +'+s.garden.filter(x=>x===i).length).join(' · '))
-   if(s.start&&!s.stop)line('I’m holding your position. The run clock continues.')
   })
   nav.append(status,controls,show('Records',()=>{
    for(const path of ['Light','Dark','Machine'])line(path+'  /  '+(board(path).map(seconds).join(' · ')||'No finishes yet'))
@@ -76,6 +98,16 @@
    content.append(select,image)
   }))
   panel.replaceChildren(back,nav,content)
+  if(s.start&&!s.stop){
+   const label=document.createElement('small')
+   label.style.display='block'
+   label.style.marginTop='10px'
+   clock.textContent=timer.textContent
+   clock.style.fontVariantNumeric='tabular-nums'
+   label.append('Run clock active · ',clock)
+   panel.insertBefore(label,nav)
+   watch.observe(timer,{childList:true})
+  }
   document.body.append(panel)
   status.click()
   panel.showModal()
