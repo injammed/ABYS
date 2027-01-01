@@ -126,7 +126,7 @@ export function garden(run,save,shared){
   frame=requestAnimationFrame(tick)
   const dt=Math.min(.2,(now-last)/1000),has=k=>Number(keys.has(k)),speed=1+.07*rank(1)
   last=now
-  if(tree.childElementCount||document.hidden)return
+  if(tree.childElementCount||document.hidden||document.getElementById("echoPanel")?.open)return
   if(d<10){
    x=T.MathUtils.clamp(x+(has('KeyD')-has('KeyA'))*dt*6*speed,-2.9,2.9)
    const clock=((Date.now()-run.start)/1000).toFixed(1)+' s'

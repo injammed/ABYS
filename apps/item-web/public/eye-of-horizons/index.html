@@ -68,6 +68,14 @@ body:not(.connected) .fly,.thread>header,.thread>footer,.thread>#stage{display:n
 .pilot nav{position:absolute;bottom:7dvh;width:100%;display:flex;gap:4px;justify-content:center}
 .pilot button{padding:16px 2vw;touch-action:none;user-select:none}
 .pilot button:nth-child(2){border-color:#e8aaff;background:#421a70}
+#echoKey{position:absolute;z-index:15;top:max(5px,env(safe-area-inset-top));left:6px;padding:8px;color:#adf7ff;background:#06141bee;border:1px solid #62c3ce;font:13px monospace;min-height:38px}
+.realm #echoKey,.grove #echoKey{top:40%}
+#echoPanel{width:min(510px,94vw);max-height:90dvh;padding:18px;overflow:auto;overscroll-behavior:contain}
+#echoPanel nav{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0}
+#echoPanel button{padding:10px;font-size:14px}
+#echoPanel [aria-pressed=true]{color:#ffdc91;border-color:#ffdc91}
+#echoPanel select,#echoPanel img{width:100%;display:block;background:#061822;color:white;padding:8px}
+#echoPanel img{max-height:45dvh;object-fit:contain}
 </style>
 <div id=art></div><header><a href="../" style="color:inherit;text-decoration:none" aria-label="Return to AETIMM survival"><strong>‹ AETIMM</strong></a><time id=timer></time><button id=archive>Archive ・ 74</button></header><main id=stage></main><footer><span id=squadLabel></span><span>Witness · Bind · Endure</span></footer><section class=neural id=viewer aria-label="Echo neural interface" hidden></section>
 <script>
@@ -155,7 +163,7 @@ stage.dataset.voice=gallery?'I recovered 74 images.':({
 })[k]||'I’m with you.'
 if(gallery){let a=screen('74 plates','Visual archive','Select a plate to inspect it. The run clock keeps moving.',true);names.forEach((n,j)=>a.append(btn('<img src="'+pics[j]+'" alt="">'+n,()=>view(j))));return}
 if(k==='home'){
- screen('AETIMM  /  APY0C     ·     FPS SPEEDRUN','Eye of Horizons','Race from the ruined cathedral to the last gate. Quick start with Seraphine, Aldric and Parallax, or pick your own team.').append(
+ screen('AETIMM  /  APY0C     ·     FPS SPEEDRUN','Eye of Horizons','Race from the ruined cathedral to the last gate. Press Q for Echo, your personal AI. Quick start with Seraphine, Aldric and Parallax, or pick your own team.').append(
   btn('Start FPS speedrun →',()=>{s={id:0,team:[roster[0],roster[3],roster[6]],step:1,start:Date.now()};draw();enterWalk(false,false,true)},'gold'),
   btn('Choose survivors',()=>{s.id='pick';draw()}),
   btn('Cathedral arcade',cabinet))
@@ -252,7 +260,7 @@ async function enterGarden(renderer){
  if(loading||s.id!==2||gallery)return
  loading=true
  try{
-  const {garden}=await import('./garden.js?v=15')
+  const {garden}=await import('./garden.js?v=20')
   if(s.id===2&&!gallery)await garden(s,save,renderer)
  }catch(e){console.error(e);notice('Garden offline. The lunar route remains open.')}
  finally{loading=false}
@@ -326,7 +334,7 @@ async function flyThread(){
    b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>touch.delete(e.pointerId)
    nav.append(b)
   }
-  nav.append(btn('Echo',()=>finish(false)))
+  nav.append(btn('Story route',()=>finish(false)))
   const on=(type,fn)=>addEventListener(type,fn,{signal:abort.signal})
   function input(e){
    if(e.key==='Escape')return finish(false)
@@ -364,6 +372,7 @@ async function flyThread(){
    const down=k=>keys.has(k)||[...touch.values()].includes(k)
    const dt=Math.min(.2,(now-last)/1000)
    last=now
+   if(document.getElementById("echoPanel")?.open){frame=requestAnimationFrame(tick);return}
    if(done&&!touch.size)return finish(true)
    if(shot||oath){
     const clock=((Date.now()-s.start)/1000).toFixed(1)+' s'
@@ -400,7 +409,7 @@ async function enterFleet(practice){
  if(loading)return
  loading=true
  try{
-  const {walk}=await import('./walk.js?v=14')
+  const {walk}=await import('./walk.js?v=20')
   if(!gallery&&(practice||s.id===3))walk({fleet:true,connect:practice?null:session=>{session3D=session},start:practice?null:s.start},result=>{
    if(practice)return cabinetMenu()
    if(s.id===3&&result!=='exit')docked(result)
@@ -419,7 +428,7 @@ async function enterWalk(dc=false,lunar=false,continuous=false,practice=false){
  }
  try{
   const [{walk},level,moonRoute]=await Promise.all([
-   import('./walk.js?v=14'),
+   import('./walk.js?v=20'),
    lunar?import('./lunar.js?v=10'):dc||continuous?import('./dc.js?v=6'):null,
    continuous?import('./lunar.js?v=10'):null
   ])
@@ -458,7 +467,7 @@ async function claimVessel(){
  const before=s.id
  loading=true
  try{
-  const {ascend}=await import('./ascension.js?v=19')
+  const {ascend}=await import('./ascension.js?v=20')
   if(before===s.id&&!gallery&&viewer.hidden)ascend(session3D,s,()=>act(0),ready=>{
    if(ready&&s.id==='arena')fight(s.path,'infinite')
   })
@@ -470,7 +479,7 @@ async function crossBridge(){
  const before=s.id
  loading=true
  try{
-  const {crossing}=await import('./crossing.js?v=18')
+  const {crossing}=await import('./crossing.js?v=20')
   if(before===s.id&&!gallery&&viewer.hidden)crossing(session3D,s,act,fused=>{
    if(fused)fight(s.path,'trial')
   })
@@ -500,7 +509,7 @@ async function cabinet(){
  if(loading)return
  loading=true
  try{
-  const {walk}=await import('./walk.js?v=14')
+  const {walk}=await import('./walk.js?v=20')
   if(!gallery&&s.id==='home')walk(null,null,null,cabinetMenu)
  }catch{cabinetMenu()}
  finally{loading=false}
@@ -658,4 +667,4 @@ function moon(practice=false){
  }
  pause();frame=requestAnimationFrame(loop)
 }
-</script></html>
+</script><script src="./echo.js?v=20"></script></html>

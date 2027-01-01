@@ -6,7 +6,7 @@ export function ascend(world,run,commit,finish){
  const abort=new AbortController(),opts={signal:abort.signal}
  const hud=document.createElement('div')
  hud.className='pilot'
- hud.innerHTML='<output></output><nav><button class="gold"></button><button>Echo</button></nav>'
+ hud.innerHTML='<output></output><nav><button class="gold"></button><button>Story route</button></nav>'
  const [claim,echo]=hud.querySelectorAll('button')
  claim.textContent=label
  renderer.domElement.id='horizon'

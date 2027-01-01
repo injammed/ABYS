@@ -62,6 +62,7 @@ export function walk(level,onExit,route,arcade){
  const clear=()=>{held.clear();touch.clear();drag=null}
  if(!level&&!arcade){
   view=document.createElement('button')
+  view.dataset.camera='true'
   const canvas=renderer.domElement
   view.style.cssText='position:absolute;right:4%;bottom:calc(6% + 64px);padding:10px;background:#100e14cc;color:#ffe6bb'
   view.textContent='First person'
@@ -228,8 +229,10 @@ export function walk(level,onExit,route,arcade){
  function tick(now){
   frame=requestAnimationFrame(tick)
   const dt=Math.min(.35,Math.max(0,(now-last)/1000))
+  const linked=document.getElementById('echoPanel')?.open
+  if(linked&&flight!==null)flight+=now-last
   last=now
-  if(document.hidden||visiting)return
+  if(document.hidden||linked||visiting)return
   if(gate)gate.hidden=!(lunar&&flight===null&&!pilot&&z>10)
   if(arcade){
    update(0,16,now/1000,false,false,false,true)

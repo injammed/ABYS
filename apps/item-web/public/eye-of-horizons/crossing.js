@@ -46,7 +46,7 @@ export function crossing(world,run,act,finish){
    b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);finger=e.pointerId}
    b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>{if(finger===e.pointerId)finger=null}
   }else button(light?'Forge Celestial Inferno':'Forge Divine Void Blade',()=>choose(0))
-  button('Echo',()=>close())
+  button('Story route',()=>close())
  }
  function resize(){
   renderer.setPixelRatio(Math.min(devicePixelRatio,1.5,Math.sqrt(580000/(innerWidth*innerHeight))))
