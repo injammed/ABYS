@@ -1,11 +1,11 @@
-# Eye of Horizons · 16 · Retinal attack
+# Eye of Horizons · 17 · Second Flesh
 
-The first shield now carries a single vision attack. APY0C draws the view inward at the dragon. AETIMM expands the star crown. The shared canvas warps beneath the untouched targeting HUD. Clear vision cancels the pulse without shifting the fire button. Reduced motion bypasses the effect.
+The FPS Severer previously stopped at illustrated choices. Save the result before entering combat on the same canvas. A Light hit now leads to APY0C’s three jaws, shoulder drakes and palm sigil, then Satan. A Dark hit leads to Michael. Either miss locks Machine and starts the relays. Saved Second Flesh checkpoints retain illustrated choices alongside Fight Second Flesh.
 
 ## Acceptance and evidence
-- On both saved targets, portrait Chromium at 390×844 cleared the effect by touch and exited with Escape without committing the shot. Compared to the plain shield, the dragon now has concentric violet contours and a skewed view.
-- Serve the game directory with EYE_URL and CHROMIUM_PATH set. Run scripts/test-severer.cjs. Verify one pulse, no overlay at OPEN or after exit, both hits, both irreversible misses, original squad and clock after reload. SEVERER_SCREEN enables comparison captures. Physical phone performance remains unverified.
-- Revert this PR for plain shields. Save format and scoring unchanged.
+- Portrait Chromium at 390×844 showed the orbiting core, five jaws and palm above the movement and strike controls after the Light shot. The prior build returned to the story panel. Physical phone performance remains unmeasured.
+- Serve the game with EYE_URL and CHROMIUM_PATH set. Run scripts/test-severer.cjs for all four shot outcomes on keyboard and touch, one canvas, reload and the transition to Satan. SEVERER_SCREEN enables comparison captures. Run test-divine.cjs and test-link.cjs for fallback routes and endings.
+- Revert this PR to restore manual entry. No save schema or score changes.
 
 ## Next
-Continue FPS from the Severer through the dragon, Seven and Singhul, then the Forger, Lucifer and Borrowed Time. Verify all three endings without menu breaks.
+Carry the player through the Void King reveal and the mercy decision to the Forger without losing first-person control. Connect Lucifer and Borrowed Time and verify three complete runs.

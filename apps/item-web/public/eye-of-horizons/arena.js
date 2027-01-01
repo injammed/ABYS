@@ -5,7 +5,8 @@ export function battle(path,part,finish,clock,world,grafts=[]){
  const ranks=i=>grafts.filter(v=>v===i).length
  const maxHP=6+ranks(2),haste=1+.07*ranks(1)
  const endless=part==='infinite',machine=path==='Machine',dark=path==='Dark'
- const line=endless?['Unendēċe']:part==='trial'?[phases[path].at(-1)]:machine?phases.Machine:phases[path].slice(0,-1)
+ const rebirth=path==='Light'&&part==='rebirth'
+ const line=rebirth?['APY0C · Second Flesh']:endless?['Unendēċe']:part==='trial'?[phases[path].at(-1)]:machine?phases.Machine:phases[path].slice(0,-1)
  const renderer=world?.borrow()||new T.WebGLRenderer({antialias:true,powerPreference:'high-performance'})
  const box=document.createElement('dialog')
  box.className='realm'
@@ -68,13 +69,65 @@ export function battle(path,part,finish,clock,world,grafts=[]){
  for(let i=0;i<4;i++){let r=ring(gears,0,0,0,2.2+i*.46,i%2?gold:ice);r.rotation.y=i*.72}
  for(let i=0;i<12;i++){let a=i*Math.PI/6;mesh(gears,'gem',0xcac6d3,4*Math.cos(a),4*Math.sin(a),0,.29,1.6,.35).rotation.z=a-1.57}
  figure.visible=!machine&&!endless;core.visible=gears.visible=!figure.visible
+ // A stolen dragon folded around APY0C's singularity.
+ const jaws=[],flames=[]
+ let sigil
+ if(rebirth){
+  figure.visible=false
+  const ink=0x060311,steel=0x382453,uv=0xb45aff
+  light.color.setHex(uv)
+  core.visible=true
+  core.position.y=5.8
+  core.scale.setScalar(1.04)
+  for(let i=0;i<4;i++){
+   const orbit=ring(boss,0,5.8,0,1.09+i*.19,i%2?uv:ice)
+   orbit.rotation.x=i*.42
+   orbit.rotation.z=i*.37
+  }
+  mesh(boss,'gem',steel,0,3,0,2.25,2.65,1.2)
+  for(const side of [-1,1]){
+   mesh(boss,'gem',ink,side*.86,1,0,.76,1.8,.8).rotation.z=side*.3
+   for(let i=0;i<5;i++){
+    const spine=mesh(boss,'gem',i%2?steel:ink,side*(1.4+i*.52),4.1-i*.33,-.7,.57,2.1+i*.14,.46)
+    spine.rotation.z=-side*(.34+.16*i)
+   }
+  }
+  // Three barrels in a triangular cluster and two smaller shoulder beasts.
+  for(const [x,y,z,size] of [[-1.3,3.94,1.35,1],[-2,2.74,1.42,1],[-.6,2.74,1.42,1],[-2.36,4.9,.48,.68],[2.36,4.9,.48,.68]]){
+   const head=group(boss,x,y,z)
+   head.scale.setScalar(size)
+   mesh(head,'gem',steel,0,.18,0,.9,.76,1.3)
+   const jaw=group(head,0,-.19,0)
+   jaws.push(jaw)
+   mesh(jaw,'box',steel,0,0,.46,1,.16,1.35)
+   for(const side of [-1,1]){
+    mesh(head,'gem',ink,side*.46,.65,-.3,.16,.8,.19).rotation.z=-side*.42
+    mesh(head,'gem',red,side*.31,.31,.83,.22,.09,.09,true).rotation.z=.34*side
+    mesh(head,'gem',gold,side*.34,-.09,.86,.075,.24,.08,true)
+   }
+   const flame=group(head,0,-.2,.65)
+   flames.push(flame)
+   mesh(flame,'gem',uv,0,0,.61,.31,.28,1.03,true)
+   mesh(flame,'gem',ink,0,0,.94,.26,.22,1.34,true)
+  }
+  const palm=group(boss,1.72,3,1.25)
+  mesh(palm,'orb',ink,0,0,0,.94,.98,.48)
+  for(let i=-2;i<=2;i++)mesh(palm,'gem',steel,i*.44,.87-.11*i*i,0,.19,1.1-.1*i*i,.26).rotation.z=-i*.29
+  sigil=group(palm,0,0,.51)
+  ring(sigil,0,0,0,.74,uv)
+  ring(sigil,0,0,0,.45,ice)
+  for(let i=0;i<3;i++)mesh(sigil,'box',uv,0,0,0,.055,1.24,.04,true).rotation.z=i*Math.PI/3
+ }
  let weapon=mesh(body,'gem',accent,1.05,1.75,-.65,.11,1.65,.11,true);weapon.rotation.x=-.8
  const ray=mesh(scene,'box',accent,0,0,0,1,1,1,true);ray.visible=false
  let volley=0
  let keys={},phase=0,hp=maxHP,target=machine?650:540,damage=0,kills=0,t=0,last=0,cd=0,spawn=1,mode=0,frozen=true,closed=false,inv=0,objects=[],flash=0
- const modes=!endless&&part==='route'&&!machine?(dark?['Bled Death','Bayonet']:['Angel Rod','Lash']):machine?['Bastion · Rockets','Lancer · Laser','Reaver · Blades']:dark?['Rifle','Blade']:['Staff','Lance']
+ const modes=rebirth?['Pulse','Blade']:!endless&&part==='route'&&!machine?(dark?['Bled Death','Bayonet']:['Angel Rod','Lash']):machine?['Bastion · Rockets','Lancer · Laser','Reaver · Blades']:dark?['Rifle','Blade']:['Staff','Lance']
  function add(x,z,vx,vz,mob=false){
- let obj=mesh(scene,'gem',mob?ice:red,x,1,z,mob?.68:.42,mob?1:.42,mob?.68:.42,true)
+ let obj=mesh(scene,'gem',mob?ice:rebirth?0xb45aff:red,x,1,z,mob?.68:.42,mob?1:.42,mob?.68:.42,true)
+ if(rebirth){
+  mesh(obj,'gem',0x060311,0,0,0,.78,.78,1.46,true)
+ }
  objects.push({obj,vx,vz,mob})
  }
  function remove(o){scene.remove(o.obj);objects.splice(objects.indexOf(o),1)}
@@ -151,6 +204,16 @@ export function battle(path,part,finish,clock,world,grafts=[]){
  remove(o);if(inv<=0){inv=.85;hp--;if(!hp){exit(endless?'broken':'lost');return}}
  }else if(Math.abs(p.x)>24||Math.abs(p.z)>25)remove(o)
  }
+ }
+ if(rebirth){
+  boss.rotation.y=Math.atan2(player.position.x-boss.position.x,player.position.z-boss.position.z)
+  const charge=Math.max(0,1-(spawn-t)*1.6)
+  sigil.rotation.z=t*1.8
+  sigil.scale.setScalar(.78+charge*.55)
+  jaws.forEach((jaw,i)=>{
+   jaw.rotation.x=.24+.45*charge+.09*Math.sin(t*5+i)
+   flames[i].scale.z=.47+charge*1.38+.16*Math.sin(t*9+i)
+  })
  }
  ray.visible=flash>0;body.visible=inv<=0||Math.sin(t*25)>0
  crown.visible=dark&&part==='route';crown.children.forEach((r,i)=>r.visible=i<=phase)

@@ -79,10 +79,26 @@ async function run(browser,mobile){
   assert.equal(next.start,old.start)
   assert.equal(next.step,old.step+2)
   assert.deepEqual(next.team,old.team)
-  assert.ok(await canvas.evaluate(el=>el===document.querySelector('#horizon')))
+  const encounter=async pattern=>{
+   await page.locator('.realm .top').filter({hasText:pattern}).waitFor()
+   assert.ok(await canvas.evaluate(el=>el===document.querySelector('.realm canvas')))
+   assert.equal(await page.locator('.realm .pause').textContent(),'Pause')
+  }
+  await encounter(!hit?/Relay towers/i:light?/Second flesh/i:/Michael/i)
+  await capture(next.id)
+  let saved=next
+  if(light&&hit&&!mobile){
+   await page.keyboard.down('Space')
+   try{await encounter(/Satan/i)}finally{await page.keyboard.up('Space')}
+   saved=await read()
+   assert.equal(saved.id,'satan')
+   assert.equal(saved.step,next.step+1)
+   assert.equal(saved.start,old.start)
+   assert.deepEqual(saved.team,old.team)
+  }
   await page.reload()
   await page.waitForSelector('#horizon')
-  assert.deepEqual(await read(),next)
+  assert.deepEqual(await read(),saved)
   assert.equal(await button(/Fire Severer|lit leg jets|Break the crown/i).count(),0)
   console.log(mobile?'Touch':'Desktop',light?'Light':'Dark',next.id,Math.round(elapsed),'ms / 10 callbacks')
  }
