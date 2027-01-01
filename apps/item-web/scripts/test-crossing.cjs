@@ -1,0 +1,40 @@
+// Run with a local EYE_URL and CHROMIUM_PATH.
+const {chromium}=require('playwright'),assert=require('node:assert/strict')
+;(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--enable-unsafe-swiftshader']})
+ try{
+  const page=await browser.newPage({viewport:{width:960,height:540}})
+  const read=()=>page.evaluate(()=>JSON.parse(localStorage.eyeRun4))
+  const resume=async()=>{
+   await page.reload()
+   await page.getByRole('button',{name:'Resume bridge'}).click()
+   await page.locator('.pilot output').waitFor()
+  }
+  await page.goto(process.env.EYE_URL)
+  const old={id:'god',path:'Dark',step:10,start:Date.now()-90000,team:['Aldric','Parallax'],garden:[1,2]}
+  await page.evaluate(s=>localStorage.eyeRun4=JSON.stringify(s),old)
+  await resume()
+  await page.keyboard.press('Space')
+  assert.equal((await read()).id,'god')
+  await page.keyboard.press('x')
+  const failed=await read()
+  assert.equal(failed.id,'god')
+  assert.deepEqual(failed.team,['Parallax'])
+  await resume()
+  await page.keyboard.press('m')
+  await page.keyboard.down('w')
+  await page.locator('.pilot').getByText('Forge Divine Void Blade').waitFor()
+  await page.keyboard.up('w')
+  await page.keyboard.press('Space')
+  const saved=await read()
+  assert.equal(saved.id,'forge')
+  assert.equal(saved.start,old.start)
+  assert.equal(saved.step,old.step+2)
+  assert.deepEqual(saved.garden,old.garden)
+  await resume()
+  await page.keyboard.press('Escape')
+  await page.getByText('Preview fusion').waitFor()
+  assert.deepEqual(await read(),saved)
+  console.log('Mercy, failure, keyboard, reload and Echo passed')
+ }finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})

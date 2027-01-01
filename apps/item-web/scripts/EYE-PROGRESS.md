@@ -1,11 +1,12 @@
-# Eye of Horizons · 17 · Second Flesh
+# Eye of Horizons · 18 · The last bridge
 
-The FPS Severer previously stopped at illustrated choices. Save the result before entering combat on the same canvas. A Light hit now leads to APY0C’s three jaws, shoulder drakes and palm sigil, then Satan. A Dark hit leads to Michael. Either miss locks Machine and starts the relays. Saved Second Flesh checkpoints retain illustrated choices alongside Fight Second Flesh.
+17 returned to an illustrated action after divine combat. The FPS run now keeps the canvas through the Void King reveal or mercy choice, a straight walk through falling code and a deliberate fusion at the anvil. Fresh inputs prevent held Strike from choosing mercy or starting Lucifer. Echo retains the story controls.
 
 ## Acceptance and evidence
-- Portrait Chromium at 390×844 showed the orbiting core, five jaws and palm above the movement and strike controls after the Light shot. The prior build returned to the story panel. Physical phone performance remains unmeasured.
-- Serve the game with EYE_URL and CHROMIUM_PATH set. Run scripts/test-severer.cjs for all four shot outcomes on keyboard and touch, one canvas, reload and the transition to Satan. SEVERER_SCREEN enables comparison captures. Run test-divine.cjs and test-link.cjs for fallback routes and endings.
-- Revert this PR to restore manual entry. No save schema or score changes.
+- Compared Light screenshots in Chromium. The former Reach the forge panel becomes a torchlit bridge under a violet crown. At the anvil the smith swings a hammer beside Hell’s Crown.
+- test-crossing.cjs passed on a saved Dark checkpoint. Space cannot choose or fuse. Striking costs a pilot. Mercy opens the path, W reaches the anvil and reloading retains squad, clock and grafts. Escape returns to Echo.
+- Serve the game directory with EYE_URL and CHROMIUM_PATH set. Run scripts/test-divine.cjs for desktop Light and portrait touch Dark traversal, both fusions and Lucifer through credits. DIVINE_SCREEN enables captures. Run test-link.cjs for Machine records. Physical device performance remains unverified.
+- Revert this PR for manual entry. No save or score migration.
 
 ## Next
-Carry the player through the Void King reveal and the mercy decision to the Forger without losing first-person control. Connect Lucifer and Borrowed Time and verify three complete runs.
+Carry Lucifer’s inheritance and Singhul’s shell into Borrowed Time without the menu. Check separate records and all three uninterrupted runs from the cathedral.
