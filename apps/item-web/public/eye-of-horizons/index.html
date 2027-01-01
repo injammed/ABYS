@@ -1,4 +1,4 @@
-<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AETIMM · Eye of Horizons</title>
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>AETIMM · Cathedral Speedrun</title>
 <style>
 *{box-sizing:border-box}body{margin:0;background:#080b10;color:#faf4e7;font:16px/1.55 Arial}#art{position:fixed;inset:0;background:center/cover;z-index:-2}#art:after{content:"";position:absolute;inset:0;background:linear-gradient(#06090de0,transparent 28%,#05080b44 43%,#05080b 97%),linear-gradient(90deg,#04070bc4,transparent 85%)}header,main,footer{padding:0 6vw}header,footer{display:flex;align-items:center;gap:12px;justify-content:space-between;min-height:80px}header{border-bottom:1px solid #fff2}strong{font:22px Georgia;letter-spacing:.3em}small,footer,time{font:12px/1.6 monospace;letter-spacing:.12em;color:#edc78b;text-transform:uppercase}main{min-height:calc(100svh - 160px);display:flex;flex-direction:column;justify-content:flex-end;padding-block:5vh}h1{font:normal clamp(36px,6vw,90px)/1 Georgia;letter-spacing:-.04em;margin:16px 0;max-width:990px}p{max-width:630px;margin:6px 0 24px;color:#dfdfdf;text-shadow:0 1px 4px black}button{background:#0b1018d9;color:inherit;font:15px Arial;border:1px solid #faf0dc55;cursor:pointer;padding:15px 20px;text-align:left}button:hover,button:focus-visible,.on{border-color:#f3ca89;color:#ffd99e}.gold{background:#ebca92;color:#16120c}.gold:hover,.gold:focus-visible{color:black;background:#fff}button:disabled{opacity:.5;cursor:default}section{display:flex;gap:9px;flex-wrap:wrap}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:8px;margin-bottom:16px}.grid button{padding:12px}.grid small{display:block;font-size:10px}.grid img{width:100%;display:block;margin-bottom:10px}footer{border-top:1px solid #fff2;color:#bcc7d4}dialog{width:96vw;background:#090c10;color:white;border:1px solid #fff4}dialog img{width:100%;max-height:75vh;object-fit:contain}dialog::backdrop{background:#000e}aside{color:#9ee3ff;margin-bottom:12px} @media(max-width:700px){.grid{grid-template-columns:1fr 1fr}header,footer,main{padding-inline:4vw}strong{font-size:16px}button{padding:13px 10px}section button{width:100%}footer,small,time{font-size:10px}header{gap:4px}p{font-size:15px}}
 .moon{width:min(94vw,760px,105vh);background:#07111b;border-color:#927958;padding:16px}.moon canvas{width:100%;display:block}.moon p{font-size:14px;margin:10px 0}.hud,#controls,#menu{display:flex;justify-content:space-between;gap:6px;flex-wrap:wrap}.hud{font:14px monospace;color:#ffdb9a;padding:10px 0}#controls button{flex:1;text-align:center;font-size:20px;touch-action:manipulation}#menu button{flex:auto;text-align:center}.moon::backdrop{background:#030710f5}#stage>button{margin-top:8px}
@@ -76,6 +76,17 @@ body:not(.connected) .fly,.thread>header,.thread>footer,.thread>#stage{display:n
 #echoPanel [aria-pressed=true]{color:#ffdc91;border-color:#ffdc91}
 #echoPanel select,#echoPanel img{width:100%;display:block;background:#061822;color:white;padding:8px}
 #echoPanel img{max-height:45dvh;object-fit:contain}
+#echoPanel p{margin:9px 0;line-height:1.4}
+#echoPanel time{color:#ffda94;font:15px monospace;font-variant-numeric:tabular-nums}
+#echoPanel nav button{flex:1;padding:10px 5px}
+#echoPanel nav button[aria-pressed=true]{background:#433629}
+@media(max-height:500px) and (min-width:540px){
+ #echoPanel{width:min(690px,96vw);padding:12px 16px;max-height:96dvh;font-size:14px}
+ #echoPanel::before{min-height:46px;background-size:46px 46px,cover;padding-left:56px;margin:0}
+ #echoReturn{position:absolute;right:16px;top:14px}
+ #echoPanel nav{margin:8px 0}
+ #echoPanel p{margin:5px 0}
+}
 </style>
 <div id=art></div><header><a href="../" style="color:inherit;text-decoration:none" aria-label="Return to AETIMM survival"><strong>‹ AETIMM</strong></a><time id=timer></time><button id=archive>Archive ・ 74</button></header><main id=stage></main><footer><span id=squadLabel></span><span>Witness · Bind · Endure</span></footer><section class=neural id=viewer aria-label="Echo neural interface" hidden></section>
 <script>
@@ -163,7 +174,7 @@ stage.dataset.voice=gallery?'I recovered 74 images.':({
 })[k]||'I’m with you.'
 if(gallery){let a=screen('74 plates','Visual archive','Select a plate to inspect it. The run clock keeps moving.',true);names.forEach((n,j)=>a.append(btn('<img src="'+pics[j]+'" alt="">'+n,()=>view(j))));return}
 if(k==='home'){
- screen('AETIMM  /  APY0C     ·     FPS SPEEDRUN','Eye of Horizons','Race from the ruined cathedral to the last gate. Press Q for Echo, your personal AI. Quick start with Seraphine, Aldric and Parallax, or pick your own team.').append(
+ screen('LIBRARY–CATHEDRAL     ·     FPS SPEEDRUN','AETIMM','Race from the ruined cathedral to the last gate. Press Q for Echo, your personal AI. Quick start with Seraphine, Aldric and Parallax, or pick your own team.').append(
   btn('Start FPS speedrun →',()=>{s={id:0,team:[roster[0],roster[3],roster[6]],step:1,start:Date.now()};draw();enterWalk(false,false,true)},'gold'),
   btn('Choose survivors',()=>{s.id='pick';draw()}),
   btn('Cathedral arcade',cabinet))
@@ -667,4 +678,4 @@ function moon(practice=false){
  }
  pause();frame=requestAnimationFrame(loop)
 }
-</script><script src="./echo.js?v=20"></script></html>
+</script><script src="./echo.js?v=21"></script></html>

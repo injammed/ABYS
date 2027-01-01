@@ -34,10 +34,15 @@ async function play(browser,mobile){
   await page.keyboard.up('q')
  }
  await panel.waitFor()
+ assert.match(await panel.innerText(),/center aisle/i)
+ const clock=panel.locator('time')
+ const elapsed=async()=>parseFloat(await clock.innerText())
+ const first=await elapsed()
  if(process.env.ECHO_SCREEN)await page.screenshot({path:process.env.ECHO_SCREEN+mobile+'.png'})
  await page.keyboard.down('w')
  await page.waitForTimeout(650)
  await page.keyboard.up('w')
+ assert.ok(await elapsed()>first,'Echo must keep the speedrun clock moving')
  await page.keyboard.press('Escape')
  await panel.waitFor({state:'hidden'})
  await hud.waitFor()
@@ -56,6 +61,8 @@ async function play(browser,mobile){
    assert.match(await panel.locator('img').getAttribute('src'),/73\.webp$/)
   }
  }
+ await press(panel.getByRole('button',{name:'Mission'}))
+ assert.ok(await elapsed()>first,'Mission must show the current elapsed time after re-entry')
  if(mobile)await page.locator('#echoReturn').tap()
  else await toggle()
  await panel.waitFor({state:'hidden'})

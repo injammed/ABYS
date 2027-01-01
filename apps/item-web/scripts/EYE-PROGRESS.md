@@ -1,11 +1,11 @@
-# AETIMM · 20 · Call Echo
+# AETIMM · 21 · Echo field guidance
 
-19 used Echo as an exit during flight. Story route now names that fallback. Press Q or tap Q · Echo in the FPS world to consult the companion without replacing the canvas. The clock keeps running. The cabinet stays local.
+20 repeated the frozen HUD timestamp while the clock advanced. Echo now mirrors the live run clock across tabs and gives directions from the current objective. The title identifies AETIMM and keeps Eye of Horizons as a destination.
 
 ## Acceptance and evidence
-- Serve the game locally with EYE_URL and CHROMIUM_PATH. Chromium test-echo.cjs passed on desktop and emulated touch. Held Q opened once, movement stayed still, all 74 plate options and three record categories appeared, Escape or Return restored movement on the original canvas with the save intact. Local tests check plate paths, not downloaded artwork.
-- test-crowns.cjs passed after waiting for the 3D oath control instead of racing the underlying story button. Ten frame callbacks took 171 ms in both modes. test-crossing.cjs and test-ascension.cjs passed mercy, failure and all three vessel reloads.
-- Revert this PR to restore the previous controls. No storage changes.
+- Serve the game with EYE_URL and CHROMIUM_PATH. test-echo.cjs passed desktop and emulated touch. Check center aisle guidance, advancing clock with movement blocked, tab return, save and canvas identity, then resumed movement.
+- Chromium 640 × 320 quick start and touch Echo comparison showed 310 px of content in 286 px before. Afterward all 231 px fit, including guidance. Physical phones remain unverified.
+- Revert this PR for the earlier panel. No save or scoring changes.
 
 ## Next
-Exercise uninterrupted cathedral-to-credits runs with Echo at every transition. Check physical phones, compact landscape layouts and contextual guidance for the later encounters. Keep the unranked arcade separate.
+Verify uninterrupted runs on all three paths from cathedral to credits, including Echo during transitions. Extend guidance through the forge and final encounters.
