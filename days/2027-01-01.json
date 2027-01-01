@@ -1,0 +1,32 @@
+[
+  {
+    "sequence": 1435,
+    "time": "2027-01-01T02:46:29.712Z",
+    "source": "aetimm-probe",
+    "kind": "infrastructure",
+    "target": "home",
+    "outcome": "reachable",
+    "status": 200,
+    "latencyMs": 449
+  },
+  {
+    "sequence": 1436,
+    "time": "2027-01-01T02:46:29.712Z",
+    "source": "aetimm-probe",
+    "kind": "infrastructure",
+    "target": "eye",
+    "outcome": "reachable",
+    "status": 200,
+    "latencyMs": 189
+  },
+  {
+    "sequence": 1437,
+    "time": "2027-01-01T02:46:29.712Z",
+    "source": "aetimm-probe",
+    "kind": "infrastructure",
+    "target": "shop",
+    "outcome": "reachable",
+    "status": 200,
+    "latencyMs": 99
+  }
+]
