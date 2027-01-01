@@ -265,13 +265,14 @@ async function flyThread(){
  loading=true
  const abort=new AbortController(),keys=new Set(),touch=new Map()
  const hud=document.createElement('div')
- let course,renderer,frame,last=performance.now()
+ let clear,pulse,course,renderer,frame,last=performance.now()
  function finish(win){
   if(abort.signal.aborted)return
   abort.abort()
   cancelAnimationFrame(frame)
   hud.remove()
   document.body.classList.remove('thread')
+  pulse?.dispose()
   course?.dispose()
   renderer&&session3D.resume()
   loading=false
@@ -284,12 +285,15 @@ async function flyThread(){
  }
  try{
   const build=shot?(await import('./severer.js?v=13')).severer:(scan||oath)?(await import('./crowns.js?v=12')).crowns:(await import('./thread.js?v=11')).thread
+  const fx=shot&&!matchMedia('(prefers-reduced-motion: reduce)').matches
+   ?await import('./vision.js?v=16').catch(()=>null):null
   if(s.id!==chapter||gallery||!viewer.hidden)return finish(false)
   course=build(chapter)
   renderer=session3D.borrow()
   renderer.domElement.id='horizon'
   document.body.classList.add('thread')
   hud.className='pilot'
+  hud.style.zIndex='12'
   hud.innerHTML='<output></output><nav></nav>'
   document.body.append(hud)
   const nav=hud.lastChild
@@ -299,6 +303,11 @@ async function flyThread(){
   function pledge(side){target=side;mark()}
   if(shot){
    nav.append(btn('Fire Severer',fire,'gold'))
+   if(fx){
+    pulse=fx.vision(renderer.domElement,chapter==='dragon')
+    clear=btn('Clear vision',()=>{pulse?.dispose();pulse=null;clear.disabled=true})
+    nav.append(clear)
+   }
   }else if(oath){
    nav.append(btn('Stand with AETIMM',()=>pledge(-1)),btn('Join APY0C',()=>pledge(1)))
   }else if(scan){
@@ -352,6 +361,8 @@ async function flyThread(){
     const clock=((Date.now()-s.start)/1000).toFixed(1)+' s'
     if(shot){
      exposed=course.step(dt)
+     pulse?.step(dt,exposed)
+     if(clear&&!clear.disabled&&!pulse?.active)clear.disabled=true
      nav.firstChild.disabled=now<armedAt
      const name=chapter==='dragon'?'Dragon tail':'Star crown'
      hud.firstChild.textContent='ECHO · '+name+' · '+(exposed?'OPEN · Fire now':'SHIELDED · Wait for cyan')+' · Space fires once · Miss locks Machine · '+clock

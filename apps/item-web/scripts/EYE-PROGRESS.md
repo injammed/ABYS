@@ -1,12 +1,11 @@
-# Eye of Horizons · 15 · Break the seal
+# Eye of Horizons · 16 · Retinal attack
 
-Bellflower VII–IX now demand a dodge even with six Fang upgrades. The red shell contracts toward impact and turns turquoise outside the marked lane. Evading a strike breaks the shell and deals 20% damage, rewarding quick movement. Earlier floors and the direct FPS route remain unchanged.
+The first shield now carries a single vision attack. APY0C draws the view inward at the dragon. AETIMM expands the star crown. The shared canvas warps beneath the untouched targeting HUD. Clear vision cancels the pulse without shifting the fire button. Reduced motion bypasses the effect.
 
 ## Acceptance and evidence
-- Compared VII on Chromium at 960×540 with identical six-Fang saves. Holding Space in 14 reached graft selection. In 15 the new shield and impact HUD appeared and the same input returned to town.
-- Serve the game and run scripts/test-garden.cjs with EYE_URL and CHROMIUM_PATH. Keyboard and touch must retain six grafts after defeat, break each shield by moving, use the ninth portal and preserve team, clock and rewards across reload. GARDEN_SCREEN enables captures.
-- Revert this PR for the previous encounters. No save migration or record changes.
+- On both saved targets, portrait Chromium at 390×844 cleared the effect by touch and exited with Escape without committing the shot. Compared to the plain shield, the dragon now has concentric violet contours and a skewed view.
+- Serve the game directory with EYE_URL and CHROMIUM_PATH set. Run scripts/test-severer.cjs. Verify one pulse, no overlay at OPEN or after exit, both hits, both irreversible misses, original squad and clock after reload. SEVERER_SCREEN enables comparison captures. Physical phone performance remains unverified.
+- Revert this PR for plain shields. Save format and scoring unchanged.
 
 ## Next
-- Continue FPS from the Severer to the dragon, Seven and Singhul without menu breaks. Preserve the irreversible miss and test both hits and misses after reload.
-- Connect the Forger, Lucifer and Borrowed Time. Verify three uninterrupted endings and profile physical phones.
+Continue FPS from the Severer through the dragon, Seven and Singhul, then the Forger, Lucifer and Borrowed Time. Verify all three endings without menu breaks.
