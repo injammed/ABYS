@@ -188,6 +188,7 @@ if(k==='win')a.append(btn('Local records',records))
 if(k==='forge')a.append(btn('Preview fusion',()=>view(68)))
 if(k==='inherit')options=[s.path==='Light'?'Wear the wings · Pride of Heaven':'Consume the heart · Blade of the Rebellion']
 if(['dragon','star'].includes(k))stage.querySelector('p').textContent+=' One Severer shot. A miss seals both divine paths.'
+if(k==='rebirth')a.append(btn('Fight Second Flesh',()=>fight('Light','rebirth'),'gold'))
 if(['satan','angels','singhul','final','arena'].includes(k)){
  const part=k==='arena'?'infinite':k==='final'?'trial':'route'
  if(k==='final')stage.querySelector('h1').textContent=s.path==='Light'?'Lucifer · Archangel':'Lucifer · Arbiter'
@@ -277,7 +278,12 @@ async function flyThread(){
   renderer&&session3D.resume()
   loading=false
   if(!win||s.id!==chapter)return
-  if(shot)act(exposed?1:0)
+  if(shot){
+   // Save the irrevocable result before borrowing the renderer for combat.
+   act(exposed?1:0)
+   if(['rebirth','angels','singhul'].includes(s.id))fight(s.path,s.id==='rebirth'?'rebirth':'route')
+   return
+  }
   else if(oath)act(target===1?1:0)
   else if(scan)act(target===1?0:1)
   else act(2)
@@ -450,13 +456,14 @@ async function fight(path,part,practice=false){
  loading=true
  const before=s.id
  try{
- const {battle}=await import('./arena.js?v=14')
+ const {battle}=await import('./arena.js?v=17')
  if(before!==s.id||gallery)return
  battle(path,part,(why,d,m)=>{
  if(practice){viewer.replaceChildren(btn('Return to arcade',()=>{closeLink();cabinetMenu()}),document.createTextNode(' Practice · '+(d+100*m)+' points · '+why));openLink();return}
  if(part==='infinite'){lock(d,m,why);return}
  if(why==='lost'){s.note=s.team.shift()+' fell.';if(!s.team.length){s.id='loss';s.stop=Date.now()}draw();return}
  act(nodes[s.id][3]??0)
+ if(part==='rebirth'&&s.id==='satan'&&session3D)fight('Light','route')
  },(d,m)=>{const v=score(d,m,practice?30000:Math.max(0,Date.now()-s.start));return v.points+' pts · −'+seconds(v.credit)+(practice?'':' · '+seconds(v.rank))},practice?null:session3D,practice?[]:s.garden)
  }catch(e){console.error(e);notice('3D could not start. Check WebGL and reload the page. Your campaign is saved.')}
  finally{loading=false}
