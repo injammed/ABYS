@@ -1,13 +1,11 @@
-# Eye of Horizons · 18 · The last bridge
+# Eye of Horizons · 19 · Ascension
 
-17 returned to an illustrated action after divine combat. The FPS run now keeps the canvas through the Void King reveal or mercy choice, a straight walk through falling code and a deliberate fusion at the anvil. Fresh inputs prevent held Strike from choosing mercy or starting Lucifer. Echo retains the story controls.
+18 stopped at a reward card and required a second arena click. After Lucifer or Singhul the same FPS canvas now presents moving wings, a thorned heart or a mechanical shell. Tap the reward or press F to enter Borrowed Time. Commit immediately so a reload during the animation keeps the reward. Echo retains the original choices.
 
 ## Acceptance and evidence
-- Compared Light screenshots in Chromium. The former Reach the forge panel becomes a torchlit bridge under a violet crown. At the anvil the smith swings a hammer beside Hell’s Crown.
-- Touch QA caught Forward release activating Forge on arrival. Suppress the synthetic tap and require a separate press. The divine regression checks the saved forge checkpoint after release.
-- test-crossing.cjs passed on a saved Dark checkpoint. Space cannot choose or fuse. Striking costs a pilot. Mercy opens the path, W reaches the anvil and reloading retains squad, clock and grafts. Escape returns to Echo.
-- Serve the game directory with EYE_URL and CHROMIUM_PATH set. Run scripts/test-divine.cjs for desktop Light and portrait touch Dark traversal, both fusions and Lucifer through credits. DIVINE_SCREEN enables captures. Run test-link.cjs for Machine records. Physical device performance remains unverified.
-- Revert this PR for manual entry. No save or score migration.
+- test-ascension.cjs passed for all three saved checkpoints in portrait Chromium. Space and Escape left the unclaimed save intact. Repeated F advanced once. Reload retained the correct gear, clock and grafts.
+- Serve the game with EYE_URL and CHROMIUM_PATH. Run test-divine.cjs and test-link.cjs for both input modes, canvas continuity, credits and separate records. DIVINE_SCREEN and LINK_SCREEN enable captures. Physical phones remain unmeasured.
+- Revert this PR for the reward cards. No save migration or scoring changes.
 
 ## Next
-Carry Lucifer’s inheritance and Singhul’s shell into Borrowed Time without the menu. Check separate records and all three uninterrupted runs from the cathedral.
+Verify complete cathedral-to-credits runs on all three paths with no checkpoint injection. Profile mobile performance and improve the final arena and inherited weapons.
