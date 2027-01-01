@@ -187,6 +187,7 @@ if(s.stop)stage.querySelector('p').innerHTML+='<br><br>World · AETIMM &nbsp; / 
 if(k==='win')a.append(btn('Local records',records))
 if(['god','approach','forge'].includes(k))a.append(btn('Resume bridge',crossBridge,'gold fly'))
 if(k==='forge')a.append(btn('Preview fusion',()=>view(68)))
+if(k==='inherit'||k==='core')a.append(btn('Resume ascension',claimVessel,'gold fly'))
 if(k==='inherit')options=[s.path==='Light'?'Wear the wings · Pride of Heaven':'Consume the heart · Blade of the Rebellion']
 if(['dragon','star'].includes(k))stage.querySelector('p').textContent+=' One Severer shot. A miss seals both divine paths.'
 if(k==='rebirth')a.append(btn('Fight Second Flesh',()=>fight('Light','rebirth'),'gold'))
@@ -452,6 +453,18 @@ async function enterWalk(dc=false,lunar=false,continuous=false,practice=false){
  catch(e){console.error(e);notice('3D unavailable. The illustrated campaign is still playable.');board()}
  finally{loading=false}
 }
+async function claimVessel(){
+ if(!session3D||loading||gallery)return
+ const before=s.id
+ loading=true
+ try{
+  const {ascend}=await import('./ascension.js?v=19')
+  if(before===s.id&&!gallery&&viewer.hidden)ascend(session3D,s,()=>act(0),ready=>{
+   if(ready&&s.id==='arena')fight(s.path,'infinite')
+  })
+ }catch(e){console.error(e);notice('Use Echo to claim the inheritance.')}
+ finally{loading=false}
+}
 async function crossBridge(){
  if(!session3D||loading||gallery)return
  const before=s.id
@@ -476,6 +489,7 @@ async function fight(path,part,practice=false){
  if(part==='infinite'){lock(d,m,why);return}
  if(why==='lost'){s.note=s.team.shift()+' fell.';if(!s.team.length){s.id='loss';s.stop=Date.now()}draw();return}
  act(nodes[s.id][3]??0)
+ if(s.id==='inherit'||s.id==='core')claimVessel()
  if(part==='route'&&['god','approach'].includes(s.id))crossBridge()
  if(part==='rebirth'&&s.id==='satan'&&session3D)fight('Light','route')
  },(d,m)=>{const v=score(d,m,practice?30000:Math.max(0,Date.now()-s.start));return v.points+' pts · −'+seconds(v.credit)+(practice?'':' · '+seconds(v.rank))},practice?null:session3D,practice?[]:s.garden)
