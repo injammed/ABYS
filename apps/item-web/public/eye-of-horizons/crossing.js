@@ -42,7 +42,8 @@ export function crossing(world,run,act,finish){
    button('Strike God',()=>choose(1))
   }else if(run.id==='approach'){
    const b=button('Forward',null)
-   b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);finger=e.pointerId}
+   b.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})
+   b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);finger=e.pointerId}
    b.onlostpointercapture=b.onpointercancel=b.onpointerup=e=>{if(finger===e.pointerId)finger=null}
   }else button(light?'Forge Celestial Inferno':'Forge Divine Void Blade',()=>choose(0))
   button('Echo',()=>close())
