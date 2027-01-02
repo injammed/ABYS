@@ -1,11 +1,10 @@
-# AETIMM · 21 · Echo field guidance
+# AETIMM · 22 · From spawn to credits
 
-20 repeated the frozen HUD timestamp while the clock advanced. Echo now mirrors the live run clock across tabs and gives directions from the current objective. The title identifies AETIMM and keeps Eye of Horizons as a destination.
+Echo now helps during combat, mercy, fusion, inheritance and Borrowed Time. Read the current encounter and route without advancing either. Revert this PR to restore 21. No save migration.
 
 ## Acceptance and evidence
-- Serve the game with EYE_URL and CHROMIUM_PATH. test-echo.cjs passed desktop and emulated touch. Check center aisle guidance, advancing clock with movement blocked, tab return, save and canvas identity, then resumed movement.
-- Chromium 640 × 320 quick start and touch Echo comparison showed 310 px of content in 286 px before. Afterward all 231 px fit, including guidance. Physical phones remain unverified.
-- Revert this PR for the earlier panel. No save or scoring changes.
+- Serve the game locally and set EYE_URL and CHROMIUM_PATH. FULL_RUN=Machine,Light,Dark node test-flow.cjs exercises each path with no injected saves. Require the spawn canvas at Borrowed Time, original clock at credits, one correct record and a stable reload. Machine passed locally with a deliberate miss.
+- test-divine.cjs passed desktop Light and emulated touch Dark from saved oath to credits, with Echo at every late encounter. Opening and closing preserved the canvas and save. Forge crossings took 3.63 and 3.64 seconds. Touch ascension took 1.52 seconds.
 
 ## Next
-Verify uninterrupted runs on all three paths from cathedral to credits, including Echo during transitions. Extend guidance through the forge and final encounters.
+Extend full-run coverage to touch input through the fleet and beyond. Check physical phones and improve boss movement and arena detail.
