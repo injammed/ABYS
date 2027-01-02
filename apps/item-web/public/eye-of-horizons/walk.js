@@ -26,14 +26,42 @@ export function walk(level,onExit,route,arcade){
  const held=new Set(), touch=new Map(), buttons=layer.querySelectorAll('button')
  const output=layer.querySelector('output')
  const directions=['w','a','s','d']
+ const pad=Array.from(buttons).slice(0,4)
+ function paintPad(){
+  const pressed=new Set(touch.values())
+  pad.forEach((button,i)=>{
+   const active=pressed.has(directions[i])||held.has(directions[i])
+   if(button.dataset.active===String(active))return
+   button.dataset.active=String(active)
+   button.style.background=active?'#91eaf4':'#100e14cc'
+   button.style.color=active?'#071725':'#ffe6bb'
+  })
+ }
  directions.forEach((d,i)=>{
   const b=buttons[i]
   // Suppress the synthetic tap on the menu underneath when this hold ends the walk.
   b.addEventListener("touchstart",e=>e.preventDefault(),{passive:false})
-  b.style.cssText='touch-action:none;padding:0;text-align:center;height:52px;background:#100e14cc;color:#ffe6bb'
-  b.onpointerdown=e=>{e.preventDefault();b.setPointerCapture(e.pointerId);touch.set(e.pointerId,d)}
-  b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>touch.delete(e.pointerId)
+  b.style.cssText='touch-action:none;user-select:none;padding:0;text-align:center;height:52px'
+  b.onpointerdown=e=>{
+   e.preventDefault()
+   b.setPointerCapture(e.pointerId)
+   touch.set(e.pointerId,d)
+   paintPad()
+  }
+  b.onpointermove=e=>{
+   if(!touch.has(e.pointerId))return
+   const hit=document.elementFromPoint(e.clientX,e.clientY)
+   const next=directions[pad.indexOf(hit)]||null
+   if(next===touch.get(e.pointerId))return
+   // Off-pad is neutral. Keep the contact until release so a slide cannot dock.
+   touch.set(e.pointerId,next)
+   paintPad()
+  }
+  b.onpointerup=b.onlostpointercapture=b.onpointercancel=e=>{
+   if(touch.delete(e.pointerId))paintPad()
+  }
  })
+ paintPad()
  let visiting=false,gate
  if(route?.garden){
   gate=document.createElement('button')
@@ -55,11 +83,12 @@ export function walk(level,onExit,route,arcade){
   e.preventDefault()
   if(e.type==='keydown')held.add(d)
   else held.delete(d)
+  paintPad()
  }
  addEventListener('keydown',key,opts)
  addEventListener('keyup',key,opts)
  let first=false,yaw=0,pitch=0,drag=null
- const clear=()=>{held.clear();touch.clear();drag=null}
+ const clear=()=>{held.clear();touch.clear();drag=null;paintPad()}
  if(!level&&!arcade){
   view=document.createElement('button')
   view.dataset.camera='true'
