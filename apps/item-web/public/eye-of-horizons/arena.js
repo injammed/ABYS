@@ -172,6 +172,8 @@ export function battle(path,part,finish,clock,world,grafts=[]){
  function up(e){keys[mapping[e.key]||e.key.toLowerCase()]=false}
  window.addEventListener('keydown',down);window.addEventListener('keyup',up);window.addEventListener('blur',pause)
  box.querySelectorAll('.pad button,.arms button').forEach((b,i)=>{
+ // A held strike can outlive this arena. Suppress its synthetic click on the next scene.
+ b.addEventListener('touchstart',e=>e.preventDefault(),{passive:false})
  let k='wasd e'[i];b.onpointerdown=e=>{b.setPointerCapture(e.pointerId);if(k==='e')swap();else keys[k]=true};b.onlostpointercapture=()=>keys[k]=false
  })
  if(world)toggle();else{pause();q('.pause').textContent='Begin'}

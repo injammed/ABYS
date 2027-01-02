@@ -1,10 +1,11 @@
-# AETIMM · 22 · From spawn to credits
+# AETIMM · 23 · Touch steering and combat handoff
 
-Echo now helps during combat, mercy, fusion, inheritance and Borrowed Time. Read the current encounter and route without advancing either. Revert this PR to restore 21. No save migration.
+Slide between directions while aiming with another finger. Cyan shows the active direction. Leaving the pad stops motion but retains contact until release so a slide cannot confirm docking. Suppress synthetic taps from arena movement and attack controls across scene changes.
 
 ## Acceptance and evidence
-- Serve the game locally and set EYE_URL and CHROMIUM_PATH. FULL_RUN=Machine,Light,Dark node test-flow.cjs exercises each path with no injected saves. Require the spawn canvas at Borrowed Time, original clock at credits, one correct record and a stable reload. Machine passed locally with a deliberate miss.
-- test-divine.cjs passed desktop Light and emulated touch Dark from saved oath to credits, with Echo at every late encounter. Opening and closing preserved the canvas and save. Forge crossings took 3.63 and 3.64 seconds. Touch ascension took 1.52 seconds.
+- Serve locally with EYE_URL and CHROMIUM_PATH. test-pad.cjs passed twice on emulated touch with a simultaneous 90° turn, release, re-entry and cancellation. Default test-flow.cjs passed desktop and touch. test-echo.cjs passed both.
+- TOUCH_RUN=1 FULL_RUN=Machine,Dark,Light node test-flow.cjs runs without injected saves. Machine reached credits with its own record. At 390 × 844 APY0C reproduced a held Strike release selecting Story route after Singhul on 22. With 23 the shell remained selectable and boarding took 1.28 s.
+- Revert this PR to restore the fixed-direction pad and old touch release handling. No storage changes.
 
 ## Next
-Extend full-run coverage to touch input through the fleet and beyond. Check physical phones and improve boss movement and arena detail.
+Check physical devices, then give the bosses distinct movement patterns and arenas while retaining the three continuous route tests.
