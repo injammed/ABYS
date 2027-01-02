@@ -1,7 +1,8 @@
+// FULL_RUN=Light,Dark,Machine runs desktop from spawn through credits without checkpoint injection.
 // EYE_URL points at a local static game. FLOW_SCREEN optionally prefixes QA screenshots.
 const { chromium } = require('playwright')
 const assert = require('node:assert/strict')
-async function run(browser,mobile) {
+async function run(browser,mobile,route) {
   const viewport=mobile?{width:390,height:844}:{width:960,height:540}
   const page=await browser.newPage({viewport,isMobile:mobile,hasTouch:mobile})
   page.setDefaultTimeout(45000)
@@ -118,6 +119,53 @@ async function run(browser,mobile) {
     assert.equal(gate.step,fleet.step+1)
     assert.equal(gate.start,initial.start)
     assert.deepEqual(gate.team,fleet.team)
+    if(route){
+      const pilot=name=>page.locator('.pilot').getByRole('button',{name})
+      const cue=text=>page.locator('.pilot output').filter({hasText:text}).waitFor()
+      const combat=text=>page.locator('.realm .top').filter({hasText:text}).waitFor()
+      const key=k=>page.keyboard.press(k)
+      const strike=async until=>{
+        await page.keyboard.down('Space')
+        try{await until()}finally{await page.keyboard.up('Space')}
+      }
+      console.log(route,'thread')
+      await hold('Thrust','w',()=>pilot(/^Mark$/).waitFor())
+      await key('d')
+      await key('Space')
+      await pilot(route==='Dark'?/Join APY0C/:/Stand with AETIMM/).click()
+      await cue('SHIELDED')
+      await cue('OPEN')
+      if(route==='Machine')await cue('SHIELDED')
+      await key('Space')
+      await combat(route==='Machine'?/Relay towers/:route==='Light'?/Second flesh/i:/Michael/)
+      assert.equal((await read()).path,route)
+      console.log(route,'combat')
+      await key('q')
+      await page.locator('#echoPanel').waitFor()
+      await key('q')
+      if(route==='Light')await strike(()=>combat(/Satan/))
+      const claim=pilot(/Wear the wings|Consume the heart|Board the Convergence Shell/i)
+      if(route!=='Machine'){
+        await strike(()=>page.locator('.pilot').waitFor({timeout:180000}))
+        if(route==='Dark')await pilot(/Spare him/).click()
+        await pilot(/Forward/).waitFor()
+        const forge=pilot(/Forge Celestial|Forge Divine/)
+        await hold('Forward','w',()=>forge.waitFor())
+        await forge.click()
+        await combat(/Lucifer/)
+      }
+      await strike(()=>claim.waitFor({timeout:180000}))
+      await key('f')
+      await combat(/∞/)
+      assert.ok(await canvas.evaluate(el=>el===document.querySelector('.realm canvas')))
+      await press(/Sacrifice shell/)
+      const end=await read()
+      assert.equal(end.id,'win')
+      assert.equal(end.start,initial.start)
+      assert.equal(end.path,route)
+      assert.deepEqual(await page.evaluate(()=>Object.keys(localStorage).filter(k=>k.startsWith('bt-'))),['bt-'+route])
+      console.log(route,'credits',end.result.rank)
+    }
   }
   const saved=await read()
   await page.reload()
@@ -127,7 +175,11 @@ async function run(browser,mobile) {
 }
 async function main(){
   const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--enable-unsafe-swiftshader']})
-  try{for(const mobile of [true,false])await run(browser,mobile)}
+  try{
+    if(process.env.FULL_RUN){
+      for(const route of process.env.FULL_RUN.split(","))await run(browser,false,route)
+    }else for(const mobile of [true,false])await run(browser,mobile)
+  }
   finally{await browser.close()}
 }
 main().catch(e=>{console.error(e);process.exitCode=1})

@@ -21,7 +21,15 @@
    if(readout.includes('Follow cyan'))return 'Stay in the cyan trench. Return to cover before the lock counts down to save your armor.'
    if(readout.startsWith('Gold sails'))return 'Strafe to line up with a bay, then fly forward. Compare the sails before docking.'
   }
+  if(host?.matches('.realm')){
+   if(!host.querySelector('.yield').hidden)return 'Borrowed Time · 100 points buys one second, up to 30. Strike the core or drones, then sacrifice the shell to finish.'
+   return 'Hold Strike or Space while dodging red fire. Switch to melee within 7 m for heavier hits. Clearing a phase restores one heart up to your limit.'
+  }
   if(host?.matches('.pilot')){
+   if(s.id==='god')return 'Spare God to receive the Key of Heavens. Striking him costs a survivor.'
+   if(s.id==='approach')return 'Hold Forward or W to reach the Forger with both relics.'
+   if(s.id==='forge')return 'Tap Forge or press F to form '+(s.path==='Light'?'Celestial Inferno':'Divine Void Blade')+' and face Lucifer.'
+   if(s.id==='inherit'||s.id==='core')return 'Tap the reward or press F to enter Borrowed Time. Your vessel can break. You will survive.'
    if(s.id===4)return 'Thrust along the violet thread. Adjust left or right to center the ship at the end.'
    if(s.id===5)return 'Select left or right before marking the crown.'
    if(s.id==='dragon'||s.id==='star')return 'Wait for OPEN. The Severer has only one shot.'
