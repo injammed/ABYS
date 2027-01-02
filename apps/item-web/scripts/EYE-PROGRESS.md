@@ -1,11 +1,10 @@
-# AETIMM · 23 · Touch steering and combat handoff
+# AETIMM · 24 · Read the volley
 
-Slide between directions while aiming with another finger. Cyan shows the active direction. Leaving the pad stops motion but retains contact until release so a slide cannot confirm docking. Suppress synthetic taps from arena movement and attack controls across scene changes.
+23 aimed at the instant of firing. Now bosses commit to projected lanes 0.55 simulation seconds ahead. Sidestep into a gap. Light lunges, Dark traces a figure eight and Machine traverses in bursts. Phase changes clear the projection. Revert this PR for instant targeting. No save or scoring changes.
 
 ## Acceptance and evidence
-- Serve locally with EYE_URL and CHROMIUM_PATH. test-pad.cjs passed twice on emulated touch with a simultaneous 90° turn, release, re-entry and cancellation. Default test-flow.cjs passed desktop and touch. test-echo.cjs passed both.
-- TOUCH_RUN=1 FULL_RUN=Machine,Dark,Light node test-flow.cjs runs without injected saves. Machine reached credits with its own record. At 390 × 844 APY0C reproduced a held Strike release selecting Story route after Singhul on 22. With 23 the shell remained selectable and boarding took 1.28 s.
-- Revert this PR to restore the fixed-direction pad and old touch release handling. No storage changes.
+- With EYE_URL and CHROMIUM_PATH set, test-volley.cjs passed desktop and emulated touch. Pause preserved the three-lane warning for 700 ms. Sidestepping avoided the first volley and standing still cost one heart on the next. Save and canvas stayed intact.
+- At 780 × 480 the Machine encounter gained a gold centerline, red flanks and a DODGE label. Moved pause instructions clear of Echo. Run test-divine.cjs, test-link.cjs and test-severer.cjs for progression and record isolation.
 
 ## Next
-Check physical devices, then give the bosses distinct movement patterns and arenas while retaining the three continuous route tests.
+Give the Seven Archangels distinct silhouettes and arena landmarks. Check warning visibility at melee distance and on physical phones.

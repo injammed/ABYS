@@ -1,0 +1,56 @@
+// Run against a static game at EYE_URL with CHROMIUM_PATH.
+const {chromium}=require('playwright')
+const assert=require('node:assert/strict')
+
+async function run(browser,mobile){
+ const page=await browser.newPage({viewport:mobile?{width:390,height:844}:{width:960,height:540},isMobile:mobile,hasTouch:mobile})
+ const errors=[]
+ page.on('pageerror',e=>errors.push(e.message))
+ const use=b=>mobile?b.tap():b.click()
+ await page.goto(process.env.EYE_URL)
+ await page.evaluate(()=>{
+  localStorage.eyeRun4=JSON.stringify({id:'singhul',path:'Machine',step:9,start:Date.now(),team:['Seraphine','Aldric','Parallax']})
+ })
+ await page.reload()
+ const canvas=await page.waitForSelector('#horizon')
+ const save=()=>page.evaluate(()=>localStorage.eyeRun4)
+ const initial=await save()
+ await use(page.getByRole('button',{name:/Enter 3D arena/}))
+ const read=page.locator('.realm .read')
+ const lanes=n=>page.waitForFunction(count=>document.querySelector('.realm').dataset.lanes===String(count),n)
+ const pb=await page.locator('.realm .pause').boundingBox()
+ const pause=()=>mobile?page.touchscreen.tap(pb.x+pb.width/2,pb.y+pb.height/2):page.keyboard.press('p')
+ await lanes(3)
+ await pause()
+ const held=await read.textContent()
+ assert.match(held,/◆{6}.*DODGE/)
+ await page.waitForTimeout(700)
+ assert.equal(await read.textContent(),held)
+ if(process.env.VOLLEY_SCREEN)await page.screenshot({path:process.env.VOLLEY_SCREEN+mobile+'.png'})
+ const session=await page.context().newCDPSession(page)
+ const b=await page.locator('.realm .pad button').last().boundingBox()
+ await pause()
+ if(mobile)await session.send('Input.dispatchTouchEvent',{type:'touchStart',touchPoints:[{x:b.x+b.width/2,y:b.y+b.height/2}]})
+ else await page.keyboard.down('d')
+ await page.waitForTimeout(260)
+ if(mobile)await session.send('Input.dispatchTouchEvent',{type:'touchEnd',touchPoints:[]})
+ else await page.keyboard.up('d')
+ // The first volley has passed by the third warning. Stay still for the next hit.
+ await lanes(0)
+ const start=Date.now()
+ await lanes(3)
+ await lanes(0)
+ await lanes(3)
+ assert.match(await read.textContent(),/◆{6}/)
+ await read.filter({hasText:/^◆{5} /}).waitFor({timeout:8000})
+ assert.equal(await save(),initial)
+ assert.ok(await canvas.evaluate(el=>el===document.querySelector('.realm canvas')))
+ assert.deepEqual(errors,[])
+ console.log(mobile?'Touch':'Desktop','dodged first, hit when stationary',Date.now()-start,'ms')
+ await page.close()
+}
+;(async()=>{
+ const browser=await chromium.launch({executablePath:process.env.CHROMIUM_PATH,args:['--enable-unsafe-swiftshader']})
+ try{for(const mobile of [true,false])await run(browser,mobile)}
+ finally{await browser.close()}
+})().catch(e=>{console.error(e);process.exitCode=1})
