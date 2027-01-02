@@ -123,6 +123,37 @@ export function battle(path,part,finish,clock,world,grafts=[]){
  let volley=0
  let keys={},phase=0,hp=maxHP,target=machine?650:540,damage=0,kills=0,t=0,last=0,cd=0,spawn=1,mode=0,frozen=true,closed=false,inv=0,objects=[],flash=0
  const modes=rebirth?['Pulse','Blade']:!endless&&part==='route'&&!machine?(dark?['Bled Death','Bayonet']:['Angel Rod','Lash']):machine?['Bastion · Rockets','Lancer · Laser','Reaver · Blades']:dark?['Rifle','Blade']:['Staff','Lance']
+ // Predict the muzzle at launch. Both the floor projection and the volley
+ // use this fixed point, so neither can follow the player after the lock.
+ function patrol(time,pos){
+  if(endless)return pos.set(6*Math.sin(time*.62),0,-10+2*Math.sin(time))
+  if(machine)return pos.set(6*Math.tanh(1.8*Math.sin(time*.63)),0,-10+1.1*Math.sin(time*1.26))
+  if(dark)return pos.set(7*Math.sin(time*.71),0,-10+2*Math.sin(time*1.42))
+  return pos.set(5*Math.sin(time*.54),0,-12+4*Math.sin(time*.54)**6)
+ }
+ const warning=group(scene)
+ const muzzle=new V()
+ const lanes=Array.from({length:11},(_,i)=>mesh(warning,'box',i===5?0xffcf73:0xff6252,0,0,0,.14,.025,50,true))
+ ring(warning,0,0,0,1.2,0xffcf73).rotation.x=Math.PI/2
+ function clearLock(){
+  warning.visible=false
+  box.dataset.lanes='0'
+ }
+ clearLock()
+ function lock(){
+  patrol(spawn,muzzle)
+  warning.position.set(muzzle.x,.09,muzzle.z)
+  const angle=Math.atan2(player.position.x-muzzle.x,player.position.z-muzzle.z)
+  const count=endless?Math.min(5,1+Math.floor(spawn/6)):1+phase%3
+  lanes.forEach((lane,i)=>{
+   lane.visible=Math.abs(i-5)<=count
+   const a=angle+(i-5)*.27
+   lane.rotation.y=a
+   lane.position.set(25*Math.sin(a),0,25*Math.cos(a))
+  })
+  warning.visible=true
+  box.dataset.lanes=String(count*2+1)
+ }
  function add(x,z,vx,vz,mob=false){
  let obj=mesh(scene,'gem',mob?ice:rebirth?0xb45aff:red,x,1,z,mob?.68:.42,mob?1:.42,mob?.68:.42,true)
  if(rebirth){
@@ -153,7 +184,7 @@ export function battle(path,part,finish,clock,world,grafts=[]){
  damage+=hit;target-=hit
  if(!endless&&target<=0){
  phase++;if(phase===line.length){exit('clear');return}
- target=540+phase*55;hp=Math.min(maxHP,hp+1);objects.slice().forEach(remove);spawn=t+1.4
+ target=540+phase*55;hp=Math.min(maxHP,hp+1);objects.slice().forEach(remove);spawn=t+1.4;clearLock()
  }
  }
  function exit(reason){
@@ -187,13 +218,16 @@ export function battle(path,part,finish,clock,world,grafts=[]){
  let move=new V((+!!keys.d)-(+!!keys.a),0,(+!!keys.s)-(+!!keys.w)).normalize()
  if(world)move.applyAxisAngle(new V(0,1,0),Math.atan2(player.position.x-boss.position.x,player.position.z-boss.position.z))
  player.position.addScaledVector(move,dt*10*haste);player.position.x=T.MathUtils.clamp(player.position.x,-16,16);player.position.z=T.MathUtils.clamp(player.position.z,-7,17)
- boss.position.x=6*Math.sin(t*.62);boss.position.z=-10+2*Math.sin(t)
+ patrol(t,boss.position)
  player.lookAt(boss.position);body.rotation.y=Math.PI
  if(keys[' '])shoot();if(closed)return
+ if(!warning.visible&&spawn-t<=.55)lock()
  if(t>=spawn){
- let angle=Math.atan2(player.position.x-boss.position.x,player.position.z-boss.position.z)
- let count=endless?Math.min(5,1+Math.floor(t/6)):1+phase%3
- for(let j=-count;j<=count;j++){let a=angle+j*.27;add(boss.position.x,boss.position.z,Math.sin(a)*9,Math.cos(a)*9)}
+ for(const lane of lanes)if(lane.visible){
+  const a=lane.rotation.y
+  add(muzzle.x,muzzle.z,Math.sin(a)*9,Math.cos(a)*9)
+ }
+ clearLock()
  if(endless&&objects.filter(o=>o.mob).length<3)add(boss.position.x+4,boss.position.z,0,0,true)
  spawn=t+Math.max(.56,1.85-t*.027)
  }
@@ -230,7 +264,7 @@ export function battle(path,part,finish,clock,world,grafts=[]){
  cam.position.set(player.position.x*.82,8,player.position.z+12);cam.lookAt(player.position.x*.4,2.4,player.position.z-6)
  }
  hud.textContent=line[phase]+'  ·  '+(endless?'∞':Math.ceil(target))+'  /  '+path
- read.textContent='◆'.repeat(hp)+'   '+modes[mode]+'   '+(endless?clock(damage,kills):'')
+ read.textContent='◆'.repeat(hp)+'   '+modes[mode]+'   '+(endless?clock(damage,kills):'')+(warning.visible?' · DODGE':'')
  seal.disabled=t===0;renderer.render(scene,cam);requestAnimationFrame(loop)
  }
  requestAnimationFrame(loop)

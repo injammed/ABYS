@@ -23,7 +23,7 @@
   }
   if(host?.matches('.realm')){
    if(!host.querySelector('.yield').hidden)return 'Borrowed Time · 100 points buys one second, up to 30. Strike the core or drones, then sacrifice the shell to finish.'
-   return 'Hold Strike or Space while dodging red fire. Switch to melee within 7 m for heavier hits. Clearing a phase restores one heart up to your limit.'
+   return 'Hold Strike or Space. When the firing lines appear, sidestep into a gap. Switch to melee within 7 m for heavier hits. Clearing a phase restores one heart up to your limit.'
   }
   if(host?.matches('.pilot')){
    if(s.id==='god')return 'Spare God to receive the Key of Heavens. Striking him costs a survivor.'

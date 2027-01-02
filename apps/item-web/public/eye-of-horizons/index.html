@@ -70,6 +70,8 @@ body:not(.connected) .fly,.thread>header,.thread>footer,.thread>#stage{display:n
 .pilot button:nth-child(2){border-color:#e8aaff;background:#421a70}
 #echoKey{position:absolute;z-index:15;top:max(5px,env(safe-area-inset-top));left:6px;padding:8px;color:#adf7ff;background:#06141bee;border:1px solid #62c3ce;font:13px monospace;min-height:38px}
 .realm #echoKey,.grove #echoKey{top:40%}
+.realm .tips:not(:empty){left:max(3%,94px)}
+@media(max-height:500px){.realm .tips:not(:empty)::before{min-height:36px;background-size:36px 36px,cover;padding-left:42px;margin-bottom:4px}.realm .tips:not(:empty){font-size:12px;line-height:1.25}}
 #echoPanel{width:min(510px,94vw);max-height:90dvh;padding:18px;overflow:auto;overscroll-behavior:contain}
 #echoPanel nav{display:flex;flex-wrap:wrap;gap:4px;margin:14px 0}
 #echoPanel button{padding:10px;font-size:14px}
@@ -502,7 +504,7 @@ async function fight(path,part,practice=false){
  loading=true
  const before=s.id
  try{
- const {battle}=await import('./arena.js?v=23')
+ const {battle}=await import('./arena.js?v=24')
  if(before!==s.id||gallery)return
  battle(path,part,(why,d,m)=>{
  if(practice){viewer.replaceChildren(btn('Return to arcade',()=>{closeLink();cabinetMenu()}),document.createTextNode(' Practice · '+(d+100*m)+' points · '+why));openLink();return}
@@ -678,4 +680,4 @@ function moon(practice=false){
  }
  pause();frame=requestAnimationFrame(loop)
 }
-</script><script src="./echo.js?v=22"></script></html>
+</script><script src="./echo.js?v=24"></script></html>
